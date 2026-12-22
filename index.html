@@ -8,8 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1320);--panel:light-dark(#eef2f8,#121a2c);--card:light-dark(#ffffff,#1a2338);--ink:light-dark(#101828,#eef2fb);--mu:light-dark(#5b6476,#9aa6bd);--line:light-dark(#c9d2e1,#33405e);--blue:light-dark(#1d4ed8,#6b98ff);--band:light-dark(#1d4ed8,#14307e);--red:light-dark(#e8380f,#ff7a55);--nav:light-dark(#7c3aed,#b48cff)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#fff;--panel:#fff;--card:#fff;--ink:#1d2327;--mu:#5d6469;--line:#d9dbdb;--blue:#00517d;--blue2:#35719a;--red:#b71939;--red2:#cb5c5e;--gold:#bea679;--sand:#dfcca0;--sun:#f6ac00;--nav:#00517d;--seq:#898989;--role:#00517d}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;overflow:hidden;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,"PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
 button{font:inherit;cursor:pointer}
@@ -23,75 +22,97 @@ button:focus-visible,.tile:focus-visible{outline:3px solid var(--nav);outline-of
 
 
 <style>
-.stage{position:relative;height:100vh;height:100dvh;background:var(--panel);background-image:radial-gradient(color-mix(in srgb,var(--mu) 26%,transparent) 1px,transparent 1.2px);background-size:22px 22px;overflow:hidden;touch-action:none;cursor:grab;user-select:none}
+.stage{position:relative;height:100vh;height:100dvh;background:linear-gradient(180deg,#fff 0,#fff 45%,#f7f3ea 100%);overflow:hidden;touch-action:none;cursor:grab;user-select:none}
 .stage.drag{cursor:grabbing}
-.world{position:absolute;left:0;top:0;transform-origin:0 0}
+.world{position:absolute;left:0;top:0;transform-origin:0 0;--k:.36}
 .world.ease{transition:transform .4s cubic-bezier(.3,.7,.2,1)}
 .world svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
-.lane{position:absolute;left:0;font-weight:900;font-size:30px;line-height:1.15}
-.lane small{display:block;font-weight:500;font-size:19px;color:var(--mu);margin-top:4px}
-.colh{position:absolute;font-weight:900;font-size:30px}
-.layer{position:absolute;line-height:1.2;white-space:nowrap}.layer b{display:block;font-size:34px;font-weight:900}.layer small{display:block;font-size:19px;color:var(--mu);margin-top:6px}.layer.c{text-align:center}.layer.c b{font-size:34px;color:var(--nav)}
-.band{position:absolute;border-radius:22px;background:color-mix(in srgb,var(--nav) 7%,transparent);border:2px dashed color-mix(in srgb,var(--nav) 30%,transparent)}
-.ux{position:absolute;z-index:2;right:10px;top:-17px;background:#fbbf24;color:#3b2700;font-size:17px;font-weight:900;border-radius:999px;padding:2px 12px;box-shadow:0 2px 6px rgba(0,0,0,.15);white-space:nowrap}
-.uxl{margin:6px 0 0;font-size:14px;background:color-mix(in srgb,#fbbf24 22%,var(--card));border-radius:8px;padding:6px 10px}.uxl b{color:light-dark(#8a5a00,#fbbf24)}
-.auto .uxl{font-size:14px;margin-top:6px}
-.tile{position:absolute;width:320px;background:var(--card);border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 6px 20px rgba(15,30,70,.10);border:2px solid transparent;padding:0;text-align:left;color:var(--ink);transition:border-color .2s,box-shadow .2s}
-.tile .tt{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:8px 12px 7px;font-weight:900;font-size:23px;line-height:1.2}
-.tile .tt i{font-style:normal;color:var(--mu);font-weight:500;font-size:15px;white-space:nowrap}
-.tile img{display:block;width:100%;height:200px;object-fit:cover;object-position:top;border-radius:0 0 10px 10px;pointer-events:none}
-.mk{height:200px;border-radius:0 0 10px 10px;background:light-dark(#f8fafc,#0f172a);padding:12px 14px;font-size:17px;overflow:hidden;pointer-events:none}
-.mk .mb{display:inline-block;background:light-dark(#e8eef7,#1e293b);border-radius:6px;padding:2px 10px;font-weight:700;margin-bottom:6px}
-.mk ul{list-style:none;margin:0;padding:0}.mk li{padding:1px 8px;border-radius:6px;color:var(--mu)}.mk li.on{color:var(--ink);font-weight:700;background:color-mix(in srgb,var(--nav) 14%,transparent)}.mk li ul{margin:2px 0 4px 14px}
-.mk.g table{border-collapse:collapse;width:100%;font-size:16px}.mk.g td,.mk.g th{border:1px solid var(--line);padding:3px 8px;text-align:left}.mk.g th{background:light-dark(#e8eef7,#1e293b)}
-.tile .big{display:none}
-.far .tile .tt{visibility:hidden}
-.far .tile .big{display:flex;position:absolute;inset:0;z-index:1;align-items:center;justify-content:center;text-align:center;padding:6%;border-radius:10px;font-weight:900;line-height:1.15;font-size:min(calc(15px / var(--k)),80px);color:var(--ink);background:color-mix(in srgb,var(--card) 72%,transparent);pointer-events:none}
-.far .ux{font-size:min(calc(10px / var(--k)),52px);top:-1.15em;right:0;padding:.1em .6em}
-.lane{cursor:zoom-in}
-.far .lane{font-size:min(calc(15px / var(--k)),80px)}.far .lane small{font-size:min(calc(11px / var(--k)),58px)}
-.far .layer b,.far .layer.c b{font-size:min(calc(16px / var(--k)),84px)}.far .layer small{font-size:min(calc(11px / var(--k)),58px)}
-.far .sheet{font-size:min(calc(12px / var(--k)),62px);display:flex;align-items:center;padding:4px 14px}.far .sheet small{display:none}
-.far .navl{display:none}
-.far .sheet{height:auto;min-height:84px}
-.tile.sel,.tile.cur{border-color:var(--nav);box-shadow:0 0 0 6px color-mix(in srgb,var(--nav) 28%,transparent),0 10px 30px rgba(15,30,70,.18)}
-.dim .tile:not(.sel):not(.cur):not(.near) img{filter:grayscale(1) brightness(1.08) contrast(.55)}
-.dim .tile:not(.sel):not(.cur):not(.near) .tt{color:var(--mu)}
-.dim .tile:not(.sel):not(.cur):not(.near) .big{color:var(--mu);background:color-mix(in srgb,var(--card) 55%,transparent)}
-.sheet{position:absolute;width:300px;height:84px;border-radius:12px;background:var(--card);border:2.5px solid var(--line);padding:10px 14px;font-weight:900;font-size:21px;line-height:1.25;transition:border-color .2s,background .2s}
-.sheet small{display:block;font-weight:500;font-size:15px;color:var(--mu);margin-top:3px}
-.sheet.r{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 12%,var(--card))}
-.sheet.w{border-color:var(--red);background:color-mix(in srgb,var(--red) 14%,var(--card))}
-.nav{fill:none;stroke:var(--nav);stroke-width:3;stroke-dasharray:8 10;opacity:.5}
-.nav.on{opacity:1;stroke-width:5;animation:dash 1.4s linear 3}
-.navl{font:700 18px "Noto Sans TC",system-ui,sans-serif;fill:var(--nav)}
-.rt{fill:none;stroke:var(--line);stroke-width:3;stroke-linejoin:round;opacity:0;transition:opacity .25s,stroke .25s}
-.alldata .rt{opacity:.75}
-.rt.on{opacity:1;stroke-width:5}.rt.on.r{stroke:var(--blue)}.rt.on.w{stroke:var(--red)}
-.stage.on .rt.on{stroke-width:12}.stage.on .nav.on{stroke-width:9}.stage.on .sheet.r,.stage.on .sheet.w{border-width:6px}
-.dot.r{fill:var(--blue)}.dot.w{fill:var(--red)}.dot.n{fill:var(--nav)}
-@keyframes dash{to{stroke-dashoffset:-36}}
+/* 角色色:學院人員=金、管理員=藍、試算表=灰 */
+.r-c{--role:#8c7040;--tint:#faf6ec;--edge:#eadfc6}.r-a{--role:#00517d;--tint:#f2f6f9;--edge:#d9e4ec}.r-s{--role:#5d6469;--tint:#f5f5f4;--edge:#dedfdf}
+.grp{position:absolute;border-radius:30px;background:var(--tint);border:2px solid var(--edge);transition:border-color .2s}
+.grp.hot{border-color:var(--role)}
+.lane{position:absolute;display:flex;align-items:center;gap:.5em;height:76px;font-weight:900;font-size:clamp(26px,calc(15px / var(--k)),46px);line-height:1;white-space:nowrap;cursor:zoom-in;color:var(--ink)}
+.lane i{font-style:normal;color:var(--role)}
+.lane small{font-weight:500;font-size:.76em;color:var(--mu)}
+.tile{position:absolute;width:320px;height:272px;background:none;border:0;padding:0;color:var(--ink);text-align:center;transition:opacity .2s}
+.tile .sh{display:block;position:relative;width:320px;height:200px;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 0 0 2px #c9caca,0 12px 26px rgba(0,50,80,.10);transition:box-shadow .2s}
+.tile img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;pointer-events:none}
+.tile .tt{display:block;margin-top:16px;font-weight:700;font-size:clamp(22px,calc(14.5px / var(--k)),43px);line-height:1.15;white-space:nowrap}
+.tile .st{position:absolute;right:10px;top:10px;z-index:1;display:block;border-radius:999px;background:var(--sun);color:#1d2327;font-weight:900;font-size:20px;line-height:1;padding:7px 12px}
+.tile:hover .sh{box-shadow:0 0 0 5px var(--role),0 14px 30px rgba(0,50,80,.18)}
+.tile.sel .sh,.tile.cur .sh{box-shadow:0 0 0 9px var(--role),0 20px 46px rgba(0,50,80,.28)}
+.dim .tile:not(.sel):not(.cur):not(.near){opacity:.38}
+.dim .tile.sel .tt,.dim .tile.cur .tt{color:var(--role)}
+.far .tile .st b{display:none}.far .tile .st{font-size:28px;padding:7px 9px}
+/* 小地圖(自動展示時):只留縮圖,名稱只標目前的畫面 */
+.mini .tile .tt{visibility:hidden}.mini .tile .st{display:none}
+.mini .tile.cur .tt,.mini .tile.sel .tt{visibility:visible;font-size:calc(13px / var(--k));width:560px;margin-left:-120px}
+.mini .lane{font-size:min(calc(12px / var(--k)),74px)}.mini .lane small{display:none}
+.mini .hero{visibility:hidden}
+.mk{height:100%;background:#f8fafc;color:#1e293b;padding:12px 16px;font-size:17px;overflow:hidden;pointer-events:none;text-align:left}
+.mk .mb{display:inline-block;background:#e2e8f0;border-radius:6px;padding:2px 10px;font-weight:700;margin-bottom:6px}
+.mk ul{list-style:none;margin:0;padding:0}.mk li{padding:1px 8px;border-radius:6px;color:#64748b}.mk li.on{color:#0f172a;font-weight:700;background:#d7f5e4}.mk li ul{margin:2px 0 4px 14px}
+.mk.g table{border-collapse:collapse;width:100%;font-size:16px}.mk.g td,.mk.g th{border:1px solid #cbd5e1;padding:3px 8px;text-align:left}.mk.g th{background:#e2e8f0}
+.hero{position:absolute;display:flex;flex-direction:column;justify-content:center;gap:26px;padding:0 20px}
+.hero b{font-size:78px;font-weight:900;line-height:1.1}.hero b i{font-style:normal;color:var(--mu);font-weight:400;margin:0 .18em}
+.hero p{margin:0;font-size:37px;line-height:1.45;color:var(--mu)}
+.hero .lgs{display:flex;gap:36px;font-size:34px}.hero .ls{font-size:22px;width:38px;height:38px;border-radius:50%;background:var(--sun);color:#1d2327;display:grid;place-items:center}.hero .lgs span{display:flex;align-items:center;gap:14px}.hero .lgs i{width:54px;height:9px;border-radius:5px}
+.band{position:absolute;border-radius:26px;background:var(--sand);border:2px solid var(--gold)}
+.cap{position:absolute;display:flex;flex-direction:column;justify-content:center;font-weight:900;font-size:clamp(26px,calc(15px / var(--k)),46px);line-height:1.2;white-space:nowrap}
+.cap.srv{background:var(--sand);padding:0 24px 0 20px;border-radius:22px}
+.cap small{font-weight:500;font-size:.72em;color:var(--mu)}.cap.srv small{color:#4a4230}
+.sheet{position:absolute;width:300px;height:104px;border-radius:16px;background:var(--card);border:2px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:clamp(24px,calc(13.5px / var(--k)),40px);line-height:1.15;transition:border-color .2s,background .2s}
+.sheet small{font-weight:500;font-size:19px;color:var(--mu);margin-top:4px}.far .sheet small{display:none}
+.mini .sheet{font-size:calc(11.5px / var(--k));line-height:1.1;height:176px;word-break:break-all}.mini .cap small{display:none}.mini .cap{font-size:min(calc(12px / var(--k)),74px)}
+.dim .sheet:not(.r):not(.w){opacity:.4}
+.sheet.r{border-color:var(--blue);background:#e6eff5;color:var(--blue);box-shadow:0 0 0 5px color-mix(in srgb,var(--blue) 35%,transparent)}
+.sheet.w{border-color:var(--red);background:#faeaec;color:var(--red);box-shadow:0 0 0 5px color-mix(in srgb,var(--red) 35%,transparent)}
+.nav{fill:none;stroke:var(--seq);stroke-width:2.5px;vector-effect:non-scaling-stroke;stroke-linecap:round;opacity:0}
+.nav.adj{opacity:.8}.nav.on{opacity:1;stroke:#5d6469;stroke-width:3px;stroke-dasharray:6 8;animation:dash 1s linear 4}
+.dim .nav.adj:not(.on){opacity:.15}
+.rt{fill:none;stroke:#cfd3d5;stroke-width:1.25px;vector-effect:non-scaling-stroke;transition:opacity .25s,stroke .25s}
+.dim .rt:not(.on){opacity:.25}
+.rt.on{stroke-width:2px;opacity:.55}.rt.on.r{stroke:var(--blue)}.rt.on.w{stroke:var(--red)}
+/* 流動的數據:光尾 + 圓點 */
+.bm{--c:var(--blue2)}.bm.w{--c:var(--red)}.bm.n{--c:var(--seq)}.bm path{fill:none;stroke:var(--c);stroke-linecap:round;stroke-width:calc(3px / var(--k));opacity:.22}.bm circle{fill:var(--c);stroke:#fff;stroke-width:calc(1.5px / var(--k))}
+.sheet.hit,.tile.hit .sh{animation:hit .6s ease-out}@keyframes hit{0%{outline:0 solid var(--hc)}30%{outline:10px solid var(--hc)}100%{outline:22px solid transparent}}
+.uxl{margin:0;font-size:14px;background:#faf3e0;color:#3d3420;border-radius:8px;padding:6px 10px}.uxl b{color:#7a5a12}
+.auto .uxl{margin-top:6px}
+@keyframes dash{to{stroke-dashoffset:-28}}
 .tools{position:absolute;right:12px;top:12px;display:flex;gap:6px;z-index:6}
-.tools button,.tools label{min-height:40px;min-width:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:15px;padding:4px 12px;display:inline-flex;align-items:center;gap:6px}
-.tools input{width:18px;height:18px;margin:0}
+.tools button{justify-content:center;min-height:40px;min-width:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:15px;padding:0;display:inline-flex;align-items:center;gap:6px}
+.ic{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.ic .f{fill:currentColor;stroke-width:1}
 .hint{position:absolute;right:12px;bottom:10px;font-size:13px;color:var(--mu);z-index:3;background:color-mix(in srgb,var(--panel) 85%,transparent);padding:2px 8px;border-radius:6px}
 /* 自動展示:左邊是游標操作中的展示版 */
-.auto{position:absolute;left:14px;top:calc(var(--top,70px) + 8px);bottom:14px;width:calc(56% - 20px);z-index:5;display:none;flex-direction:column;background:var(--card);border-radius:14px;box-shadow:0 16px 44px rgba(10,20,50,.28);overflow:hidden;cursor:default}
+.auto{position:absolute;left:14px;top:calc(var(--top,70px) + 8px);bottom:14px;width:calc(53% - 20px);z-index:5;display:none;flex-direction:column;background:var(--card);border-radius:14px;border:1.5px solid var(--line);box-shadow:0 16px 44px rgba(0,50,80,.16);overflow:hidden;cursor:default}
 .stage.on .auto{display:flex}
-.auto .ah{padding:12px 16px 10px;border-bottom:1px solid var(--line)}
-.auto .ak{font-size:14px;color:var(--mu);display:flex;justify-content:space-between;gap:10px}
-.auto .at{font-size:20px;font-weight:900;line-height:1.25;margin-top:2px}
-.auto .as{font-size:15px;margin-top:4px;min-height:3.1em}
-.auto .pb{height:4px;background:var(--line);border-radius:2px;margin-top:8px;overflow:hidden}.auto .pb i{display:block;height:100%;width:0;background:var(--nav);transition:width .4s}
-.auto .ac{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-.auto .ac button{min-height:40px;padding:4px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:700}
-.auto .ac button.pri{background:var(--nav);border-color:var(--nav);color:#fff}
+.auto .ah{display:grid;grid-template:"k a" auto "t a" auto "s s" auto "x x" auto "c c" auto "p p" auto / 1fr auto;column-gap:12px;padding:10px 14px 0;border-bottom:1px solid var(--line)}
+.auto .ak{grid-area:k;font-size:14px;color:var(--mu);display:flex;gap:10px}#aN{font-variant-numeric:tabular-nums;white-space:nowrap}
+.auto .at{grid-area:t;font-size:20px;font-weight:900;line-height:1.25;margin-top:2px}
+.auto .as{grid-area:s;font-size:15px;line-height:1.5;margin-top:4px;min-height:3em}#aX{grid-area:x}#aC{grid-area:c}
+.auto .pb{grid-area:p;height:4px;background:var(--line);margin:10px -14px 0;overflow:hidden}.auto .pb i{display:block;height:100%;width:0;background:var(--nav);transition:width .4s}
+.auto .ac{grid-area:a;display:flex;gap:4px;align-self:center}
+.auto .ac button{width:40px;height:40px;padding:0;border-radius:10px;border:0;background:none;color:var(--ink);display:grid;place-items:center}
+.auto .ac button:hover{background:#eef2f4}.auto .ac #aPause{background:var(--nav);color:#fff}.auto .ac button[hidden]{display:none}
+.fs{display:none}
+/* 全視窗:操作畫面填滿,說明收成底部一列(不蓋住畫面) */
+.stage.on.full .auto{inset:0;width:auto;height:auto;border-radius:0;z-index:20;flex-direction:column-reverse;box-shadow:none}
+.full .auto .ah{grid-template:"p p p p" auto "a t x f" auto "a s s f" auto / auto auto 1fr auto;column-gap:18px;padding:0 18px 10px;border:0;border-top:1px solid var(--line)}
+.full .auto .pb{margin:0 -18px 8px}.full .auto .ak{display:none}.full .auto .as{min-height:0;margin-top:2px}.full #aC{display:none}
+.full .auto #aX{align-self:center}.full .auto .uxl{margin:0;display:inline-block;padding:2px 10px;font-size:0}.full .auto .uxl b{font-size:13px}
+.full .auto .fs{grid-area:f;align-self:center;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;white-space:nowrap}
+.fs b{padding:6px 12px;border-radius:9px;border:1.5px solid var(--line);background:#fff}.fs b.sv{background:var(--sand);border-color:var(--gold)}
+.fs .tb{display:grid;gap:3px;font-size:13px;max-width:230px;white-space:normal;line-height:1.35}.fs .tb .r{color:var(--blue)}.fs .tb .w{color:var(--red)}
+.fs .wr{display:grid;gap:7px;width:58px}.fs .wr i{display:block;height:3px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--c) 50%,transparent) 0 0/58px 3px,color-mix(in srgb,var(--c) 20%,#fff);animation:wr 1.3s linear infinite}
+.fs .wr .r{--c:var(--blue2);animation-direction:reverse}.fs .wr .w{--c:var(--red)}@keyframes wr{from{background-position:-58px 0,0 0}to{background-position:58px 0,0 0}}
+.fs .wr i{background-repeat:no-repeat,repeat}.paused .fs .wr i,.still .fs .wr i{animation-play-state:paused}
+@media(max-width:1240px){.full .auto .fs{display:none}}
 .auto .fr{position:relative;flex:1;overflow:hidden;background:#fff}
 .amock{position:absolute;inset:0;background:var(--card);padding:clamp(16px,3vw,40px);overflow:auto;z-index:2}.amock .mk{height:auto;font-size:clamp(17px,1.6vw,24px);border-radius:12px;border:1px solid var(--line);max-width:640px}.amock p{max-width:46ch;color:var(--mu)}
-.auto iframe{position:absolute;left:0;top:0;width:1280px;height:800px;border:0;transform-origin:0 0;background:#fff}
+.auto iframe{color-scheme:light;position:absolute;left:0;top:0;width:1280px;height:800px;border:0;transform-origin:0 0;background:#fff}
 @media(max-height:640px){.auto .as{min-height:0}.info{max-height:calc(100dvh - 90px);overflow:auto}}
 /* 白板上的浮動列 */
-.bar{position:absolute;left:12px;top:12px;z-index:7;max-width:calc(100% - 370px);display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(6px);border:1.5px solid var(--line);border-radius:12px;padding:6px 8px 6px 14px;box-shadow:0 4px 16px rgba(15,30,70,.08)}
+.bar{position:absolute;left:12px;top:12px;z-index:7;max-width:calc(100% - 240px);display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(6px);border:1.5px solid var(--line);border-radius:12px;padding:6px 8px 6px 14px;box-shadow:0 4px 16px rgba(15,30,70,.08)}
 .bar h1{margin:0;font-size:16px;font-weight:900;white-space:nowrap}
 .bar>*,.flows button{flex-shrink:0}
 .flows{display:flex;flex-wrap:wrap;gap:5px}
@@ -105,37 +126,45 @@ button:focus-visible,.tile:focus-visible{outline:3px solid var(--nav);outline-of
 .about p{margin:0 0 8px}.about a{color:var(--nav);font-weight:700}.about p:last-child{margin:0;color:var(--mu);font-size:13px}
 .lg{display:inline-flex;align-items:center;gap:5px;margin-right:12px}.lg i{display:inline-block;width:18px;height:4px;border-radius:2px}
 .hint{max-width:calc(100% - 24px)}
-.info{position:absolute;left:12px;bottom:12px;z-index:6;width:min(560px,calc(100% - 24px));background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 44px 12px 16px;box-shadow:0 12px 32px rgba(15,30,70,.16);cursor:default;display:grid;gap:8px}
+.info{position:absolute;right:12px;top:calc(var(--top,60px) + 10px);z-index:6;width:350px;max-height:calc(100% - var(--top,60px) - 56px);overflow:auto;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 18px 46px rgba(0,50,80,.16);cursor:default;display:grid;gap:12px;align-content:start}
+#iImg{border-radius:10px;overflow:hidden;aspect-ratio:16/10;background:#fff;box-shadow:inset 0 0 0 1px var(--line);border:1px solid var(--line)}#iImg img{display:block;width:100%;height:100%;object-fit:cover}
+#iX2:empty{display:none}#iX2{margin-top:8px}
+.next{display:grid;gap:6px}.next:empty{display:none}.next em{font-style:normal;font-size:13px;color:var(--mu)}.next button{display:flex;justify-content:space-between;gap:10px;min-height:38px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:#f7f8f8;color:var(--ink);font-size:14.5px;font-weight:700;align-items:center}.next button:hover{border-color:var(--nav)}.next button span{color:var(--mu);font-weight:500;font-size:13px}
 .info[hidden]{display:none}
 .info h2{margin:0;font-size:19px;line-height:1.25;font-weight:900}
 .info .lanei{color:var(--mu);font-size:13px}
 .info p{margin:2px 0 0;font-size:14.5px}
-.info .x{position:absolute;right:8px;top:8px;width:32px;height:32px;border-radius:8px;border:0;background:transparent;color:var(--mu);font-size:20px;line-height:1}
+.info .x{position:absolute;right:20px;top:20px;z-index:1;width:32px;height:32px;border-radius:50%;border:0;background:rgba(29,35,39,.78);color:#fff;font-size:20px;line-height:1}
 .stage.on .info{display:none}
 .ctl button{min-height:38px;padding:4px 14px;border-radius:10px;border:1.5px solid var(--nav);background:var(--nav);color:#fff;font-weight:700}
-#aC{display:none}.auto .ac button:disabled{opacity:.6;cursor:default}
+#aC{display:none}.auto .ac button:disabled{opacity:.35;cursor:default}
 @media(max-width:1240px){.bar{max-width:calc(100% - 24px);flex-wrap:nowrap;overflow-x:auto;padding-right:8px;scrollbar-width:none}.bar .flows{flex-wrap:nowrap}.flows button{white-space:nowrap}
  .tools{top:auto;bottom:12px}.hint{display:none}}
-@media(max-width:900px){#aC{display:flex;margin-top:6px}#aC span{font-size:12.5px;padding:1px 9px}.auto .as{min-height:0}
- .auto{left:8px;right:8px;width:auto;bottom:auto;height:min(58%,calc(62vw + 200px))}
- .info{bottom:64px}}
+@media(max-width:900px){#aC{display:flex;margin-top:6px}#aC span{font-size:12.5px;padding:1px 9px}.auto .as{min-height:0}.auto .ac button{width:36px}
+ .stage:not(.full) .auto{left:8px;right:8px;width:auto;bottom:auto;height:min(58%,calc(62vw + 200px))}
+ .full .auto .ah{grid-template:"p p" auto "t a" auto "s s" auto "x x" auto / 1fr auto}}
+@media(max-width:600px){.auto .ah{grid-template:"k a" auto "t t" auto "s s" auto "x x" auto "c c" auto "p p" auto / 1fr auto;padding-top:4px}.auto .ak{align-self:center;min-width:0}#aK{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.stage:not(.full) .auto .uxl{display:inline-block;padding:2px 10px;font-size:0}.stage:not(.full) .auto .uxl b{font-size:13px}
+ .full .auto .ah{grid-template:"p p" auto "k a" auto "t t" auto "s s" auto / 1fr auto}.full .auto .ak{display:flex}.full .auto #aX{display:none}
+ .info{left:12px;right:12px;top:auto;bottom:64px;width:auto;max-height:46%}#iImg{display:none}.info .x{right:10px;top:10px}}
 </style>
 <main class="stage" id="stage" aria-label="畫面地圖畫布">
 <div class="bar" id="bar"><h1>評核系統畫面地圖</h1><div class="flows" id="flows"><button type="button" class="play" data-f="all">▶ 自動展示</button></div><button type="button" class="ib" id="ab" aria-expanded="false" aria-controls="about" aria-label="說明與展示帳號">i</button></div>
-<div class="about" id="about" hidden><p><b>這張白板怎麼看</b>:由左到右分三層。<b>①</b> 使用者在網站上看到的畫面 → <b>②</b> 伺服器(Google 幫你執行的程式,負責確認身分與計算)→ <b>③</b> 資料表(一份 Google 試算表,當作資料庫)。</p><p>按「▶ 自動展示」,游標會自己操作系統,白板同步亮出目前的畫面,以及這一步經過伺服器讀寫了哪些資料表。黃色★標籤是 UI 設計重點。</p><p><span class="lg"><i style="background:var(--nav)"></i>操作順序</span><span class="lg"><i style="background:var(--blue)"></i>讀取</span><span class="lg"><i style="background:var(--red)"></i>寫入</span></p><p>展示帳號:管理員 <b>admin</b>、學院人員 <b>college</b>,密碼 <b>demo1234</b></p><p>想自己架一套?<a href="https://github.com/Lag-master/eval-system#2-從零安裝" target="_blank" rel="noopener">看從零安裝說明 ↗</a>(免費,只需要 Google 帳號)</p><p>個人作品展示,並非任何學校的正式系統。展示版執行正式系統的程式,只把 Google 試算表換成瀏覽器裡的虛構資料,修改不會影響任何真實資料,重新整理即還原。</p></div>
-<div class="tools"><button type="button" id="zout" aria-label="縮小">−</button><button type="button" id="zin" aria-label="放大">+</button><button type="button" id="fit">全覽</button><label><input type="checkbox" id="all">顯示所有資料線</label></div>
+<div class="about" id="about" hidden><p><b>怎麼看</b>:每個區塊是一段操作流程,縮圖都是真實畫面。點一個畫面,會亮出它經過<b>伺服器</b>(Google 幫你執行的程式,負責確認身分與計算)讀寫了哪些<b>資料表</b>(一份 Google 試算表,當作資料庫)。</p><p>數據會一直流動:<b style="color:var(--blue)">藍色是讀取</b>,從資料表送到畫面;<b style="color:var(--red)">紅色是寫入</b>,從畫面存進資料表。右上角可以暫停。</p><p>按「▶ 自動展示」,游標會自己操作系統給你看,可切換全視窗。★ 是 UI 設計重點。</p><p><span class="lg"><i style="background:var(--seq)"></i>操作順序</span><span class="lg"><i style="background:var(--blue)"></i>讀取</span><span class="lg"><i style="background:var(--red)"></i>寫入</span></p><p>展示帳號:管理員 <b>admin</b>、學院人員 <b>college</b>,密碼 <b>demo1234</b></p><p>想自己架一套?<a href="https://github.com/Lag-master/eval-system#2-從零安裝" target="_blank" rel="noopener">看從零安裝說明 ↗</a>(免費,只需要 Google 帳號)</p><p>個人作品展示,並非任何學校的正式系統。展示版執行正式系統的程式,只把 Google 試算表換成瀏覽器裡的虛構資料,修改不會影響任何真實資料,重新整理即還原。</p></div>
+<div class="tools"><button type="button" id="flow" aria-label="暫停數據流動" title="暫停數據流動"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button><button type="button" id="zout" aria-label="縮小" title="縮小"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><button type="button" id="zin" aria-label="放大" title="放大"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" id="fit" aria-label="全覽" title="全覽"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg></button></div>
 <div class="world" id="world"><svg id="lines"></svg></div>
 <section class="auto" id="auto" aria-label="自動展示" aria-live="polite">
-<div class="ah"><div class="ak"><span id="aK"></span><span id="aN"></span></div><div class="at" id="aT"></div><div class="as" id="aS"></div><div id="aX"></div><div class="chips" id="aC"></div><div class="pb"><i id="aP"></i></div>
-<div class="ac"><button type="button" id="aPause" class="pri">暫停</button><button type="button" id="aSkip">下一步</button><button type="button" id="aStop">結束展示</button></div></div>
+<div class="ah"><div class="ak"><span id="aK"></span><span id="aN"></span></div><div class="at" id="aT"></div><div class="as" id="aS"></div><div id="aX"></div><div class="chips" id="aC"></div><div class="fs" id="aF" aria-hidden="true"></div><div class="pb"><i id="aP"></i></div>
+<div class="ac"><button type="button" id="aPrev" aria-label="回到這一段開頭(再按一次到上一段)" title="回到這一段開頭(再按一次到上一段)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M19 5v14L8.5 12z"/><path d="M6 5v14"/></svg></button><button type="button" id="aPause" aria-label="暫停" title="暫停"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button><button type="button" id="aSkip" aria-label="下一步" title="下一步"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M5 5v14l10.500-7z"/><path d="M18 5v14"/></svg></button><button type="button" id="aFull" aria-label="全視窗播放" title="全視窗播放"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button type="button" id="aStop" aria-label="結束展示" title="結束展示"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
 <div class="fr" id="aFr"><iframe id="aDemo" title="自動展示中的展示版" tabindex="-1"></iframe><div class="amock" id="aMock" hidden></div></div>
 </section>
 <section class="info" id="info" aria-live="polite" hidden><button type="button" class="x" id="iX" aria-label="關閉說明">×</button>
+<div id="iImg"></div>
 <div><div class="lanei" id="iLane"></div><h2 id="iT"></h2><p id="iS"></p><div id="iX2"></div></div>
 <div class="chips" id="iC"></div>
 <div class="ctl"><button type="button" id="try" hidden>自己操作這個畫面</button></div>
+<div class="next" id="iN"></div>
 </section>
-<div class="hint">拖曳或滾輪移動・Ctrl+滾輪縮放・點列名或畫面可放大・資料皆為虛構</div>
+<div class="hint">拖曳或滾輪移動・Ctrl+滾輪縮放・點區塊標題可放大・資料皆為虛構</div>
 </main>
 
 <style>
@@ -144,12 +173,12 @@ button:focus-visible,.tile:focus-visible{outline:3px solid var(--nav);outline-of
 .chips span.w{border-color:var(--red);color:var(--red)}
 .chips em{font-style:normal;color:var(--mu);font-size:14px}
 dialog{width:min(1280px,96vw);height:min(900px,94vh);padding:0;border:0;border-radius:16px;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
-dialog::backdrop{background:rgba(8,14,30,.55)}
+dialog::backdrop{background:rgba(20,35,45,.5)}
 dialog .dh{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--line)}
 dialog .dh b{font-size:17px;font-weight:900}
 dialog .dh .chips{flex:1}
 dialog .dh button{min-height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;padding:4px 14px}
-dialog iframe{display:block;width:100%;height:calc(100% - 62px);border:0;background:#fff}
+dialog iframe{color-scheme:light;display:block;width:100%;height:calc(100% - 62px);border:0;background:#fff}
 </style>
 
 <dialog id="live" aria-label="展示版自己操作"><div class="dh"><b id="lT">自己操作</b><div class="chips" id="lC"><em>每一步讀寫了哪些資料表,會顯示在這裡</em></div><button type="button" id="lReset">重新載入展示資料</button><button type="button" id="lClose">關閉</button></div><iframe id="demo" title="評核查詢系統展示版"></iframe></dialog>
@@ -228,83 +257,91 @@ function mock(id) {
   return '<div class="mk"><div class="mb">評核系統 ▾</div><ul>' + top.map(t => `<li class="${t === m[0] ? 'on' : ''}">${t}${t === m[0] && m[1].length ? '<ul>' + m[1].map((x, i) => `<li class="${i === m[2] ? 'on' : ''}">${x}</li>`).join('') + '</ul>' : ''}</li>`).join('') + '</ul></div>';
 }
 // ---------- 版面 ----------
-const SHW = 300; const TW = 320, TH = 246, LX = 400, GX = 90, GY = 140, Y0 = 240;
-const rowY = r => Y0 + r * (TH + GY);
-const XS = LX + 6 * (TW + GX) + 400;                 // 工作表欄
-const WW = XS + SHW + 30, WH = rowY(LANES.length) - GY + 70;
+// 七段流程排成四列區塊;伺服器與資料表在最下面。資料線:畫面 → 區塊下方 → 左右外側 → 伺服器 → 資料表
+const TW = 320, TH = 272, PX = 370, MX = 74, GH = 378, RH = 430, FW = 3410;
+const gw = n => PX * n + 18;
+const GP = [[0, 0, 6], [0, 1, 4], [gw(4) + 44, 1, 5], [0, 2, 4], [gw(4) + 44, 2, 5], [0, 3, 3], [gw(3) + 44, 3, 6]].map(([x, r, n]) => ({ x: MX + x, y: r * RH, w: gw(n), h: GH, row: r }));
+const NAME = ['查詢', '查詢與編輯', '優良獎勵', '上傳評核表', '課程對照', '教師變動', '試算表選單'];
+const ROLE = ['c', 'a', 'a', 'a', 'a', 'a', 's'], RNAME = { c: '學院人員', a: '管理員', s: '管理員在 Google 試算表操作' };
+const BY0 = 3 * RH + GH + 56, BH = 112, TY = BY0 + BH + 76;      // 伺服器、資料表的位置
+const WW = FW + MX * 2, WH = TY + 104;
 const pos = {};
-S.forEach(([id, r, c]) => { pos[id] = { x: LX + c * (TW + GX), y: rowY(r), w: TW, h: TH }; });
-const span = rowY(LANES.length - 1) + TH - Y0, sg = (span - 84) / (SH.length - 1);
-SH.forEach(([id], i) => { pos['#' + id] = { x: XS, y: Y0 + i * sg, w: SHW, h: 84 }; });
+S.forEach(([id, r, c]) => { pos[id] = { x: GP[r].x + 34 + c * PX, y: GP[r].y + 76, w: TW, h: TH }; });
+SH.forEach(([id], i) => { pos['#' + id] = { x: MX + (i + 1) * (FW - 300) / 9, y: TY, w: 300, h: 104 }; });
 const world = $('world'), svg = $('lines'), NS = 'http://www.w3.org/2000/svg';
 svg.setAttribute('width', WW); svg.setAttribute('height', WH); world.style.width = WW + 'px'; world.style.height = WH + 'px';
-let html = LANES.map((l, i) => `<div class="lane" tabindex="0" role="button" data-r="${i}" title="放大這一列" style="top:${rowY(i) + 70}px;width:${LX - 40}px">${l[0]}<small>${l[1]}</small></div>`).join('');
-const BX0 = LX + 5 * (TW + GX) + TW + 60, BX1 = XS - 60;   // 伺服器色帶(資料線的幹線都在這一帶)
-html = `<div class="band" style="left:${BX0}px;top:16px;width:${BX1 - BX0}px;height:${WH - 26}px"></div>` + html;
-html += `<div class="layer" style="left:${LX}px;top:14px"><b>① 使用者畫面</b><small>每個縮圖都是真實畫面,點一下看說明</small></div>`;
-html += `<div class="layer c" style="left:${BX0}px;top:14px;width:${BX1 - BX0}px"><b>② 伺服器</b><small>確認身分・計算</small></div>`;
-html += `<div class="layer" style="left:${XS}px;top:14px"><b>③ 資料表</b><small>Google 試算表</small></div>`;
-html += S.map(([id, r, , t]) => `<button type="button" class="tile${id[0] === 'm' ? ' sm' : ''}" id="t_${id}" data-id="${id}" style="left:${pos[id].x}px;top:${pos[id].y}px">${UX[id] ? `<span class="ux">★ ${UX[id][0]}</span>` : ''}<span class="big" aria-hidden="true">${t}</span><span class="tt">${t}<i>${id[0] === 'm' ? '試算表' : LANES[r][0]}</i></span>${id[0] === 'm' ? mock(id) : `<img src="img/${id}.jpg" alt="${t}畫面" loading="lazy" width="800" height="500">`}</button>`).join('');
-html += SH.map(([id, d]) => `<div class="sheet" id="h_${id}" style="left:${pos['#' + id].x}px;top:${pos['#' + id].y}px">${id}<small>${d}</small></div>`).join('');
+const box = (x, y, w, h) => `left:${x}px;top:${y}px;width:${w}px;height:${h}px`;
+world.insertAdjacentHTML('afterbegin', GP.map((g, i) => `<div class="grp r-${ROLE[i]}" style="${box(g.x, g.y, g.w, g.h)}"></div>`).join('') + `<div class="band" style="${box(MX, BY0, FW, BH)}"></div>`);
+let html = GP.map((g, i) => `<div class="lane r-${ROLE[i]}" tabindex="0" role="button" data-r="${i}" title="放大這一段" style="left:${g.x + 34}px;top:${g.y}px"><i>${i + 1}</i>${NAME[i]}<small>${RNAME[ROLE[i]]}</small></div>`).join('');
+html += `<div class="hero" style="${box(MX + gw(6) + 44, 0, gw(3), GH)}"><b>畫面<i>→</i>伺服器<i>→</i>資料表</b><p>點一個畫面,看它經過伺服器讀寫了哪些資料。</p><div class="lgs"><span><i style="background:var(--blue)"></i>讀取 ↑</span><span><i style="background:var(--red)"></i>寫入 ↓</span><span><i style="background:var(--seq)"></i>操作順序</span><span><b class="ls">★</b>設計重點</span></div></div>`;
+html += S.map(([id, r, , t]) => `<button type="button" class="tile r-${ROLE[r]}" id="t_${id}" data-id="${id}" style="left:${pos[id].x}px;top:${pos[id].y}px"><span class="sh">${UX[id] ? `<span class="st">★<b> ${UX[id][0]}</b></span>` : ''}${id[0] === 'm' ? mock(id) : `<img src="img/${id}.jpg" alt="" loading="lazy" draggable="false">`}</span><span class="tt">${t}</span></button>`).join('');
+html += `<div class="cap srv" style="left:${MX + 14}px;top:${BY0 + 4}px;height:${BH - 8}px">伺服器<small>確認身分、計算</small></div><div class="cap" style="left:${MX + 34}px;top:${TY}px;height:104px">資料表<small>Google 試算表</small></div>`;
+html += SH.map(([id, d]) => `<div class="sheet" id="h_${id}" style="left:${pos['#' + id].x}px;top:${TY}px">${id}<small>${d}</small></div>`).join('');
 world.insertAdjacentHTML('beforeend', html);
 const el = (t, a, p) => { const e = document.createElementNS(NS, t); Object.entries(a).forEach(([k, v]) => e.setAttribute(k, v)); p && p.appendChild(e); return e; };
 const gRt = el('g', {}, svg), gNav = el('g', {}, svg), gDots = el('g', {}, svg);
+// 折線轉圓角
+function round(P, R) {
+  let d = `M${P[0][0]} ${P[0][1]}`;
+  for (let i = 1; i < P.length - 1; i++) {
+    const [a, b, c] = [P[i - 1], P[i], P[i + 1]], l1 = Math.hypot(b[0] - a[0], b[1] - a[1]), l2 = Math.hypot(c[0] - b[0], c[1] - b[1]), r = Math.min(R, l1 / 2, l2 / 2) || 0;
+    if (r) d += ` L${b[0] - (b[0] - a[0]) / l1 * r} ${b[1] - (b[1] - a[1]) / l1 * r} Q${b[0]} ${b[1]} ${b[0] + (c[0] - b[0]) / l2 * r} ${b[1] + (c[1] - b[1]) / l2 * r}`;
+  }
+  return d + ` L${P[P.length - 1].join(' ')}`;
+}
+// 操作順序:相鄰的畫面平常就有小箭頭,其他的選到才出現
 const navP = {};
-NAV.forEach(([a, b, lab]) => {
-  const A = pos[a], B = pos[b]; let d, lx, ly, anc = 'middle';
-  if (A.y === B.y && B.x - A.x <= TW + GX + 1) { d = `M${A.x + A.w} ${A.y + 130} L${B.x} ${B.y + 130}`; lx = (A.x + A.w + B.x) / 2; ly = A.y + 118; }
-  else if (A.y === B.y) { d = `M${A.x + A.w / 2} ${A.y} C ${A.x + A.w / 2} ${A.y - 60}, ${B.x + B.w / 2} ${B.y - 60}, ${B.x + B.w / 2} ${B.y}`; lx = (A.x + B.x + A.w) / 2; ly = A.y - 48; }
-  else if (A.x === B.x && B.y - A.y > TH + GY + 1) { d = `M${A.x} ${A.y + 200} C ${A.x - 80} ${A.y + 200}, ${B.x - 80} ${B.y + 200}, ${B.x} ${B.y + 200}`; lx = A.x - 14; ly = B.y + 238; anc = 'end'; }
-  else { d = `M${A.x + A.w / 2 - 40} ${A.y + A.h} L${B.x + B.w / 2 - 40} ${B.y}`; lx = A.x + A.w / 2 - 50; ly = (A.y + A.h + B.y) / 2 + 30; anc = 'end'; }
-  navP[a + '>' + b] = el('path', { d, class: 'nav' }, gNav);
-  const t = el('text', { x: lx, y: ly, class: 'navl', 'text-anchor': anc }, gNav); t.textContent = lab;
+NAV.forEach(([a, b]) => {
+  const A = pos[a], B = pos[b], same = BY[a][1] === BY[b][1], adj = same && B.x - A.x === PX, m = A.y + 100, c1 = A.x + TW / 2, c2 = B.x + TW / 2; let d;
+  if (adj) d = `M${A.x + TW + 13} ${m} L${B.x - 13} ${m} M${B.x - 23} ${m - 10} L${B.x - 13} ${m} L${B.x - 23} ${m + 10}`;
+  else if (same) d = round([[c1, A.y], [c1, A.y - 20], [c2, B.y - 20], [c2, B.y]], 20);
+  else if (A.x === B.x) d = round([[A.x, m], [MX - 20, m], [MX - 20, B.y + 100], [B.x, B.y + 100]], 24);
+  else { const x = A.x + TW + 25, y = B.y - 102; d = round([[A.x + TW, m + 40], [x, m + 40], [x, y], [c2, y], [c2, B.y]], 24); }
+  navP[a + '>' + b] = el('path', { d, class: 'nav' + (adj ? ' adj' : '') }, gNav);
 });
-// 資料線:畫面 → 該排下方的幹線 → 自己這排的軌道 → 工作表。讀取與寫入各走一條並行軌道
 const RT = {};
 function route(id, sh, k) {
   const key = id + '|' + sh + '|' + k; if (RT[key]) return RT[key];
-  const A = pos[id], B = pos['#' + sh], r = BY[id][1], w = k === 'w' ? 1 : 0;
-  const x1 = A.x + A.w / 2 + (w ? 26 : 6), busY = A.y + A.h + 34 + w * 12, trunk = (BX0 + BX1) / 2 - 45 + r * 13 + w * 6, y2 = B.y + 30 + w * 24;
-  return (RT[key] = el('path', { d: `M${x1} ${A.y + A.h} V${busY} H${trunk} V${y2} H${B.x}`, class: 'rt ' + k }, gRt));
+  const A = pos[id], B = pos['#' + sh], w = k === 'w' ? 1 : 0, row = GP[BY[id][1]].row, x1 = A.x + TW / 2 + (w ? 14 : -14), x2 = B.x + 150 + (w ? 16 : -16), yL = BY0 + 40 + w * 32;
+  const side = x1 < WW / 2 ? 30 - w * 18 : WW - 30 + w * 18, bus = row * RH + GH + 18 + w * 16;
+  const P = row === 3 ? [[x1, A.y + TH], [x1, yL], [x2, yL], [x2, TY]] : [[x1, A.y + TH], [x1, bus], [side, bus], [side, yL], [x2, yL], [x2, TY]];
+  return (RT[key] = el('path', { d: round(P, 26), class: 'rt ' + k }, gRt));
 }
 S.forEach(([id, , , , , rd, wr]) => { rd.forEach(sh => route(id, sh, 'r')); wr.forEach(sh => route(id, sh, 'w')); });
 // ---------- 鏡頭 ----------
 const stage = $('stage'); let cam = { x: 0, y: 0, k: .4 };
 let LAST = null, kT = 0, shownK = 0;   // LAST:目前的取景方式,視窗大小改變時重算;使用者自己移動或縮放後就不再自動取景
-const label = () => { clearTimeout(kT); shownK = cam.k; world.style.setProperty('--k', cam.k); stage.classList.toggle('far', cam.k < .55); };
+const label = () => { clearTimeout(kT); shownK = cam.k; world.style.setProperty('--k', cam.k); stage.classList.toggle('far', cam.k < .62); stage.classList.toggle('mini', cam.k < .25); };
 const apply = ease => {
   world.classList.toggle('ease', !!ease); world.style.transform = `translate(${cam.x}px,${cam.y}px) scale(${cam.k})`;
   if (ease && !RM.matches && cam.k < shownK) { clearTimeout(kT); kT = setTimeout(label, 400); } else label();   // 縮小時等動作結束才換成大字,避免文字瞬間暴脹
 };
 // 使用者移動白板時,至少留一部分在畫面內,不會整張拖不見
 function clamp() { const m = 140, W = stage.clientWidth, H = stage.clientHeight; cam.x = Math.min(W - m, Math.max(m - WW * cam.k, cam.x)); cam.y = Math.min(H - m, Math.max(m - WH * cam.k, cam.y)); }
-function region() { const W = stage.clientWidth, H = stage.clientHeight, T = $('bar').offsetTop + $('bar').offsetHeight; if (!stage.classList.contains('on')) return { x: 0, y: T, w: W, h: H - T }; if (W <= 900) { const top = $('auto').offsetTop + $('auto').offsetHeight + 8; return { x: 0, y: top, w: W, h: H - top }; } const L = $('auto').offsetLeft + $('auto').offsetWidth + 12; return { x: L, y: T, w: W - L, h: H - T }; }
-function frame(b, ease) { const R = region(), pad = 28; const k = Math.max(.05, Math.min(1.3, Math.min((R.w - pad * 2) / b.w, (R.h - pad * 2 - 30) / b.h))); cam = { k, x: R.x + (R.w - b.w * k) / 2 - b.x * k, y: R.y + (R.h - b.h * k) / 2 - b.y * k + 12 }; apply(ease); }
-const boxK = b => { const R = region(); return Math.min((R.w - 56) / b.w, (R.h - 86) / b.h); };
+function region() { const W = stage.clientWidth, H = stage.clientHeight, T = $('bar').offsetTop + $('bar').offsetHeight; if (!stage.classList.contains('on')) return { x: 0, y: T, w: W > 900 && !$('info').hidden ? W - 366 : W, h: (W <= 900 && !$('info').hidden ? $('info').offsetTop : W > 1240 ? H - 26 : H) - T }; if (W <= 900) { const top = $('auto').offsetTop + $('auto').offsetHeight + 8; return { x: 0, y: top, w: W, h: H - top }; } const L = $('auto').offsetLeft + $('auto').offsetWidth + 12; return { x: L, y: T, w: W - L, h: H - T }; }
+function frame(b, ease) { const R = region(), pad = 28; const k = Math.max(.05, Math.min(1.3, Math.min((R.w - pad * 2) / b.w, (R.h - pad * 1.4) / b.h))); cam = { k, x: R.x + (R.w - b.w * k) / 2 - b.x * k, y: R.y + (R.h - b.h * k) / 2 - b.y * k }; apply(ease); }
+const boxK = b => { const R = region(); return Math.min((R.w - 56) / b.w, (R.h - 40) / b.h); };
 const ALLBOX = { x: 0, y: 0, w: WW, h: WH };
 const tileBox = id => { const p = pos[id]; return { x: p.x - 60, y: p.y - 60, w: p.w + 120, h: p.h + 120 }; };
 const fitAll = ease => {
   LAST = fitAll;
-  if (stage.classList.contains('on')) { if (AUTO && AUTO.tile && boxK(ALLBOX) < .14) return frame(tileBox(AUTO.tile), ease); return frame(ALLBOX, ease); }   // 小螢幕自動展示:小地圖改成跟著目前的畫面
+  if (stage.classList.contains('on')) { if (AUTO && AUTO.tile && boxK(ALLBOX) < .13) return frame(tileBox(AUTO.tile), ease); return frame(ALLBOX, ease); }   // 小螢幕自動展示:小地圖改成跟著目前的畫面
   if (stage.clientWidth > 900) return frame(ALLBOX, ease);
-  frame({ x: 0, y: 0, w: LX + 2 * (TW + GX), h: rowY(1) }, false); cam.y = region().y + 12; apply(ease);
+  frame({ x: MX - 30, y: 0, w: 2.35 * PX + 60, h: 10 }, false); cam.y = region().y + 14; apply(ease);
 };
-const rowBox = r => { const n = Math.max(...S.filter(x => x[1] === r).map(x => x[2])) + 1; return { x: 0, y: rowY(r) - 70, w: LX + n * (TW + GX), h: TH + 130 }; };
-// 放大到某一列;整列放不下(手機)時改成只放大那一個畫面。最後確認畫面沒有被左下角的說明蓋住
+const rowBox = r => { const g = GP[r]; return { x: g.x - 30, y: g.y - 20, w: g.w + 60, h: g.h + 40 }; };
+// 放大到某一段;整段放不下(手機)時改成只放大那一個畫面
 function viewRow(r, id, ease) {
   LAST = e => viewRow(r, id, e);
-  const b = rowBox(r); if (boxK(b) >= .4) frame(b, false); else frame(id ? tileBox(id) : { x: 0, y: rowY(r) - 70, w: LX + TW + 60, h: TH + 130 }, false);
-  if (id && !$('info').hidden) {
-    const p = pos[id], I = $('info'), top = region().y + 24, L = cam.x + p.x * cam.k, B = cam.y + (p.y + p.h) * cam.k;
-    if (L < I.offsetLeft + I.offsetWidth && B > I.offsetTop - 12) { const room = I.offsetTop - 12 - top, h = p.h * cam.k; if (h > room) { const k = Math.max(.2, room / p.h); cam.x = L + p.w * cam.k / 2 - (p.x + p.w / 2) * k; cam.k = k; } cam.y = I.offsetTop - 12 - (p.y + p.h) * cam.k; }
-  }
+  const b = rowBox(r); if (boxK(b) >= .3) return frame(b, ease);
+  frame(id ? tileBox(id) : { x: GP[r].x - 20, y: GP[r].y, w: 2.35 * PX, h: GP[r].h }, false);
+  if (id && stage.clientWidth <= 900) { const p = pos[id], top = region().y + 24, room = $('info').offsetTop - top - 12; cam.k = Math.max(.3, Math.min(cam.k, room / (TH + 10))); cam.x = stage.clientWidth / 2 - (p.x + TW / 2) * cam.k; cam.y = top - p.y * cam.k; }
   apply(ease);
 }
 function zoomAt(f, cx, cy) { const k = Math.max(.1, Math.min(2.2, cam.k * f)); cam.x = cx - (cx - cam.x) * (k / cam.k); cam.y = cy - (cy - cam.y) * (k / cam.k); cam.k = k; LAST = null; clamp(); apply(false); }
 $('zin').onclick = () => zoomAt(1.25, stage.clientWidth / 2, stage.clientHeight / 2);
 $('zout').onclick = () => zoomAt(.8, stage.clientWidth / 2, stage.clientHeight / 2);
 $('fit').onclick = () => fitAll(true);
-$('all').onchange = e => svg.classList.toggle('alldata', e.target.checked);
 stage.addEventListener('wheel', e => { if (e.target.closest && e.target.closest('.auto,.info,.about,.bar')) return; e.preventDefault(); const u = e.deltaMode === 1 ? 32 : 1, dx = e.deltaX * u, dy = e.deltaY * u; if (!e.ctrlKey && !e.metaKey) { LAST = null; cam.x -= e.shiftKey && !dx ? dy : dx; cam.y -= e.shiftKey && !dx ? 0 : dy; clamp(); apply(false); return; } const r = stage.getBoundingClientRect(); zoomAt(Math.exp(-dy * .0025), e.clientX - r.left, e.clientY - r.top); }, { passive: false });
 const pts = new Map(); let moved = 0, pinch = null;
 stage.addEventListener('pointerdown', e => { if (e.target.closest('.tools,.auto,.bar,.about,.info')) return; setAbout(false); pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); moved = 0; stage.setPointerCapture(e.pointerId); stage.classList.add('drag'); if (pts.size === 2) { const [p, q] = [...pts.values()]; pinch = { d: Math.hypot(p.x - q.x, p.y - q.y) }; } });
@@ -315,12 +352,12 @@ stage.addEventListener('pointermove', e => {
 });
 const up = e => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null; if (!pts.size) stage.classList.remove('drag'); };
 let lastPick = 0;
-function pick(id) { lastPick = Date.now(); select(id); if (cam.k < .5 || stage.clientWidth <= 900) viewRow(BY[id][1], id, true); }
+function pick(id) { const whole = LAST === fitAll; lastPick = Date.now(); select(id); if (stage.clientWidth > 900 && whole) fitAll(true); else viewRow(BY[id][1], id, true); }
 stage.addEventListener('pointerup', e => {
   if (!pts.has(e.pointerId)) return; const t = moved < 6 && document.elementFromPoint(e.clientX, e.clientY); up(e);
   if (!t || AUTO || Date.now() - lastPick < 400) return;   // 連點兩下時,第二下不要選到放大後移過來的別的畫面
   const tile = t.closest('.tile'), lane = t.closest('.lane');
-  if (lane) viewRow(+lane.dataset.r, null, true); else if (tile) pick(tile.dataset.id); else if (SEL && !t.closest('.sheet')) clearSel();
+  if (lane) viewRow(+lane.dataset.r, null, true); else if (tile) pick(tile.dataset.id); else if (SEL && !t.closest('.sheet')) closeSel();
 });
 stage.addEventListener('pointercancel', up);
 stage.addEventListener('keydown', e => { const t = e.target.closest && e.target.closest('.tile,.lane'); if (t && !AUTO && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); if (t.dataset.id) pick(t.dataset.id); else viewRow(+t.dataset.r, null, true); } });
@@ -328,7 +365,39 @@ stage.addEventListener('keydown', e => { const t = e.target.closest && e.target.
 stage.addEventListener('scroll', () => { stage.scrollLeft = 0; stage.scrollTop = 0; });
 stage.addEventListener('focusin', e => { const t = e.target.closest('.tile,.lane'); if (!t || !t.matches(':focus-visible')) return; stage.scrollLeft = 0; stage.scrollTop = 0; const r = t.getBoundingClientRect(), R = region(); if (r.left < R.x || r.right > R.x + R.w || r.top < R.y || r.bottom > R.y + R.h) { cam.x += R.x + R.w / 2 - (r.left + r.width / 2); cam.y += R.y + R.h / 2 - (r.top + r.height / 2); LAST = null; apply(false); } });
 // ---------- 動畫 ----------
-function fly(p, cls, delay) { if (!p || RM.matches) return; setTimeout(() => { const L = p.getTotalLength(), c = el('circle', { r: stage.classList.contains('on') ? 22 : 9, class: 'dot ' + cls }, gDots), t0 = performance.now(), D = 1100; const st = now => { const q = Math.min(1, (now - t0) / D), pt = p.getPointAtLength(L * q); c.setAttribute('cx', pt.x); c.setAttribute('cy', pt.y); if (q < 1) requestAnimationFrame(st); else c.remove(); }; requestAnimationFrame(st); }, delay || 0); }
+// 數據持續流動:平常隨機挑幾條線輪流跑;選了畫面或自動展示時,只跑那個畫面的線。讀取=資料表→畫面,寫入=畫面→資料表
+const ICON = { pause: $('flow').innerHTML, play: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M7 4.5v15l12-7.5z"/></svg>', full: $('aFull').innerHTML, small: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>' };
+const BEAMS = new Set(), ROUTES = Object.entries(RT).map(([k, p]) => { const [id, sh, c] = k.split('|'); return { p, id, sh, c, L: p.getTotalLength(), d: p.getAttribute('d'), busy: 0 }; });
+let FLOW = !RM.matches, tPrev = 0, tFill = 0, rafOn = false;
+function beam(r, o) {
+  const g = el('g', { class: 'bm ' + r.c }, gDots), b = { r, g, q: 0, once: false, ...o };
+  b.tail = [1, .6, .3].map(() => el('path', { d: r.d }, g)); b.dot = el('circle', {}, g); r.busy++; BEAMS.add(b); draw(b); return b;
+}
+function drop(b) { b.g.remove(); b.r.busy--; BEAMS.delete(b); }
+function draw(b) {
+  const { L, p, c } = b.r, h = L * Math.min(1, b.q), T = Math.min(110 / cam.k, L * .4);
+  b.tail.forEach((e, i) => { const s = Math.min(T * [1, .6, .3][i], h), at = c === 'r' ? L - h : h - s; e.style.strokeDasharray = s + ' ' + L * 2; e.style.strokeDashoffset = -at; });
+  const pt = p.getPointAtLength(c === 'r' ? L - h : h); b.dot.setAttribute('cx', pt.x); b.dot.setAttribute('cy', pt.y); b.dot.setAttribute('r', (b.once ? 6 : 4.5) / cam.k);
+}
+function hit(r) { const e = r.c === 'r' ? $('t_' + r.id) : r.c === 'w' ? $('h_' + r.sh) : null; if (!e || !stage.classList.contains('dim')) return; e.style.setProperty('--hc', r.c === 'r' ? 'rgba(53,113,154,.45)' : 'rgba(183,25,57,.4)'); e.classList.remove('hit'); void e.offsetWidth; e.classList.add('hit'); }
+function fill(seed) {
+  const on = ROUTES.filter(r => r.p.classList.contains('on'));
+  if (stage.classList.contains('dim')) {
+    BEAMS.forEach(b => { if (!b.once && !b.r.p.classList.contains('on')) drop(b); });
+    const r = on.find(x => !x.busy); if (r) beam(r); return;
+  }
+  const max = stage.clientWidth > 900 ? 12 : 6; let n = seed ? max : 1;
+  while (n-- && BEAMS.size < max) { const c = Math.random() < .6 ? 'r' : 'w', used = new Set([...BEAMS].map(b => b.r.id)), L = ROUTES.filter(r => r.c === c && !r.busy && !used.has(r.id)); if (L.length) beam(L[Math.random() * L.length | 0], { q: seed ? Math.random() * .8 : 0 }); }
+}
+function tick(now) {
+  if (!FLOW) { rafOn = false; return; } requestAnimationFrame(tick);
+  const dt = Math.min(50, now - tPrev); tPrev = now; if (stage.classList.contains('full') || live.open) return;
+  if (now - tFill > 260) { tFill = now; fill(); }
+  BEAMS.forEach(b => { b.q += dt / Math.max(1300, Math.min(4600, b.r.L * cam.k / .27)) * (b.once ? 1.6 : 1); draw(b); if (b.q >= 1) { hit(b.r); drop(b); } });
+}
+function setFlow(on) { FLOW = on; stage.classList.toggle('still', !on); const t = on ? '暫停數據流動' : '讓數據繼續流動'; $('flow').innerHTML = ICON[on ? 'pause' : 'play']; $('flow').title = t; $('flow').setAttribute('aria-label', t); if (on && !rafOn) { rafOn = true; tPrev = performance.now(); requestAnimationFrame(tick); } }
+$('flow').onclick = () => setFlow(!FLOW);
+function fly(p, cls, delay) { if (!p || !FLOW) return; setTimeout(() => { if (!FLOW || stage.classList.contains('full')) return; beam(ROUTES.find(r => r.p === p) || { p, c: cls, L: p.getTotalLength(), d: p.getAttribute('d'), busy: 0 }, { once: true }); }, delay || 0); }
 const groups = L => Array.from(new Set((L || []).map(n => GROUP[n] || n))).filter(n => SH.some(s => s[0] === n));
 function light(id, rd, wr, keep, still) {
   if (!keep) { document.querySelectorAll('.rt.on').forEach(p => p.classList.remove('on')); document.querySelectorAll('.sheet').forEach(x => x.classList.remove('r', 'w')); }
@@ -337,10 +406,11 @@ function light(id, rd, wr, keep, still) {
 }
 function focusTile(id, from) {
   document.querySelectorAll('.tile').forEach(x => { x.classList.toggle('cur', x.dataset.id === id); x.classList.toggle('sel', false); x.classList.toggle('near', NAV.some(n => (n[0] === id && n[1] === x.dataset.id) || (n[1] === id && n[0] === x.dataset.id))); });
-  stage.classList.add('dim');
+  stage.classList.add('dim'); hot(BY[id][1]);
   Object.entries(navP).forEach(([k, p]) => p.classList.toggle('on', k === from + '>' + id));
   if (from && navP[from + '>' + id]) fly(navP[from + '>' + id], 'n');
 }
+const hot = r => document.querySelectorAll('.grp').forEach((g, i) => g.classList.toggle('hot', i === r));
 let SEL = null;
 function select(id) {
   SEL = id; const [, r, , t, d, rd, wr] = BY[id];
@@ -348,19 +418,24 @@ function select(id) {
   stage.classList.add('dim');
   Object.entries(navP).forEach(([k, p]) => p.classList.toggle('on', k.split('>').includes(id)));
   light(id, rd, wr);
-  $('iLane').textContent = LANES[r][0] + '・' + LANES[r][1]; $('iT').textContent = t; $('iS').textContent = d; $('iX2').innerHTML = uxHtml(id);
+  $('iLane').textContent = (r + 1) + ' ' + NAME[r] + '・' + RNAME[ROLE[r]]; $('iT').textContent = t; $('iS').textContent = d; $('iX2').innerHTML = uxHtml(id);
+  $('iImg').innerHTML = id[0] === 'm' ? mock(id) : `<img src="img/${id}.jpg" alt="${esc(t)}畫面">`;
+  const nx = NAV.filter(n => n[0] === id); $('iN').innerHTML = nx.length ? '<em>從這裡可以到</em>' + nx.map(n => `<button type="button" data-go="${n[1]}">${esc(BY[n[1]][3])}<span>${esc(n[2])}</span></button>`).join('') : '';
+  hot(r); $('info').scrollTop = 0;
   $('iC').innerHTML = (rd.length || wr.length) ? rd.map(x => `<span>讀取 ${esc(x)}</span>`).join('') + wr.map(x => `<span class="w">寫入 ${esc(x)}</span>`).join('') : '<em>這個畫面不用讀寫資料表,直接用畫面上已有的資料</em>';
   $('try').hidden = id[0] === 'm'; $('info').hidden = false;
 }
 function clearSel() {
-  SEL = null; $('info').hidden = true; stage.classList.remove('dim');
+  SEL = null; hot(-1); $('info').hidden = true; stage.classList.remove('dim');
   document.querySelectorAll('.tile').forEach(x => x.classList.remove('sel', 'near'));
   Object.values(navP).forEach(p => p.classList.remove('on')); document.querySelectorAll('.rt.on').forEach(p => p.classList.remove('on')); document.querySelectorAll('.sheet').forEach(x => x.classList.remove('r', 'w'));
 }
-$('iX').onclick = clearSel;
+const closeSel = () => { clearSel(); if (LAST && stage.clientWidth > 900) fitAll(true); };
+$('iX').onclick = closeSel;
+$('iN').onclick = e => { const b = e.target.closest('[data-go]'); if (b) pick(b.dataset.go); };
 function setAbout(on) { $('about').hidden = !on; $('ab').setAttribute('aria-expanded', String(on)); }
 $('ab').onclick = () => setAbout($('about').hidden);
-addEventListener('keydown', e => { if (e.key === 'Escape' && !live.open) { setAbout(false); if (!AUTO && SEL) clearSel(); } });
+addEventListener('keydown', e => { if (e.key === 'Escape' && stage.classList.contains('full')) return setFull(false); if (e.key === 'Escape' && !live.open) { setAbout(false); if (!AUTO && SEL) closeSel(); } });
 // ---------- 與展示版溝通 ----------
 let RID = 0; const WAIT = {}, PEND = new Map();
 function bus(fr) {
@@ -448,13 +523,13 @@ const SHORT = ['學院查詢', '查詢編輯', '優良獎勵', '上傳評核', '
 $('flows').insertAdjacentHTML('beforeend', FLOWS.map((f, i) => `<button type="button" data-f="${i}" title="${f[0]}">${SHORT[i] || f[0]}</button>`).join(''));
 let AUTO = null;
 const ALLSTEPS = () => FLOWS.flatMap((f, fi) => f[1].map(s => ({ fi, s })));
-function fitFrame() { const fr = $('aFr'), k = Math.min(fr.clientWidth / 1280, fr.clientHeight / 800); $('aDemo').style.transform = `scale(${k})`; }
+function fitFrame() { const fr = $('aFr'), k = fr.clientWidth / 1280; if (!k) return; $('aDemo').style.height = Math.max(480, fr.clientHeight / k) + 'px'; $('aDemo').style.transform = `scale(${k})`; }
 const fro = new ResizeObserver(fitFrame); fro.observe($('aFr'));
 let WANT = 0;
-async function startAuto(which) {
-  const me = ++WANT; stopAuto(); clearSel(); await RUN; if (me !== WANT) return;   // 等前一段完全停下來再開始
-  HALT = false; RUN = playAuto(which).catch(() => {}); }
-async function playAuto(which) {
+async function startAuto(which, from) {
+  const me = ++WANT; stopAuto(true); clearSel(); await RUN; if (me !== WANT) return;   // 等前一段完全停下來再開始
+  HALT = false; RUN = playAuto(which, from || 0).catch(() => {}); }
+async function playAuto(which, from) {
   const my = { which, i: 0, paused: false, skip: false, tile: null, list: which === 'all' ? ALLSTEPS() : FLOWS[which][1].map(s => ({ fi: which, s })) };
   AUTO = my; PEND.set($('aDemo'), 0); $('aN').textContent = '';
   document.querySelectorAll('#flows button').forEach(b => b.classList.toggle('on', b.dataset.f === String(which)));
@@ -463,11 +538,11 @@ async function playAuto(which) {
   $('aT').textContent = '準備展示版…'; $('aS').textContent = ''; $('aX').innerHTML = ''; $('aK').textContent = '';
   await new Promise(r => { $('aDemo').onload = r; $('aDemo').src = 'demo.html'; });
   await A.until('ready'); if (AUTO !== my) return;
-  if (which !== 'all' && which >= 1 && which <= 5) { $('aT').textContent = '先用管理員帳號登入…'; await loginAs('admin'); if (AUTO !== my) return; }   // 單獨播放管理員流程時先登入
-  for (let i = 0; i < my.list.length && AUTO === my; i++) {
-    const { fi, s } = my.list[i], prev = i ? my.list[i - 1].s[0] : null; my.i = i; my.tile = s[0];
+  const fi0 = my.list[from].fi; if (fi0 >= 1 && fi0 <= 5) { $('aT').textContent = '先用管理員帳號登入…'; await loginAs('admin'); if (AUTO !== my) return; }   // 單獨播放管理員流程時先登入
+  for (let i = from; i < my.list.length && AUTO === my; i++) {
+    const { fi, s } = my.list[i], prev = i > from ? my.list[i - 1].s[0] : null; my.i = i; my.tile = s[0];
     $('aK').textContent = FLOWS[fi][0] + '・' + BY[s[0]][3]; $('aN').textContent = (i + 1) + ' / ' + my.list.length;
-    $('aT').textContent = s[1]; $('aS').textContent = s[2]; $('aX').innerHTML = uxHtml(s[0]); $('aP').style.width = ((i + 1) / my.list.length * 100) + '%';
+    $('aT').textContent = s[1]; $('aS').textContent = s[2]; $('aX').innerHTML = uxHtml(s[0]); $('aF').innerHTML = strip(s[0]); $('aP').style.width = ((i + 1) / my.list.length * 100) + '%';
     if (LAST === fitAll) fitAll(true);
     $('aC').innerHTML = BY[s[0]][5].map(x => `<span>讀取 ${esc(x)}</span>`).join('') + BY[s[0]][6].map(x => `<span class="w">寫入 ${esc(x)}</span>`).join('');
     focusTile(s[0], prev && prev !== s[0] ? prev : null);
@@ -476,15 +551,34 @@ async function playAuto(which) {
     try { if (s[3]) await s[3](); else await nap(2600); } catch (e) {}
     if (AUTO !== my) return;
     const t0 = Date.now(); while (AUTO === my && (my.paused || Date.now() - t0 < 1800) && !my.skip) await sleep(100);
-    my.skip = false; $('aSkip').disabled = false; $('aSkip').textContent = '下一步';
+    my.skip = false; $('aSkip').disabled = false;
   }
-  if (AUTO === my) { $('aX').innerHTML = ''; $('aC').innerHTML = ''; $('aT').textContent = '展示結束'; $('aS').textContent = '可以按上方按鈕再播一次,或關閉後在地圖上點任一個畫面,按「自己操作這個畫面」。'; $('aK').textContent = ''; $('aPause').hidden = true; $('aSkip').hidden = true; }
+  if (AUTO === my) { my.done = true; $('aF').innerHTML = ''; $('aX').innerHTML = ''; $('aC').innerHTML = ''; $('aT').textContent = '展示結束'; $('aS').textContent = '可以按上方按鈕再播一次,或關閉後在地圖上點任一個畫面,按「自己操作這個畫面」。'; $('aK').textContent = ''; $('aPause').hidden = true; $('aSkip').hidden = true; }
 }
-function stopAuto() { AUTO = null; HALT = true; Object.keys(WAIT).forEach(k => { if (WAIT[k].fr === $('aDemo')) { WAIT[k]({ err: 1 }); delete WAIT[k]; } }); $('aSkip').disabled = false; $('aSkip').textContent = '下一步'; $('aC').innerHTML = ''; $('aMock').hidden = true; stage.classList.remove('on', 'dim'); $('aPause').hidden = false; $('aSkip').hidden = false; $('aPause').textContent = '暫停'; document.querySelectorAll('#flows button').forEach(b => b.classList.remove('on')); document.querySelectorAll('.tile').forEach(x => x.classList.remove('cur', 'near')); Object.values(navP).forEach(p => p.classList.remove('on')); document.querySelectorAll('.rt.on').forEach(p => p.classList.remove('on')); document.querySelectorAll('.sheet').forEach(x => x.classList.remove('r', 'w')); $('aDemo').src = 'about:blank'; fitAll(true); }
+function strip(id) {
+  const rd = BY[id][5], wr = BY[id][6]; if (!rd.length && !wr.length) return '<span style="color:var(--mu);font-weight:500">這一步不用讀寫資料表</span>';
+  const w = '<span class="wr">' + (rd.length ? '<i class="r"></i>' : '') + (wr.length ? '<i class="w"></i>' : '') + '</span>', few = L => L.slice(0, 2).join('、') + (L.length > 2 ? ` 等 ${L.length} 張表` : '');
+  return `<b>畫面</b>${w}<b class="sv">伺服器</b>${w}<span class="tb">${rd.length ? `<span class="r">讀取 ${few(rd)}</span>` : ''}${wr.length ? `<span class="w">寫入 ${few(wr)}</span>` : ''}</span>`;
+}
+function setPaused(on) { if (AUTO) AUTO.paused = on; stage.classList.toggle('paused', on); const t = on ? '繼續播放' : '暫停'; $('aPause').innerHTML = ICON[on ? 'play' : 'pause']; $('aPause').title = t; $('aPause').setAttribute('aria-label', t); }
+// 全視窗:先填滿視窗,再試著進入瀏覽器全螢幕(有些環境不允許,就維持填滿視窗)
+function setFull(on) {
+  stage.classList.toggle('full', on); const t = on ? '離開全視窗(Esc)' : '全視窗播放'; $('aFull').innerHTML = ICON[on ? 'small' : 'full']; $('aFull').title = t; $('aFull').setAttribute('aria-label', t);
+  try { if (on && !document.fullscreenElement && stage.requestFullscreen) stage.requestFullscreen().catch(() => {}); else if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => {}); } catch (e) {}
+}
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && stage.classList.contains('full')) setFull(false); });
+// 回到這一段開頭;已經在開頭就到上一段
+function goPrev() {
+  if (!AUTO) return; const { list, i, which, done } = AUTO, head = f => list.findIndex(x => x.fi === f), h = head(list[i].fi);
+  startAuto(which, i > h || done || which !== 'all' || !list[i].fi ? h : head(list[i].fi - 1));
+}
+function stopAuto(keep) { AUTO = null; hot(-1); HALT = true; Object.keys(WAIT).forEach(k => { if (WAIT[k].fr === $('aDemo')) { WAIT[k]({ err: 1 }); delete WAIT[k]; } }); $('aSkip').disabled = false; $('aC').innerHTML = ''; $('aMock').hidden = true; stage.classList.remove('dim'); if (!keep) stage.classList.remove('on'); $('aPause').hidden = false; $('aSkip').hidden = false; setPaused(false); document.querySelectorAll('#flows button').forEach(b => b.classList.remove('on')); document.querySelectorAll('.tile').forEach(x => x.classList.remove('cur', 'near')); Object.values(navP).forEach(p => p.classList.remove('on')); document.querySelectorAll('.rt.on').forEach(p => p.classList.remove('on')); document.querySelectorAll('.sheet').forEach(x => x.classList.remove('r', 'w')); $('aDemo').src = 'about:blank'; fitAll(true); }
 $('flows').addEventListener('click', e => { const b = e.target.closest('button[data-f]'); if (b) startAuto(b.dataset.f === 'all' ? 'all' : +b.dataset.f); });
-$('aPause').onclick = () => { if (!AUTO) return; AUTO.paused = !AUTO.paused; $('aPause').textContent = AUTO.paused ? '繼續' : '暫停'; };
-$('aSkip').onclick = () => { if (!AUTO) return; AUTO.skip = true; AUTO.paused = false; $('aPause').textContent = '暫停'; $('aSkip').disabled = true; $('aSkip').textContent = '快轉中…'; };
-$('aStop').onclick = () => { WANT++; stopAuto(); };
+$('aPause').onclick = () => { if (AUTO) setPaused(!AUTO.paused); };
+$('aPrev').onclick = goPrev;
+$('aFull').onclick = () => setFull(!stage.classList.contains('full'));
+$('aSkip').onclick = () => { if (!AUTO) return; AUTO.skip = true; setPaused(false); $('aSkip').disabled = true; };
+$('aStop').onclick = () => { WANT++; setFull(false); stopAuto(); };
 // ---------- 自己操作 ----------
 const live = $('live'), frameEl = $('demo'), M = helpers(frameEl);
 async function asUser(u) { const want = u === 'admin' ? '#admin' : '語文學院'; await M.until('ready'); const w = await M.ev('who'); if (w === want) return; if (w) { await M.ev('logout'); await M.idle(); } await M.ev('login', u); await M.idle(); await M.until('hasCur'); await M.idle(); }
@@ -535,7 +629,7 @@ live.addEventListener('click', e => { if (e.target === live) live.close(); });
 let lastW = 0;
 const setTop = () => stage.style.setProperty('--top', ($('bar').offsetTop + $('bar').offsetHeight) + 'px'); setTop();
 const ro = new ResizeObserver(() => { setTop(); const w = stage.clientWidth + 'x' + stage.clientHeight + 'x' + $('bar').offsetHeight; if (w !== lastW) { lastW = w; if (LAST) LAST(false); else { clamp(); apply(false); } } }); ro.observe(stage); ro.observe($('bar'));
-fitAll(false);
+fitAll(false); if (FLOW) fill(true); setFlow(FLOW);
 }
 </script>
 </body>
