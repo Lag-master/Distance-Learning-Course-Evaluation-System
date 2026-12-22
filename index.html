@@ -94,6 +94,11 @@ button:focus-visible,.tile:focus-visible{outline:3px solid var(--nav);outline-of
 .auto .ac{grid-area:a;display:flex;gap:4px;align-self:center}
 .auto .ac button{width:40px;height:40px;padding:0;border-radius:10px;border:0;background:none;color:var(--ink);display:grid;place-items:center}
 .auto .ac button:hover{background:#eef2f4}.auto .ac #aPause{background:var(--nav);color:#fff}.auto .ac button[hidden]{display:none}
+.auto .ah{position:relative;z-index:3}.sp{position:relative;display:block}
+.auto .ac #aSpeed{width:auto;min-width:46px;padding:0 6px;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}.auto .ac #aSpeed[aria-expanded=true]{background:#e6eff5;color:var(--blue)}
+.spm{position:absolute;right:0;top:calc(100% + 6px);display:grid;gap:2px;padding:6px;background:#fff;border:1.5px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(0,50,80,.2)}.spm[hidden]{display:none}
+.auto .ac .spm button{width:84px;height:38px;font-size:14.5px;font-weight:700;font-variant-numeric:tabular-nums}.auto .ac .spm button[aria-pressed=true]{background:var(--nav);color:#fff}
+.full .spm{right:auto;left:0;top:auto;bottom:calc(100% + 6px)}
 .fs{display:none}
 /* 全視窗:操作畫面填滿,說明收成底部一列(不蓋住畫面) */
 .stage.on.full .auto{inset:0;width:auto;height:auto;border-radius:0;z-index:20;flex-direction:column-reverse;box-shadow:none}
@@ -103,7 +108,7 @@ button:focus-visible,.tile:focus-visible{outline:3px solid var(--nav);outline-of
 .full .auto .fs{grid-area:f;align-self:center;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;white-space:nowrap}
 .fs b{padding:6px 12px;border-radius:9px;border:1.5px solid var(--line);background:#fff}.fs b.sv{background:var(--sand);border-color:var(--gold)}
 .fs .tb{display:grid;gap:3px;font-size:13px;max-width:230px;white-space:normal;line-height:1.35}.fs .tb .r{color:var(--blue)}.fs .tb .w{color:var(--red)}
-.fs .wr{display:grid;gap:7px;width:58px}.fs .wr i{display:block;height:3px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--c) 50%,transparent) 0 0/58px 3px,color-mix(in srgb,var(--c) 20%,#fff);animation:wr 1.3s linear infinite}
+.fs .wr{display:grid;gap:7px;width:58px}.fs .wr i{display:block;height:3px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--c) 50%,transparent) 0 0/58px 3px,color-mix(in srgb,var(--c) 20%,#fff);animation:wr calc(1.3s / var(--rate,1)) linear infinite}
 .fs .wr .r{--c:var(--blue2);animation-direction:reverse}.fs .wr .w{--c:var(--red)}@keyframes wr{from{background-position:-58px 0,0 0}to{background-position:58px 0,0 0}}
 .fs .wr i{background-repeat:no-repeat,repeat}.paused .fs .wr i,.still .fs .wr i{animation-play-state:paused}
 @media(max-width:1240px){.full .auto .fs{display:none}}
@@ -129,7 +134,7 @@ button:focus-visible,.tile:focus-visible{outline:3px solid var(--nav);outline-of
 .info{position:absolute;right:12px;top:calc(var(--top,60px) + 10px);z-index:6;width:350px;max-height:calc(100% - var(--top,60px) - 56px);overflow:auto;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 18px 46px rgba(0,50,80,.16);cursor:default;display:grid;gap:12px;align-content:start}
 #iImg{border-radius:10px;overflow:hidden;aspect-ratio:16/10;background:#fff;box-shadow:inset 0 0 0 1px var(--line);border:1px solid var(--line)}#iImg img{display:block;width:100%;height:100%;object-fit:cover}
 #iX2:empty{display:none}#iX2{margin-top:8px}
-.next{display:grid;gap:6px}.next:empty{display:none}.next em{font-style:normal;font-size:13px;color:var(--mu)}.next button{display:flex;justify-content:space-between;gap:10px;min-height:38px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:#f7f8f8;color:var(--ink);font-size:14.5px;font-weight:700;align-items:center}.next button:hover{border-color:var(--nav)}.next button span{color:var(--mu);font-weight:500;font-size:13px}
+.next{display:grid;gap:6px}.next:empty{display:none}.next em{font-style:normal;font-size:13px;color:var(--mu)}.next button{display:flex;justify-content:space-between;gap:10px;min-height:38px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:#f7f8f8;color:var(--ink);font-size:14.5px;font-weight:700;align-items:center}.next button:hover{border-color:var(--nav)}
 .info[hidden]{display:none}
 .info h2{margin:0;font-size:19px;line-height:1.25;font-weight:900}
 .info .lanei{color:var(--mu);font-size:13px}
@@ -140,11 +145,11 @@ button:focus-visible,.tile:focus-visible{outline:3px solid var(--nav);outline-of
 #aC{display:none}.auto .ac button:disabled{opacity:.35;cursor:default}
 @media(max-width:1240px){.bar{max-width:calc(100% - 24px);flex-wrap:nowrap;overflow-x:auto;padding-right:8px;scrollbar-width:none}.bar .flows{flex-wrap:nowrap}.flows button{white-space:nowrap}
  .tools{top:auto;bottom:12px}.hint{display:none}}
-@media(max-width:900px){#aC{display:flex;margin-top:6px}#aC span{font-size:12.5px;padding:1px 9px}.auto .as{min-height:0}.auto .ac button{width:36px}
+@media(max-width:900px){#aC{display:flex;margin-top:6px}#aC span{font-size:12.5px;padding:1px 9px}.auto .as{min-height:0}.auto .ac button{width:36px}.auto .ac #aSpeed{min-width:42px}
  .stage:not(.full) .auto{left:8px;right:8px;width:auto;bottom:auto;height:min(58%,calc(62vw + 200px))}
  .full .auto .ah{grid-template:"p p" auto "t a" auto "s s" auto "x x" auto / 1fr auto}}
 @media(max-width:600px){.auto .ah{grid-template:"k a" auto "t t" auto "s s" auto "x x" auto "c c" auto "p p" auto / 1fr auto;padding-top:4px}.auto .ak{align-self:center;min-width:0}#aK{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.stage:not(.full) .auto .uxl{display:inline-block;padding:2px 10px;font-size:0}.stage:not(.full) .auto .uxl b{font-size:13px}
- .full .auto .ah{grid-template:"p p" auto "k a" auto "t t" auto "s s" auto / 1fr auto}.full .auto .ak{display:flex}.full .auto #aX{display:none}
+ .full .auto .ah{grid-template:"p p" auto "k a" auto "t t" auto "s s" auto / 1fr auto}.full .auto .ak{display:flex}.full .spm{left:auto;right:0}.full .auto #aX{display:none}
  .info{left:12px;right:12px;top:auto;bottom:64px;width:auto;max-height:46%}#iImg{display:none}.info .x{right:10px;top:10px}}
 </style>
 <main class="stage" id="stage" aria-label="畫面地圖畫布">
@@ -154,7 +159,7 @@ button:focus-visible,.tile:focus-visible{outline:3px solid var(--nav);outline-of
 <div class="world" id="world"><svg id="lines"></svg></div>
 <section class="auto" id="auto" aria-label="自動展示" aria-live="polite">
 <div class="ah"><div class="ak"><span id="aK"></span><span id="aN"></span></div><div class="at" id="aT"></div><div class="as" id="aS"></div><div id="aX"></div><div class="chips" id="aC"></div><div class="fs" id="aF" aria-hidden="true"></div><div class="pb"><i id="aP"></i></div>
-<div class="ac"><button type="button" id="aPrev" aria-label="回到這一段開頭(再按一次到上一段)" title="回到這一段開頭(再按一次到上一段)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M19 5v14L8.5 12z"/><path d="M6 5v14"/></svg></button><button type="button" id="aPause" aria-label="暫停" title="暫停"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button><button type="button" id="aSkip" aria-label="下一步" title="下一步"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M5 5v14l10.500-7z"/><path d="M18 5v14"/></svg></button><button type="button" id="aFull" aria-label="全視窗播放" title="全視窗播放"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button type="button" id="aStop" aria-label="結束展示" title="結束展示"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
+<div class="ac"><button type="button" id="aPrev" aria-label="回到這一段開頭(再按一次到上一段)" title="回到這一段開頭(再按一次到上一段)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M19 5v14L8.5 12z"/><path d="M6 5v14"/></svg></button><button type="button" id="aPause" aria-label="暫停" title="暫停"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button><button type="button" id="aSkip" aria-label="下一步" title="下一步"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M5 5v14l10.500-7z"/><path d="M18 5v14"/></svg></button><span class="sp"><button type="button" id="aSpeed" aria-haspopup="true" aria-expanded="false" aria-controls="spM" title="播放速度">1x</button><span class="spm" id="spM" role="group" aria-label="播放速度" hidden></span></span><button type="button" id="aFull" aria-label="全視窗播放" title="全視窗播放"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button type="button" id="aStop" aria-label="結束展示" title="結束展示"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
 <div class="fr" id="aFr"><iframe id="aDemo" title="自動展示中的展示版" tabindex="-1"></iframe><div class="amock" id="aMock" hidden></div></div>
 </section>
 <section class="info" id="info" aria-live="polite" hidden><button type="button" class="x" id="iX" aria-label="關閉說明">×</button>
@@ -393,7 +398,7 @@ function tick(now) {
   if (!FLOW) { rafOn = false; return; } requestAnimationFrame(tick);
   const dt = Math.min(50, now - tPrev); tPrev = now; if (stage.classList.contains('full') || live.open) return;
   if (now - tFill > 260) { tFill = now; fill(); }
-  BEAMS.forEach(b => { b.q += dt / Math.max(1300, Math.min(4600, b.r.L * cam.k / .27)) * (b.once ? 1.6 : 1); draw(b); if (b.q >= 1) { hit(b.r); drop(b); } });
+  BEAMS.forEach(b => { b.q += dt / Math.max(1300, Math.min(4600, b.r.L * cam.k / .27)) * (b.once ? 1.6 : 1) * (AUTO ? RATE : 1); draw(b); if (b.q >= 1) { hit(b.r); drop(b); } });
 }
 function setFlow(on) { FLOW = on; stage.classList.toggle('still', !on); const t = on ? '暫停數據流動' : '讓數據繼續流動'; $('flow').innerHTML = ICON[on ? 'pause' : 'play']; $('flow').title = t; $('flow').setAttribute('aria-label', t); if (on && !rafOn) { rafOn = true; tPrev = performance.now(); requestAnimationFrame(tick); } }
 $('flow').onclick = () => setFlow(!FLOW);
@@ -420,7 +425,7 @@ function select(id) {
   light(id, rd, wr);
   $('iLane').textContent = (r + 1) + ' ' + NAME[r] + '・' + RNAME[ROLE[r]]; $('iT').textContent = t; $('iS').textContent = d; $('iX2').innerHTML = uxHtml(id);
   $('iImg').innerHTML = id[0] === 'm' ? mock(id) : `<img src="img/${id}.jpg" alt="${esc(t)}畫面">`;
-  const nx = NAV.filter(n => n[0] === id); $('iN').innerHTML = nx.length ? '<em>從這裡可以到</em>' + nx.map(n => `<button type="button" data-go="${n[1]}">${esc(BY[n[1]][3])}<span>${esc(n[2])}</span></button>`).join('') : '';
+  const nx = NAV.filter(n => n[0] === id); $('iN').innerHTML = nx.length ? '<em>從這裡可以到</em>' + nx.map(n => `<button type="button" data-go="${n[1]}">${esc(BY[n[1]][3])}</button>`).join('') : '';
   hot(r); $('info').scrollTop = 0;
   $('iC').innerHTML = (rd.length || wr.length) ? rd.map(x => `<span>讀取 ${esc(x)}</span>`).join('') + wr.map(x => `<span class="w">寫入 ${esc(x)}</span>`).join('') : '<em>這個畫面不用讀寫資料表,直接用畫面上已有的資料</em>';
   $('try').hidden = id[0] === 'm'; $('info').hidden = false;
@@ -435,7 +440,7 @@ $('iX').onclick = closeSel;
 $('iN').onclick = e => { const b = e.target.closest('[data-go]'); if (b) pick(b.dataset.go); };
 function setAbout(on) { $('about').hidden = !on; $('ab').setAttribute('aria-expanded', String(on)); }
 $('ab').onclick = () => setAbout($('about').hidden);
-addEventListener('keydown', e => { if (e.key === 'Escape' && stage.classList.contains('full')) return setFull(false); if (e.key === 'Escape' && !live.open) { setAbout(false); if (!AUTO && SEL) closeSel(); } });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !$('spM').hidden) return speedMenu(false); if (e.key === 'Escape' && stage.classList.contains('full')) return setFull(false); if (e.key === 'Escape' && !live.open) { setAbout(false); if (!AUTO && SEL) closeSel(); } });
 // ---------- 與展示版溝通 ----------
 let RID = 0; const WAIT = {}, PEND = new Map();
 function bus(fr) {
@@ -462,18 +467,21 @@ addEventListener('message', e => {
   }
   if (fr === $('demo')) $('lC').innerHTML = m.cache ? '<em>這一步用剛算好的結果,不必重新讀資料表,所以特別快</em>' : (rs.length || ws.length) ? rs.map(x => `<span>讀取 ${esc(x)}</span>`).join('') + ws.map(x => `<span class="w">寫入 ${esc(x)}</span>`).join('') : '<em>這一步沒有讀寫資料表</em>';
 });
-function helpers(fr, gate, dead) {
+// 播放速度:停留、游標、打字與數據流動一起變快或變慢;按「下一步」快轉時不受慢速影響
+const SPEEDS = [.25, .5, .75, 1, 1.25]; let RATE = 1;
+const pace = () => AUTO && AUTO.skip ? 3 : RATE;
+function helpers(fr, gate, dead, rate) {
   const B = bus(fr);
-  const ev = async (a, b) => { if (gate) await gate(); return dead && dead() ? undefined : B.ev(a, b); };
-  const idle = async () => { if (dead && dead()) return; await sleep(160); const t = Date.now(); while (B.pending() > 0 && Date.now() - t < 12000 && !(dead && dead())) await sleep(90); await sleep(240); };
+  const ev = async (a, b) => { if (gate) await gate(); return dead && dead() ? undefined : B.ev(a, rate && a === 'cur' ? { ...b, rate: rate() } : b); };
+  const idle = async () => { if (dead && dead()) return; await sleep(160); const t = Date.now(); while (B.pending() > 0 && Date.now() - t < 12000 && !(dead && dead())) await sleep(90); await sleep(240 / (rate ? rate() : 1)); };
   const until = async (act, arg, ms) => { const t = Date.now(); while (Date.now() - t < (ms || 9000) && !(dead && dead())) { if (await ev(act, arg)) return true; await sleep(120); } return false; };
   return { ev, idle, until };
 }
 // ---------- 自動展示 ----------
 let HALT = false, RUN = Promise.resolve();
 const gate = async () => { while (!HALT && AUTO && AUTO.paused) await sleep(100); };
-const A = helpers($('aDemo'), gate, () => HALT);
-const nap = async ms => { const t = Date.now(); while (!HALT && !(AUTO && AUTO.skip) && Date.now() - t < ms) await sleep(60); await gate(); };
+const A = helpers($('aDemo'), gate, () => HALT, pace);
+const nap = async ms => { let t = Date.now(), n = 0; while (!HALT && !(AUTO && AUTO.skip) && n < ms) { await sleep(50); const x = Date.now(); n += (x - t) * RATE; t = x; } await gate(); };
 const cur = (sel, o) => A.ev('cur', Object.assign({ sel }, o || {}));
 const click = (sel, text) => cur(sel, { click: true, text });
 const type = (sel, txt) => cur(sel, { type: txt });
@@ -550,7 +558,7 @@ async function playAuto(which, from) {
     $('aMock').hidden = !!s[3]; if (!s[3]) { $('aMock').innerHTML = mock(s[0]) + '<p>這個功能在 Google 試算表的「評核系統」選單裡,網頁上無法操作,所以這裡用示意圖說明。</p>'; light(s[0], BY[s[0]][5], BY[s[0]][6], false); }
     try { if (s[3]) await s[3](); else await nap(2600); } catch (e) {}
     if (AUTO !== my) return;
-    const t0 = Date.now(); while (AUTO === my && (my.paused || Date.now() - t0 < 1800) && !my.skip) await sleep(100);
+    let t0 = Date.now(), held = 0; while (AUTO === my && (my.paused || held < 1800) && !my.skip) { await sleep(50); const x = Date.now(); if (!my.paused) held += (x - t0) * RATE; t0 = x; }
     my.skip = false; $('aSkip').disabled = false;
   }
   if (AUTO === my) { my.done = true; $('aF').innerHTML = ''; $('aX').innerHTML = ''; $('aC').innerHTML = ''; $('aT').textContent = '展示結束'; $('aS').textContent = '可以按上方按鈕再播一次,或關閉後在地圖上點任一個畫面,按「自己操作這個畫面」。'; $('aK').textContent = ''; $('aPause').hidden = true; $('aSkip').hidden = true; }
@@ -573,10 +581,21 @@ function goPrev() {
   if (!AUTO) return; const { list, i, which, done } = AUTO, head = f => list.findIndex(x => x.fi === f), h = head(list[i].fi);
   startAuto(which, i > h || done || which !== 'all' || !list[i].fi ? h : head(list[i].fi - 1));
 }
-function stopAuto(keep) { AUTO = null; hot(-1); HALT = true; Object.keys(WAIT).forEach(k => { if (WAIT[k].fr === $('aDemo')) { WAIT[k]({ err: 1 }); delete WAIT[k]; } }); $('aSkip').disabled = false; $('aC').innerHTML = ''; $('aMock').hidden = true; stage.classList.remove('dim'); if (!keep) stage.classList.remove('on'); $('aPause').hidden = false; $('aSkip').hidden = false; setPaused(false); document.querySelectorAll('#flows button').forEach(b => b.classList.remove('on')); document.querySelectorAll('.tile').forEach(x => x.classList.remove('cur', 'near')); Object.values(navP).forEach(p => p.classList.remove('on')); document.querySelectorAll('.rt.on').forEach(p => p.classList.remove('on')); document.querySelectorAll('.sheet').forEach(x => x.classList.remove('r', 'w')); $('aDemo').src = 'about:blank'; fitAll(true); }
+function stopAuto(keep) { AUTO = null; hot(-1); HALT = true; Object.keys(WAIT).forEach(k => { if (WAIT[k].fr === $('aDemo')) { WAIT[k]({ err: 1 }); delete WAIT[k]; } }); $('aSkip').disabled = false; $('aC').innerHTML = ''; $('aMock').hidden = true; stage.classList.remove('dim'); if (!keep) stage.classList.remove('on'); speedMenu(false); $('aPause').hidden = false; $('aSkip').hidden = false; setPaused(false); document.querySelectorAll('#flows button').forEach(b => b.classList.remove('on')); document.querySelectorAll('.tile').forEach(x => x.classList.remove('cur', 'near')); Object.values(navP).forEach(p => p.classList.remove('on')); document.querySelectorAll('.rt.on').forEach(p => p.classList.remove('on')); document.querySelectorAll('.sheet').forEach(x => x.classList.remove('r', 'w')); $('aDemo').src = 'about:blank'; fitAll(true); }
 $('flows').addEventListener('click', e => { const b = e.target.closest('button[data-f]'); if (b) startAuto(b.dataset.f === 'all' ? 'all' : +b.dataset.f); });
 $('aPause').onclick = () => { if (AUTO) setPaused(!AUTO.paused); };
 $('aPrev').onclick = goPrev;
+const speedMenu = on => { $('spM').hidden = !on; $('aSpeed').setAttribute('aria-expanded', String(on)); };
+function setSpeed(v, save) {
+  RATE = SPEEDS.includes(v) ? v : 1; $('aSpeed').textContent = RATE + 'x'; $('aSpeed').setAttribute('aria-label', '播放速度,目前 ' + RATE + ' 倍'); stage.style.setProperty('--rate', RATE);
+  document.querySelectorAll('#spM button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.v === RATE)));
+  if (save) try { localStorage.setItem('demoSpeed', RATE); } catch (e) {}
+}
+$('spM').innerHTML = SPEEDS.map(v => `<button type="button" data-v="${v}">${v}x</button>`).join('');
+{ let v = 1; try { v = +localStorage.getItem('demoSpeed') || 1; } catch (e) {} setSpeed(v); }   // 記住上次選的速度(只存在自己的瀏覽器)
+$('aSpeed').onclick = () => speedMenu($('spM').hidden);
+$('spM').onclick = e => { const b = e.target.closest('[data-v]'); if (b) { setSpeed(+b.dataset.v, true); speedMenu(false); $('aSpeed').focus(); } };
+document.addEventListener('pointerdown', e => { if (!e.target.closest('.sp')) speedMenu(false); });
 $('aFull').onclick = () => setFull(!stage.classList.contains('full'));
 $('aSkip').onclick = () => { if (!AUTO) return; AUTO.skip = true; setPaused(false); $('aSkip').disabled = true; };
 $('aStop').onclick = () => { WANT++; setFull(false); stopAuto(); };

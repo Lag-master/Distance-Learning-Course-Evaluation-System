@@ -146,23 +146,24 @@
     return text ? L.find(e => (e.textContent || '').indexOf(text) >= 0) : L[0];
   }
   async function cursorDo(o) {
-    const c = cursorEl();
+    const c = cursorEl(), rate = Math.min(4, Math.max(.1, +o.rate || 1)), pace = ms => wait(ms / rate);   // rate:展示播放速度
+    c.style.transitionDuration = RMQ() ? '' : .7 / rate + 's';
     let el = o.sel ? find(o.sel, o.text) : null;
     if (el && o.inner) { const L = Array.from(el.querySelectorAll(o.inner)); el = o.innerText ? L.find(e => (e.textContent || '').indexOf(o.innerText) >= 0) : L[0]; }
     if (o.sel && !el) return false;
-    if (el) { el.scrollIntoView({ block: o.block || 'center', behavior: 'auto' }); await wait(120); const r = el.getBoundingClientRect(); cx = r.left + Math.min(r.width / 2, 60); cy = r.top + r.height / 2; }
+    if (el) { el.scrollIntoView({ block: o.block || 'center', behavior: 'auto' }); await pace(120); const r = el.getBoundingClientRect(); cx = r.left + Math.min(r.width / 2, 60); cy = r.top + r.height / 2; }
     else if (o.x != null) { cx = o.x; cy = o.y; }
     c.classList.toggle('fast', RMQ()); c.style.transform = `translate(${cx}px,${cy}px)`;
-    await wait(RMQ() ? 60 : 760);
+    await pace(RMQ() ? 60 : 760);
     if (o.click && el) {
       const rp = document.createElement('div'); rp.id = '__rip'; rp.style.left = cx + 'px'; rp.style.top = cy + 'px'; document.body.appendChild(rp); setTimeout(() => rp.remove(), 600);
-      await wait(120); el.click();
+      await pace(120); el.click();
     }
     if (o.focus && el) el.focus();
     if (o.check != null && el && el.checked !== o.check) el.click();
     if (o.type != null && el) {
       el.focus && el.focus(); el.value = '';
-      for (const ch of String(o.type)) { el.value += ch; el.dispatchEvent(new Event('input', { bubbles: true })); await wait(RMQ() ? 0 : 70); }
+      for (const ch of String(o.type)) { el.value += ch; el.dispatchEvent(new Event('input', { bubbles: true })); await pace(RMQ() ? 0 : 70); }
     }
     return true;
   }
