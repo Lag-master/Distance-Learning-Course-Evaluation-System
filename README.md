@@ -1,5 +1,7 @@
 # 遠距教學評核查詢系統
 
+**Distance Learning Course Evaluation System**
+
 用 **Google 試算表 + Google Apps Script** 做成的校務查詢網站：各學院用自己的帳號登入，查詢遠距課程的評核結果；管理員在網頁上傳評核表、編輯資料、計算優良課程獎勵。
 
 - **不用架伺服器、不用付費**：一個免費的 Google 帳號就能架起來，資料存在你自己的 Google 雲端硬碟。
