@@ -153,8 +153,8 @@ button:focus-visible,.tile:focus-visible{outline:3px solid var(--nav);outline-of
  .info{left:12px;right:12px;top:auto;bottom:64px;width:auto;max-height:46%}#iImg{display:none}.info .x{right:10px;top:10px}}
 </style>
 <main class="stage" id="stage" aria-label="畫面地圖畫布">
-<div class="bar" id="bar"><h1>評核系統畫面地圖</h1><div class="flows" id="flows"><button type="button" class="play" data-f="all">▶ 自動展示</button></div><button type="button" class="ib" id="ab" aria-expanded="false" aria-controls="about" aria-label="說明與展示帳號">i</button></div>
-<div class="about" id="about" hidden><p><b>怎麼看</b>:每個區塊是一段操作流程,縮圖都是真實畫面。點一個畫面,會亮出它經過<b>伺服器</b>(Google 幫你執行的程式,負責確認身分與計算)讀寫了哪些<b>資料表</b>(一份 Google 試算表,當作資料庫)。</p><p>數據會一直流動:<b style="color:var(--blue)">藍色是讀取</b>,從資料表送到畫面;<b style="color:var(--red)">紅色是寫入</b>,從畫面存進資料表。右上角可以暫停。</p><p>按「▶ 自動展示」,游標會自己操作系統給你看,可切換全視窗。★ 是 UI 設計重點。</p><p><span class="lg"><i style="background:var(--seq)"></i>操作順序</span><span class="lg"><i style="background:var(--blue)"></i>讀取</span><span class="lg"><i style="background:var(--red)"></i>寫入</span></p><p>展示帳號:管理員 <b>admin</b>、學院人員 <b>college</b>,密碼 <b>demo1234</b></p><p>想自己架一套?<a href="https://github.com/Lag-master/eval-system#2-從零安裝" target="_blank" rel="noopener">看從零安裝說明 ↗</a>(免費,只需要 Google 帳號)</p><p>個人作品展示,並非任何學校的正式系統。展示版執行正式系統的程式,只把 Google 試算表換成瀏覽器裡的虛構資料,修改不會影響任何真實資料,重新整理即還原。</p></div>
+<div class="bar" id="bar"><h1>評核系統畫面地圖</h1><div class="flows" id="flows"><button type="button" class="play" data-f="all">▶ 自動展示</button></div><button type="button" class="sbtn" id="openS">試算表</button><button type="button" class="ib" id="ab" aria-expanded="false" aria-controls="about" aria-label="說明與展示帳號">i</button></div>
+<div class="about" id="about" hidden><p><b>怎麼看</b>:每個區塊是一段操作流程,縮圖都是真實畫面。點一個畫面,會亮出它經過<b>伺服器</b>(Google 幫你執行的程式,負責確認身分與計算)讀寫了哪些<b>資料表</b>(一份 Google 試算表,當作資料庫)。</p><p>數據會一直流動:<b style="color:var(--blue)">藍色是讀取</b>,從資料表送到畫面;<b style="color:var(--red)">紅色是寫入</b>,從畫面存進資料表。右上角可以暫停。</p><p>按「▶ 自動展示」,游標會自己操作系統給你看,可切換全視窗。★ 是 UI 設計重點。</p><p>按「<b>試算表</b>」,可以自己改網站標題、主色、公告,旁邊的網站會立刻跟著變;也有<b>上傳檔案的條件與範例</b>。</p><p><span class="lg"><i style="background:var(--seq)"></i>操作順序</span><span class="lg"><i style="background:var(--blue)"></i>讀取</span><span class="lg"><i style="background:var(--red)"></i>寫入</span></p><p>展示帳號:管理員 <b>admin</b>、學院人員 <b>college</b>,密碼 <b>demo1234</b></p><p>想自己架一套?<a href="https://github.com/Lag-master/eval-system#2-從零安裝" target="_blank" rel="noopener">看從零安裝說明 ↗</a>(免費,只需要 Google 帳號)</p><p>個人作品展示,並非任何學校的正式系統。展示版執行正式系統的程式,只把 Google 試算表換成瀏覽器裡的虛構資料,修改不會影響任何真實資料,重新整理即還原。</p></div>
 <div class="tools"><button type="button" id="flow" aria-label="暫停數據流動" title="暫停數據流動"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button><button type="button" id="zout" aria-label="縮小" title="縮小"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><button type="button" id="zin" aria-label="放大" title="放大"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" id="fit" aria-label="全覽" title="全覽"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg></button></div>
 <div class="world" id="world"><svg id="lines"></svg></div>
 <section class="auto" id="auto" aria-label="自動展示" aria-live="polite">
@@ -166,7 +166,7 @@ button:focus-visible,.tile:focus-visible{outline:3px solid var(--nav);outline-of
 <div id="iImg"></div>
 <div><div class="lanei" id="iLane"></div><h2 id="iT"></h2><p id="iS"></p><div id="iX2"></div></div>
 <div class="chips" id="iC"></div>
-<div class="ctl"><button type="button" id="try" hidden>自己操作這個畫面</button></div>
+<div class="ctl"><button type="button" id="try" hidden>自己操作這個畫面</button><button type="button" id="tryS" class="sec" hidden></button></div>
 <div class="next" id="iN"></div>
 </section>
 <div class="hint">拖曳或滾輪移動・Ctrl+滾輪縮放・點區塊標題可放大・資料皆為虛構</div>
@@ -176,6 +176,32 @@ button:focus-visible,.tile:focus-visible{outline:3px solid var(--nav);outline-of
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips span{font-size:14px;padding:3px 12px;border-radius:999px;border:1.5px solid var(--blue);color:var(--blue);white-space:nowrap}
 .chips span.w{border-color:var(--red);color:var(--red)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px}.ctl button.sec{background:#fff;color:var(--nav)}.ctl button[hidden]{display:none}
+.sbtn{min-height:32px;padding:2px 12px;border-radius:999px;border:1.5px solid var(--gold);background:#faf3e0;color:#4a3b12;font-weight:700;font-size:13.5px;white-space:nowrap}.sbtn:hover{background:var(--sand)}
+.world .sheet{cursor:pointer;padding:0}.world .sheet:hover{border-color:var(--blue)}
+/* 試算表 */
+.grid{border-collapse:separate;border-spacing:0;font-size:13.5px;line-height:1.45;color:#202428;background:#fff}
+.grid th,.grid td{border:0;border-right:1px solid #dfe2e3;border-bottom:1px solid #dfe2e3;padding:5px 9px;text-align:left;vertical-align:middle;min-width:64px;max-width:330px;white-space:pre-wrap;word-break:break-word}
+.grid thead th{position:sticky;top:0;z-index:2;background:#f3f4f4;color:#5d6469;font-weight:500;text-align:center;padding:2px 6px;font-size:12px}
+.grid .rn{position:sticky;left:0;z-index:1;background:#f3f4f4;color:#5d6469;text-align:center;min-width:38px;padding:2px 4px;font-size:12px;font-weight:500}.grid thead .rn{z-index:3}
+.grid tr.hd td{background:#1e3a5f;color:#fff;font-weight:700;white-space:nowrap}.grid tr.hd td.rq{background:var(--red)}.grid tr.hd td.op{background:#5d6469}
+.grid td.ed{background:#fffbef;box-shadow:inset 0 0 0 1.5px #ecd9a8;padding:3px 5px}.grid td.lk{color:#777d82}.grid td.act{box-shadow:inset 0 0 0 2.5px var(--blue2);background:#eef5fa}
+.grid input,.grid textarea,.grid select{font:inherit;color:inherit;width:100%;min-width:110px;border:0;background:transparent;padding:4px;border-radius:4px}.grid textarea{min-width:250px;resize:vertical;display:block;field-sizing:content}.grid.nw td{white-space:nowrap;max-width:none}.grid td:last-child{min-width:150px}.grid.nw td:last-child{min-width:64px}
+.grid input[type=checkbox]{width:19px;height:19px;min-width:0;margin:3px 12px;accent-color:var(--blue)}.grid input[type=color]{width:46px;min-width:46px;height:30px;padding:0;cursor:pointer}.grid .clr{display:flex;gap:8px;align-items:center}.grid input[type=date]{min-width:130px}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:7px;vertical-align:-2px}
+.amock.sgx{inset:0 0 auto 0;height:42%;padding:0;border-bottom:3px solid var(--sand)}.sgx .cap2{position:sticky;left:0;padding:5px 12px;font-size:13px;font-weight:700;background:var(--sand);max-width:none;color:#1d2327;margin:0}
+.fr.split iframe{top:42%}
+#sheetD{width:min(1500px,97vw);height:min(940px,95vh);max-width:none;max-height:none;overflow:hidden}#sheetD[open]{display:grid;grid-template-rows:auto 1fr}
+.sb{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);min-height:0}.sl{display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-height:0;border-right:1px solid var(--line)}
+.stip{padding:10px 16px;font-size:14.5px;background:#faf6ec;border-bottom:1px solid #eadfc6}.stip b{color:#1d2327}.gw{overflow:auto;background:#f7f8f8}
+.stabs{display:flex;gap:2px;overflow-x:auto;padding:6px 8px;border-top:1px solid var(--line);background:#f3f4f4}.stabs button{flex:0 0 auto;white-space:nowrap;min-height:34px;padding:3px 13px;border:0;border-radius:8px;background:none;color:#4a5055;font-size:14px;font-weight:700}.stabs button[aria-selected=true]{background:#fff;color:var(--blue);box-shadow:0 1px 4px rgba(0,50,80,.18)}.stabs button.x{background:#fbecee;color:var(--red)}.stabs button.x[aria-selected=true]{background:var(--red);color:#fff}
+.sr{display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0;min-width:0}.pvb{display:flex;gap:6px;align-items:center;padding:7px 12px;border-bottom:1px solid var(--line);font-size:14px}.pvb button{min-height:32px;padding:2px 12px;border-radius:8px;border:1.5px solid var(--line);background:#fff;font-weight:700;color:var(--ink)}.pvb button.on{background:var(--nav);border-color:var(--nav);color:#fff}
+.pv{position:relative;overflow:hidden;background:#fff}.pv.fl{animation:pvf .9s ease-out}@keyframes pvf{0%{box-shadow:inset 0 0 0 5px var(--blue2)}100%{box-shadow:inset 0 0 0 0 transparent}}
+#sheetD #sDemo{position:absolute;left:0;top:0;width:1100px;transform-origin:0 0}
+.rqs{overflow:auto;padding:18px 22px;font-size:15px}.rqs h3{margin:18px 0 6px;font-size:17px}.rqs h3:first-child{margin-top:0}.rqs ul{margin:0;padding-left:1.3em}.rqs li{margin:4px 0}.rqs table{border-collapse:collapse;width:100%;font-size:14px;margin-top:4px}.rqs td,.rqs th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}.rqs .m{color:var(--red);font-weight:700;white-space:nowrap}.rqs a{color:var(--blue);font-weight:700}
+.sr [hidden]{display:none!important}
+.dh button[hidden]{display:none}
+@media(max-width:900px){.sb{grid-template-columns:1fr;grid-template-rows:1fr 1fr}.sl{border-right:0;border-bottom:3px solid var(--sand)}.stip{font-size:13px;padding:7px 12px}#sheetD .dh{padding:6px 10px;gap:6px 10px}#sheetD .dh .chips{display:none}.sb.rq{grid-template-rows:42% 1fr}}
 .chips em{font-style:normal;color:var(--mu);font-size:14px}
 dialog{width:min(1280px,96vw);height:min(900px,94vh);padding:0;border:0;border-radius:16px;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
 dialog::backdrop{background:rgba(20,35,45,.5)}
@@ -187,6 +213,10 @@ dialog iframe{color-scheme:light;display:block;width:100%;height:calc(100% - 62p
 </style>
 
 <dialog id="live" aria-label="展示版自己操作"><div class="dh"><b id="lT">自己操作</b><div class="chips" id="lC"><em>每一步讀寫了哪些資料表,會顯示在這裡</em></div><button type="button" id="lReset">重新載入展示資料</button><button type="button" id="lClose">關閉</button></div><iframe id="demo" title="評核查詢系統展示版"></iframe></dialog>
+
+<dialog id="sheetD" aria-label="控制檔試算表"><div class="dh"><b id="sH">控制檔(Google 試算表)</b><div class="chips" id="sC"></div><button type="button" id="sReset">還原內容</button><button type="button" id="sClose">關閉</button></div>
+<div class="sb" id="sB"><div class="sl"><div class="stip" id="sTip"></div><div class="gw" id="sG" tabindex="0" aria-label="試算表內容"></div><div class="stabs" id="sT" role="tablist"></div></div>
+<div class="sr"><div class="pvb" id="sPB"><span>網站即時預覽</span><button type="button" data-p="login">登入頁</button><button type="button" data-p="q">登入後</button><button type="button" data-p="n">公告頁</button></div><div class="pv" id="sP"><iframe id="sDemo" title="網站即時預覽"></iframe></div><div class="rqs" id="sQ" hidden></div></div></div></dialog>
 
 <script>
 {
@@ -214,7 +244,7 @@ const S = [
   ['a8', 2, 2, '開課詳細資訊', '點歷史紀錄的任一列,小窗顯示該次開課的學院、教學型態、教師、分數與審查意見,可前後切換。', [], []],
   ['a9', 2, 3, '預估下學期', '切到「預估下學期」,依前一學年下學期的結果,先看下學期可能要申請的課程。', ['資料總表', '課程銜接', '對照排除', '教師變動確認', '對照表'], []],
   ['a10', 2, 4, '歷年所有符合', '勾「顯示歷年所有符合申請的課程」,列出所有曾經符合的課程,方便回頭查核。', ['資料總表', '課程銜接', '對照排除', '教師變動確認', '對照表'], []],
-  ['u1', 3, 0, '上傳資料', '可一次選多個 Excel 評核表;系統自動辨識欄位、整理教學型態與評核結果,不需事先整理檔案。', [], []],
+  ['u1', 3, 0, '上傳資料', '可一次選多個 Excel 評核表。標題列必須有學年度、學期、課程代碼、學院名稱,其他欄位有就一起匯入,順序不拘。', [], []],
   ['u2', 3, 1, '檢查報告', '比對現有資料,列出新增/更新筆數、授課教師變動與可能延續的課程。這一步不寫入。', ['資料總表', '帳號', '對照表', '課程銜接', '對照排除', '教師變動確認'], []],
   ['u4', 3, 2, '問題清單', '每個可疑或錯誤都標出 Excel 儲存格位置(例如 H8)、處理方式與建議;與先前完全相同的舊資料不再重複提醒。', [], []],
   ['u3', 3, 3, '匯入完成', '有問題時要勾「仍要匯入」才能送出。寫入資料總表,已存在的課程更新、不重複;勾選的對照寫入課程銜接。', ['資料總表'], ['資料總表', '課程銜接']],
@@ -230,7 +260,8 @@ const S = [
   ['m2', 6, 1, '檢查設定', '選單「檢查設定」:列出沒設密碼的帳號、未歸屬學院的資料、學期日期沒有涵蓋今天等問題。', ['帳號', '資料總表', '學期日期'], []],
   ['m3', 6, 2, '重新計算歸屬', '修改學院對照或系所對照後執行,依對照重算每筆資料的歸屬學院(手動指定的不會被改)。', ['對照表', '帳號', '資料總表'], ['資料總表']],
   ['m4', 6, 3, '刪除學期資料', '選單「刪除某學年/學期資料」:確認筆數後刪除,無法復原,請謹慎使用。', ['資料總表'], ['資料總表']],
-  ['m5', 6, 4, '直接修改設定表', '網站標題、公告、輪播、學期日期都直接在試算表修改,重新整理網頁即生效,系統會自動抓最新內容。', [], ['網站設定', '學期日期']]];
+  ['m5', 6, 4, '標題與主色', '網站標題、副標題、Logo、主色、背景圖、登入說明、歡迎訊息、頁尾,都是「設定」表的一格。改完重新整理網頁就生效,不用改程式。', [], ['網站設定']],
+  ['m6', 6, 5, '公告與輪播', '「公告」「輪播」表各是一列一則:勾「啟用」就上架,可設定重要、對象學院、顯示位置、上下架日期、置頂與附件。', [], ['網站設定']]];
 const BY = Object.fromEntries(S.map(s => [s[0], s]));
 // UI 設計重點:縮圖上的★標籤 + 說明
 const UX = {
@@ -249,6 +280,8 @@ const UX = {
   l2: ['並排比對', '兩門課的歷年資料左右並排,確認是同一門課再建立對照。'],
   l4: ['批次處理', '多筆教師變動可一次勾選處理,不用逐筆確認。'],
   m1: ['密碼保護', '密碼加密保存,連管理員也看不到原本的密碼,只能重設。'],
+  u1: ['檔案不必整理', '欄位順序不拘,多出來的欄位會自動略過;教學型態、學期等不同寫法也會自動統一。'],
+  m5: ['不用改程式', '網站外觀與內容都放在試算表,承辦人自己就能改,不必找工程師。'],
   m2: ['自我檢查', '一鍵列出設定上的問題,例如沒設密碼的帳號、沒歸屬的資料。']
 };
 const uxHtml = id => UX[id] ? `<p class="uxl"><b>★ 設計重點:${UX[id][0]}</b> ${esc(UX[id][1])}</p>` : '';
@@ -257,7 +290,8 @@ const NAV = [['s1', 's2', '學院登入'], ['s2', 's6', '篩選'], ['s2', 's3', 
   ['a1', 'l1', '對照分頁'], ['l1', 'l2', '核對'], ['l2', 'l3', '建立對照'], ['l1', 'l6', '不是同一門'], ['l1', 'l7', '往下捲'], ['l1', 'l5', '自行查詢'], ['l5', 'l4', '往下捲'], ['l4', 'l8', '核對']];
 const MENU = { m1: ['👤 帳號管理', ['新增學院帳號', '新增管理員帳號', '設定/重設「選取列」的密碼'], 0], m2: ['✅ 檢查設定', [], -1], m3: ['📂 資料管理', ['建立「資料總表」與對照表', '匯入「匯入區」資料', '重新計算歸屬學院', '⚠ 刪除某學年/學期資料'], 2], m4: ['📂 資料管理', ['建立「資料總表」與對照表', '匯入「匯入區」資料', '重新計算歸屬學院', '⚠ 刪除某學年/學期資料'], 3] };
 function mock(id) {
-  if (id === 'm5') return '<div class="mk g"><div class="mb">設定 ・ 公告 ・ 輪播 ・ 學期日期</div><table><tr><th>項目</th><th>內容</th></tr><tr><td>網站標題</td><td>遠距教學評核查詢</td></tr><tr><td>主色</td><td>#1d4ed8</td></tr><tr><td>登入頁說明</td><td>請用各學院帳號登入</td></tr><tr><td>頁尾文字</td><td>聯絡窗口:教務處</td></tr></table></div>';
+  if (id === 'm6') return '<div class="mk g"><div class="mb">公告</div><table><tr><th>啟用</th><th>標題</th><th>類型</th><th>對象</th></tr><tr><td>☑</td><td>評核結果查詢開放</td><td>重要</td><td>全部</td></tr><tr><td>☑</td><td>獎勵申請說明</td><td>一般</td><td>全部</td></tr><tr><td>☑</td><td>繳交提醒</td><td>一般</td><td>語文學院</td></tr><tr><td>☐</td><td></td><td></td><td></td></tr></table></div>';
+  if (id === 'm5') return '<div class="mk g"><div class="mb">設定</div><table><tr><th>項目</th><th>內容</th></tr><tr><td>網站標題</td><td>遠距教學評核查詢</td></tr><tr><td>主色</td><td>#1d4ed8</td></tr><tr><td>登入頁說明</td><td>請用各學院帳號登入</td></tr><tr><td>頁尾文字</td><td>聯絡窗口:教務處</td></tr></table></div>';
   const m = MENU[id], top = ['👤 帳號管理', '📂 資料管理', '🌐 網站設定', '✅ 檢查設定', '🎨 美化所有工作表'];
   return '<div class="mk"><div class="mb">評核系統 ▾</div><ul>' + top.map(t => `<li class="${t === m[0] ? 'on' : ''}">${t}${t === m[0] && m[1].length ? '<ul>' + m[1].map((x, i) => `<li class="${i === m[2] ? 'on' : ''}">${x}</li>`).join('') + '</ul>' : ''}</li>`).join('') + '</ul></div>';
 }
@@ -281,7 +315,7 @@ let html = GP.map((g, i) => `<div class="lane r-${ROLE[i]}" tabindex="0" role="b
 html += `<div class="hero" style="${box(MX + gw(6) + 44, 0, gw(3), GH)}"><b>畫面<i>→</i>伺服器<i>→</i>資料表</b><p>點一個畫面,看它經過伺服器讀寫了哪些資料。</p><div class="lgs"><span><i style="background:var(--blue)"></i>讀取 ↑</span><span><i style="background:var(--red)"></i>寫入 ↓</span><span><i style="background:var(--seq)"></i>操作順序</span><span><b class="ls">★</b>設計重點</span></div></div>`;
 html += S.map(([id, r, , t]) => `<button type="button" class="tile r-${ROLE[r]}" id="t_${id}" data-id="${id}" style="left:${pos[id].x}px;top:${pos[id].y}px"><span class="sh">${UX[id] ? `<span class="st">★<b> ${UX[id][0]}</b></span>` : ''}${id[0] === 'm' ? mock(id) : `<img src="img/${id}.jpg" alt="" loading="lazy" draggable="false">`}</span><span class="tt">${t}</span></button>`).join('');
 html += `<div class="cap srv" style="left:${MX + 14}px;top:${BY0 + 4}px;height:${BH - 8}px">伺服器<small>確認身分、計算</small></div><div class="cap" style="left:${MX + 34}px;top:${TY}px;height:104px">資料表<small>Google 試算表</small></div>`;
-html += SH.map(([id, d]) => `<div class="sheet" id="h_${id}" style="left:${pos['#' + id].x}px;top:${TY}px">${id}<small>${d}</small></div>`).join('');
+html += SH.map(([id, d]) => `<div class="sheet" id="h_${id}" data-h="${id}" tabindex="0" role="button" title="打開這張表" style="left:${pos['#' + id].x}px;top:${TY}px">${id}<small>${d}</small></div>`).join('');
 world.insertAdjacentHTML('beforeend', html);
 const el = (t, a, p) => { const e = document.createElementNS(NS, t); Object.entries(a).forEach(([k, v]) => e.setAttribute(k, v)); p && p.appendChild(e); return e; };
 const gRt = el('g', {}, svg), gNav = el('g', {}, svg), gDots = el('g', {}, svg);
@@ -362,13 +396,13 @@ stage.addEventListener('pointerup', e => {
   if (!pts.has(e.pointerId)) return; const t = moved < 6 && document.elementFromPoint(e.clientX, e.clientY); up(e);
   if (!t || AUTO || Date.now() - lastPick < 400) return;   // 連點兩下時,第二下不要選到放大後移過來的別的畫面
   const tile = t.closest('.tile'), lane = t.closest('.lane');
-  if (lane) viewRow(+lane.dataset.r, null, true); else if (tile) pick(tile.dataset.id); else if (SEL && !t.closest('.sheet')) closeSel();
+  if (lane) viewRow(+lane.dataset.r, null, true); else if (tile) pick(tile.dataset.id); else if (t.closest('.sheet')) openSheet(TAB_OF[t.closest('.sheet').dataset.h]); else if (SEL) closeSel();
 });
 stage.addEventListener('pointercancel', up);
-stage.addEventListener('keydown', e => { const t = e.target.closest && e.target.closest('.tile,.lane'); if (t && !AUTO && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); if (t.dataset.id) pick(t.dataset.id); else viewRow(+t.dataset.r, null, true); } });
+stage.addEventListener('keydown', e => { const t = e.target.closest && e.target.closest('.tile,.lane,.sheet'); if (t && t.dataset.h && !AUTO && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openSheet(TAB_OF[t.dataset.h]); return; } if (t && !AUTO && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); if (t.dataset.id) pick(t.dataset.id); else viewRow(+t.dataset.r, null, true); } });
 // 用 Tab 鍵移到畫面外的項目時,瀏覽器會自己捲動白板而蓋掉標題列:改成移動鏡頭
 stage.addEventListener('scroll', () => { stage.scrollLeft = 0; stage.scrollTop = 0; });
-stage.addEventListener('focusin', e => { const t = e.target.closest('.tile,.lane'); if (!t || !t.matches(':focus-visible')) return; stage.scrollLeft = 0; stage.scrollTop = 0; const r = t.getBoundingClientRect(), R = region(); if (r.left < R.x || r.right > R.x + R.w || r.top < R.y || r.bottom > R.y + R.h) { cam.x += R.x + R.w / 2 - (r.left + r.width / 2); cam.y += R.y + R.h / 2 - (r.top + r.height / 2); LAST = null; apply(false); } });
+stage.addEventListener('focusin', e => { const t = e.target.closest('.tile,.lane,.sheet'); if (!t || !t.matches(':focus-visible')) return; stage.scrollLeft = 0; stage.scrollTop = 0; const r = t.getBoundingClientRect(), R = region(); if (r.left < R.x || r.right > R.x + R.w || r.top < R.y || r.bottom > R.y + R.h) { cam.x += R.x + R.w / 2 - (r.left + r.width / 2); cam.y += R.y + R.h / 2 - (r.top + r.height / 2); LAST = null; apply(false); } });
 // ---------- 動畫 ----------
 // 數據持續流動:平常隨機挑幾條線輪流跑;選了畫面或自動展示時,只跑那個畫面的線。讀取=資料表→畫面,寫入=畫面→資料表
 const ICON = { pause: $('flow').innerHTML, play: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M7 4.5v15l12-7.5z"/></svg>', full: $('aFull').innerHTML, small: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>' };
@@ -396,7 +430,7 @@ function fill(seed) {
 }
 function tick(now) {
   if (!FLOW) { rafOn = false; return; } requestAnimationFrame(tick);
-  const dt = Math.min(50, now - tPrev); tPrev = now; if (stage.classList.contains('full') || live.open) return;
+  const dt = Math.min(50, now - tPrev); tPrev = now; if (stage.classList.contains('full') || live.open || $('sheetD').open) return;
   if (now - tFill > 260) { tFill = now; fill(); }
   BEAMS.forEach(b => { b.q += dt / Math.max(1300, Math.min(4600, b.r.L * cam.k / .27)) * (b.once ? 1.6 : 1) * (AUTO ? RATE : 1); draw(b); if (b.q >= 1) { hit(b.r); drop(b); } });
 }
@@ -428,7 +462,7 @@ function select(id) {
   const nx = NAV.filter(n => n[0] === id); $('iN').innerHTML = nx.length ? '<em>從這裡可以到</em>' + nx.map(n => `<button type="button" data-go="${n[1]}">${esc(BY[n[1]][3])}</button>`).join('') : '';
   hot(r); $('info').scrollTop = 0;
   $('iC').innerHTML = (rd.length || wr.length) ? rd.map(x => `<span>讀取 ${esc(x)}</span>`).join('') + wr.map(x => `<span class="w">寫入 ${esc(x)}</span>`).join('') : '<em>這個畫面不用讀寫資料表,直接用畫面上已有的資料</em>';
-  $('try').hidden = id[0] === 'm'; $('info').hidden = false;
+  $('try').hidden = id[0] === 'm'; const so = SHEET_OF[id]; $('tryS').hidden = !so; if (so) { $('tryS').textContent = so[1]; $('tryS').dataset.s = so[0]; } $('try').classList.toggle('sec', false); $('info').hidden = false;
 }
 function clearSel() {
   SEL = null; hot(-1); $('info').hidden = true; stage.classList.remove('dim');
@@ -440,7 +474,7 @@ $('iX').onclick = closeSel;
 $('iN').onclick = e => { const b = e.target.closest('[data-go]'); if (b) pick(b.dataset.go); };
 function setAbout(on) { $('about').hidden = !on; $('ab').setAttribute('aria-expanded', String(on)); }
 $('ab').onclick = () => setAbout($('about').hidden);
-addEventListener('keydown', e => { if (e.key === 'Escape' && !$('spM').hidden) return speedMenu(false); if (e.key === 'Escape' && stage.classList.contains('full')) return setFull(false); if (e.key === 'Escape' && !live.open) { setAbout(false); if (!AUTO && SEL) closeSel(); } });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !$('spM').hidden) return speedMenu(false); if (e.key === 'Escape' && stage.classList.contains('full')) return setFull(false); if (e.key === 'Escape' && !live.open && !$('sheetD').open) { setAbout(false); if (!AUTO && SEL) closeSel(); } });
 // ---------- 與展示版溝通 ----------
 let RID = 0; const WAIT = {}, PEND = new Map();
 function bus(fr) {
@@ -451,7 +485,7 @@ function bus(fr) {
 }
 addEventListener('message', e => {
   const m = e.data; if (!m) return;
-  const fr = [$('aDemo'), $('demo')].find(f => f.contentWindow === e.source); if (!fr) return;
+  const fr = [$('aDemo'), $('demo'), $('sDemo')].find(f => f.contentWindow === e.source); if (!fr) return;
   if (m.type === 'tour-ret' && WAIT[m.id]) { WAIT[m.id](m); delete WAIT[m.id]; return; }
   if (m.type !== 'gasflow') return;
   if (m.phase === 'req') { PEND.set(fr, (PEND.get(fr) || 0) + 1); return; }
@@ -460,11 +494,12 @@ addEventListener('message', e => {
   if (fr === $('aDemo') && AUTO && AUTO.tile) {
     // 把這次呼叫歸到它所屬的畫面(例如登入後自動查詢屬於「查詢結果」,背景預載屬於「課程對照」「優良獎勵」)
     const st = AUTO.list[AUTO.i] || {}, college = st.fi === 0, cu = AUTO.tile;
-    const T = { login: 's1', getPublicConfig: 's1', queryData: college ? (cu === 's6' ? 's6' : 's2') : 'a1', getCourseHistory: cu === 'l8' ? 'l8' : 's3', getSiteInfo: 's4', getAwards: ['a9', 'a10'].includes(cu) ? cu : 'a4', importRows: m.a2 ? 'u3' : 'u2',
+    const T = { login: 's1', getPublicConfig: cu[0] === 'm' ? cu : 's1', queryData: college ? (cu === 's6' ? 's6' : 's2') : 'a1', getCourseHistory: cu === 'l8' ? 'l8' : 's3', getSiteInfo: 's4', getAwards: ['a9', 'a10'].includes(cu) ? cu : 'a4', importRows: m.a2 ? 'u3' : 'u2',
       getLinkAdmin: cu === 'l5' ? 'l5' : 'l1', getLinkCompare: 'l2', addLink: cu === 'l5' ? 'l5' : 'l3', addLinksBulk: 'l3', delLinksByNew: cu === 'l7' ? 'l7' : 'l3', dismissLinks: 'l6', dismissLink: 'l6', updateRecord: 'a3', getRecord: 'a6', setStop: 'a6', setTeacherChanges: cu[0] === 'u' ? 'u2' : 'l4' }[m.fn] || cu;
     if (T !== cu) { const t = $('t_' + T); if (t) { t.classList.add('near'); setTimeout(() => { if (AUTO && AUTO.tile !== T) t.classList.remove('near'); }, 2200); } }
     light(T, m.cache ? [] : rs, ws, true);
   }
+  if (fr === $('sDemo') && !m.cache && rs.length && SHEET.wait) $('sC').innerHTML = rs.map(x => `<span>網站重新讀取 ${esc(x)}</span>`).join('');
   if (fr === $('demo')) $('lC').innerHTML = m.cache ? '<em>這一步用剛算好的結果,不必重新讀資料表,所以特別快</em>' : (rs.length || ws.length) ? rs.map(x => `<span>讀取 ${esc(x)}</span>`).join('') + ws.map(x => `<span class="w">寫入 ${esc(x)}</span>`).join('') : '<em>這一步沒有讀寫資料表</em>';
 });
 // 播放速度:停留、游標、打字與數據流動一起變快或變慢;按「下一步」快轉時不受慢速影響
@@ -507,7 +542,7 @@ const FLOWS = [
     ['a9', '預估下學期', '切到「預估下學期」,依 114-2 的結果先看 115-2 可能要申請的課程。', async () => { await click('#awView button', '預估下學期'); await A.idle(); await nap(800); }],
     ['a10', '歷年所有符合', '回到本學期,再勾「顯示歷年所有符合申請的課程」,列出所有曾經符合的課程。', async () => { await click('#awView button', '本學期申請'); await A.idle(); await click('#aall'); await A.idle(); await nap(700); await click('#aall'); await A.idle(); }]]],
   ['上傳評核表', [
-    ['u1', '選擇評核表', '到「上傳資料」選檔。展示版用一份內建的示範評核表。', async () => { await click('#tab_u'); await nap(300); await click('#sampleBtn'); }],
+    ['u1', '選擇評核表', '到「上傳資料」選 .xlsx 檔,可多選。標題列必須有:學年度、學期、課程代碼、學院名稱;欄位順序不拘。這裡用內建的示範評核表。', async () => { await click('#tab_u'); await nap(300); await click('#sampleBtn'); }],
     ['u2', '先檢查、不寫入', '按「檢查」:伺服器比對資料總表、帳號、對照表,列出新增/更新、教師變動與可能延續的課程。這一步完全不寫入。', async () => { await click('#chk'); await A.idle(); await cur('#ures .tcbox', { block: 'start' }); await nap(1100); await cur('#ures .lkbox', { block: 'start' }); await nap(600); }],
     ['u4', '問題清單', '往下是問題清單:每一項都標出 Excel 儲存格位置(例如 H8)、處理方式與建議。這份檔案有一個缺字的教師姓名。', async () => { await cur('table.itb'); await nap(1600); }],
     ['u3', '確認匯入', '勾選要延續的課程與「仍要匯入」,按「確認匯入」:寫入資料總表與課程銜接。', async () => { await click('#ures .lkbox input.lnk'); await click('#force'); await click('#go'); await A.idle(); await nap(800); }]]],
@@ -526,12 +561,27 @@ const FLOWS = [
     ['m2', '檢查設定', '「檢查設定」列出沒設密碼的帳號、未歸屬學院的資料、學期日期沒有涵蓋今天等問題。', null],
     ['m3', '重新計算歸屬', '修改學院對照或系所對照後,執行「重新計算歸屬學院」,依對照重算每筆資料的學院。', null],
     ['m4', '刪除學期資料', '「刪除某學年/學期資料」會先顯示筆數再確認,刪除後無法復原。', null],
-    ['m5', '直接修改設定表', '網站標題、公告、輪播、學期日期都直接在試算表修改,重新整理網頁即生效,系統會自動抓最新內容。', null]]]];
+    ['m5', '改一格,網站就跟著變', '上半部是試算表的「設定」表,下半部是網站。改「網站標題」和「主色」的內容,重新整理網頁就換成新的,不用改程式。', async () => {
+      await logoutIfAny(); await split('設定', [2, 4]); await nap(900);
+      for (const [r, v] of [[2, '我們學校 遠距課程評核'], [8, '#b71939']]) { await typeCell('設定', r, 2, v); await nap(1500); }
+      await nap(700); }],
+    ['m6', '上架公告', '在「公告」表新增一列:勾啟用、填標題、選重要與顯示位置,登入頁就多一則公告。可以指定學院與上下架日期,時間到自動下架。', async () => {
+      await split('公告'); await nap(900);
+      for (const [c, v] of [[2, '系統維護通知'], [4, '重要'], [6, '登入頁'], [7, '2026-12-20'], [1, true]]) await typeCell('公告', 5, c, v, c !== 1);
+      await A.ev('cur', { sel: '#lnews', block: 'center' }); await nap(1800); }]]]];
+// 自動展示:上半試算表、下半網站。用固定的動作改展示版裡的格子
+async function split(name) { $('aMock').className = 'amock sgx'; $('aMock').innerHTML = ''; $('aFr').classList.add('split'); $('aMock').hidden = false; fitFrame(); await drawGrid($('aMock'), A, name, true); }
+async function typeCell(name, r, c, v, quiet) {
+  const td = $('aMock').querySelector(`[data-rc="${r}_${c}"]`); if (!td || HALT) return; $('aMock').querySelectorAll('.act').forEach(x => x.classList.remove('act')); td.classList.add('act'); td.scrollIntoView({ block: 'nearest', inline: 'nearest' }); await nap(450);
+  if (typeof v === 'boolean') td.textContent = v ? '☑' : '☐'; else { td.textContent = ''; for (const ch of v) { if (HALT) return; td.textContent += ch; await nap(70); } }
+  if (/^#[0-9a-f]{6}$/i.test(v)) td.insertAdjacentHTML('afterbegin', `<i class="sw" style="background:${v}"></i>`);
+  await A.ev('put', { sheet: name, r, c, v }); if (!quiet) { await A.ev('refresh'); await A.idle(); }
+}
 const SHORT = ['學院查詢', '查詢編輯', '優良獎勵', '上傳評核', '課程對照', '教師變動', '選單功能'];
 $('flows').insertAdjacentHTML('beforeend', FLOWS.map((f, i) => `<button type="button" data-f="${i}" title="${f[0]}">${SHORT[i] || f[0]}</button>`).join(''));
 let AUTO = null;
 const ALLSTEPS = () => FLOWS.flatMap((f, fi) => f[1].map(s => ({ fi, s })));
-function fitFrame() { const fr = $('aFr'), k = fr.clientWidth / 1280; if (!k) return; $('aDemo').style.height = Math.max(480, fr.clientHeight / k) + 'px'; $('aDemo').style.transform = `scale(${k})`; }
+function fitFrame() { const fr = $('aFr'), k = fr.clientWidth / 1280, sp = fr.classList.contains('split') ? .58 : 1; if (!k) return; $('aDemo').style.height = Math.max(sp < 1 ? 300 : 480, fr.clientHeight * sp / k) + 'px'; $('aDemo').style.transform = `scale(${k})`; }
 const fro = new ResizeObserver(fitFrame); fro.observe($('aFr'));
 let WANT = 0;
 async function startAuto(which, from) {
@@ -555,7 +605,7 @@ async function playAuto(which, from) {
     $('aC').innerHTML = BY[s[0]][5].map(x => `<span>讀取 ${esc(x)}</span>`).join('') + BY[s[0]][6].map(x => `<span class="w">寫入 ${esc(x)}</span>`).join('');
     focusTile(s[0], prev && prev !== s[0] ? prev : null);
     light(s[0], BY[s[0]][5], BY[s[0]][6], false, true);   // 先標出這個畫面的資料來源,實際呼叫時再送出資料點
-    $('aMock').hidden = !!s[3]; if (!s[3]) { $('aMock').innerHTML = mock(s[0]) + '<p>這個功能在 Google 試算表的「評核系統」選單裡,網頁上無法操作,所以這裡用示意圖說明。</p>'; light(s[0], BY[s[0]][5], BY[s[0]][6], false); }
+    $('aFr').classList.remove('split'); $('aMock').className = 'amock'; fitFrame(); $('aMock').hidden = !!s[3]; if (!s[3]) { $('aMock').innerHTML = mock(s[0]) + '<p>這個功能在 Google 試算表的「評核系統」選單裡,網頁上無法操作,所以這裡用示意圖說明。</p>'; light(s[0], BY[s[0]][5], BY[s[0]][6], false); }
     try { if (s[3]) await s[3](); else await nap(2600); } catch (e) {}
     if (AUTO !== my) return;
     let t0 = Date.now(), held = 0; while (AUTO === my && (my.paused || held < 1800) && !my.skip) { await sleep(50); const x = Date.now(); if (!my.paused) held += (x - t0) * RATE; t0 = x; }
@@ -581,7 +631,7 @@ function goPrev() {
   if (!AUTO) return; const { list, i, which, done } = AUTO, head = f => list.findIndex(x => x.fi === f), h = head(list[i].fi);
   startAuto(which, i > h || done || which !== 'all' || !list[i].fi ? h : head(list[i].fi - 1));
 }
-function stopAuto(keep) { AUTO = null; hot(-1); HALT = true; Object.keys(WAIT).forEach(k => { if (WAIT[k].fr === $('aDemo')) { WAIT[k]({ err: 1 }); delete WAIT[k]; } }); $('aSkip').disabled = false; $('aC').innerHTML = ''; $('aMock').hidden = true; stage.classList.remove('dim'); if (!keep) stage.classList.remove('on'); speedMenu(false); $('aPause').hidden = false; $('aSkip').hidden = false; setPaused(false); document.querySelectorAll('#flows button').forEach(b => b.classList.remove('on')); document.querySelectorAll('.tile').forEach(x => x.classList.remove('cur', 'near')); Object.values(navP).forEach(p => p.classList.remove('on')); document.querySelectorAll('.rt.on').forEach(p => p.classList.remove('on')); document.querySelectorAll('.sheet').forEach(x => x.classList.remove('r', 'w')); $('aDemo').src = 'about:blank'; fitAll(true); }
+function stopAuto(keep) { AUTO = null; hot(-1); HALT = true; Object.keys(WAIT).forEach(k => { if (WAIT[k].fr === $('aDemo')) { WAIT[k]({ err: 1 }); delete WAIT[k]; } }); $('aSkip').disabled = false; $('aC').innerHTML = ''; $('aMock').hidden = true; $('aFr').classList.remove('split'); stage.classList.remove('dim'); if (!keep) stage.classList.remove('on'); speedMenu(false); $('aPause').hidden = false; $('aSkip').hidden = false; setPaused(false); document.querySelectorAll('#flows button').forEach(b => b.classList.remove('on')); document.querySelectorAll('.tile').forEach(x => x.classList.remove('cur', 'near')); Object.values(navP).forEach(p => p.classList.remove('on')); document.querySelectorAll('.rt.on').forEach(p => p.classList.remove('on')); document.querySelectorAll('.sheet').forEach(x => x.classList.remove('r', 'w')); $('aDemo').src = 'about:blank'; fitAll(true); }
 $('flows').addEventListener('click', e => { const b = e.target.closest('button[data-f]'); if (b) startAuto(b.dataset.f === 'all' ? 'all' : +b.dataset.f); });
 $('aPause').onclick = () => { if (AUTO) setPaused(!AUTO.paused); };
 $('aPrev').onclick = goPrev;
@@ -645,6 +695,100 @@ stage.addEventListener('dblclick', e => { if (AUTO || e.target.closest('.bar,.to
 $('lClose').onclick = () => live.close();
 $('lReset').onclick = () => { loaded = null; PEND.set(frameEl, 0); ensureFrame(); $('lC').innerHTML = '<em>已重新載入展示資料</em>'; };
 live.addEventListener('click', e => { if (e.target === live) live.close(); });
+// ---------- 試算表視窗:左邊改格子,右邊網站立即更新 ----------
+const SHEET_OF = { u1: ['評核表', '上傳檔案的條件與範例'], u2: ['評核表', '上傳檔案的條件與範例'], u4: ['評核表', '上傳檔案的條件與範例'], m1: ['帳號', '看「帳號」表'], m3: ['學院對照', '看對照表'], m4: ['資料總表', '看「資料總表」'], m5: ['設定', '自己改改看'], m6: ['公告', '自己改改看'] };
+const TAB_OF = { 帳號: '帳號', 資料總表: '資料總表', 學期日期: '學期日期', 網站設定: '設定', 對照表: '學院對照', 課程銜接: '課程銜接', 對照排除: '對照排除', 教師變動確認: '教師變動確認', 課程停開: '課程停開' };
+// 各表:說明、預覽畫面、尚無資料時的欄位
+const TABS = {
+  設定: ['改「<b>內容</b>」欄,網站外觀就跟著變。黃底的格子可以直接改改看;圖片類的格子填圖片網址或 Google 雲端硬碟分享連結,展示版不開放。', 'login'],
+  公告: ['<b>一列就是一則公告</b>。勾「啟用」才會上架;「對象學院」空白代表全部學院;到了結束日自動下架;附件一行一個。最後一列空白列可以新增。', 'n'],
+  輪播: ['登入頁的<b>輪播圖</b>,建議 16:9。勾「啟用」並依「順序」播放,最多 12 張,可設定上下架日期與點擊連結。', 'login'],
+  學期日期: ['決定「<b>目前學期</b>」:今天落在哪一列的開始日到結束日之間,就是那個學期。暑修日期每年依公告補上。(這裡只供查看)', 'q'],
+  帳號: ['每個學院一個帳號,A 欄填「<b>管理員</b>」就是管理員。密碼加密保存,請用選單設定,不要手動改。(這裡只供查看)', 'login'],
+  學院對照: ['資料裡的學院名稱要<b>算到哪個學院</b>,例如學院改名後的舊名稱。改完從選單執行「重新計算歸屬學院」。(這裡只供查看)', 'q'],
+  系所對照: ['學院對照設成「<b>依系所</b>」時,用系所決定歸屬學院,例如跨領域學程。(這裡只供查看)', 'q'],
+  程式設定區: ['這 5 項在程式 <b>Code.gs 最上方的「學校設定區」</b>,不在試算表裡。換學校時改一次即可,改完要重新部署。(這裡列出展示版的值)', 'q'],
+  資料總表: ['<b>所有評核資料</b>都在這張表,由網頁「上傳資料」寫入。不要改第 1 列標題或欄位順序。(只供查看,列出前 15 筆)', 'q'],
+  課程銜接: ['課程換代碼時,新舊代碼的對照。在網頁按「建立對照」由<b>系統自動寫入</b>。', 'q', ['新學年', '新學期', '新課程代碼', '新課程名稱', '原課程代碼', '原課程名稱', '授課教師', '建立時間', '備註']],
+  對照排除: ['在網頁按「不是同一門」後由<b>系統自動寫入</b>,之後不再建議。', 'q', ['新課程代碼', '原課程代碼', '新課程名稱', '原課程名稱', '設定時間']],
+  教師變動確認: ['換老師的課程確認「同一門」或「視為不同課」後,由<b>系統自動寫入</b>。', 'q', ['課程代碼', '學年', '學期', '處理', '原授課教師', '新授課教師', '課程名稱', '設定時間']],
+  課程停開: ['在網頁編輯視窗勾「此課程停開」後,由<b>系統自動寫入</b>。', 'q', ['課程代碼', '課程名稱', '授課教師', '停開起算學年', '停開起算學期', '設定時間', '備註']],
+  評核表: ['這是<b>上傳用的 Excel 範例</b>,不在控制檔裡。<b style="color:var(--red)">紅色標題是必要欄位</b>,灰色有就一起匯入。', '']
+};
+const LOCAL = {
+  程式設定區: [['設定', '目前的值', '意思'], ['COLLEGE_ORDER', '通識中心、文學院、傳播學院、醫學院、理工學院、語文學院、管理學院', '學院清單與排列順序'], ['CODE_LEN', '10 到 11 碼', '課程代碼長度,上傳檢查用'], ['YEAR_MIN', '107', '可接受的最早學年'], ['RESULT_FROM', '107 學年第 2 學期', '從這學期起,評核結果必須有值'], ['AWARD_RULE', 'A+、校評量 4.3 以上、填答率 50% 以上、連續 2 次', '優良獎勵的條件']],
+  評核表: [['學年度', '學期', '課程代碼', '學院名稱', '課程名稱', '教學型態', '系所名稱', '授課教師', '評核結果', '審查意見', '校評量', '填答率'], ['115', '1', 'D300112041', '傳播學院', '數位敘事與影像創作', '同步', '大眾傳播學系', '陳品妤', 'A+', '影音品質佳', '4.71', '82%'], ['115', '1', 'D200245113', '語文學院', '英語簡報技巧', '非同步', '英國語文學系', '吳承翰', 'A+', '', '4.52', '66%'], ['115', '暑1', 'D500301266', '理工學院', '資料分析入門', '同步', '資訊工程學系', '黃柏宇、林書豪', '免評', '', 'NA', 'NA']]
+};
+const RQ = `<h3>檔案</h3><ul><li>Excel 檔(<b>.xlsx</b>,舊版 .xls 也可以),可一次選多個。</li><li>一個檔案有多張工作表也可以;沒有「課程代碼」標題的工作表會略過。</li><li>每張工作表最多 20,000 列,超過請分成多個檔案。</li></ul>
+<h3>標題列</h3><ul><li>必須有這四欄:<b class="m">學年度、學期、課程代碼、學院名稱</b>。缺一欄就不能匯入。</li><li>「<b>課程代碼</b>」四個字要完全一樣,系統靠它找到標題列。</li><li>欄位順序不拘,標題列上方可以有大標題;多出來的欄位會略過。</li></ul>
+<h3>每一欄怎麼填</h3><table><tr><th>欄位</th><th>也接受的標題</th><th>內容</th></tr>
+<tr><td class="m">學年度</td><td>學年</td><td>3 位數民國年,例如 115</td></tr><tr><td class="m">學期</td><td>—</td><td>1、2、暑1、暑2</td></tr><tr><td class="m">課程代碼</td><td>—</td><td>大寫英文與數字,10 到 11 碼(長度可在程式設定區改)</td></tr><tr><td class="m">學院名稱</td><td>開課學院、學院</td><td>要對得到帳號表;舊名稱可在「學院對照」設定</td></tr>
+<tr><td>課程名稱</td><td>科目名稱</td><td>文字</td></tr><tr><td>教學型態</td><td>授課型態、型態</td><td>同步、非同步</td></tr><tr><td>系所名稱</td><td>開課系所、系所</td><td>文字</td></tr><tr><td>授課教師</td><td>任課教師、教師</td><td>多位用「、」、逗號或空格分開</td></tr><tr><td>評核結果</td><td>成效報告、成效等第、等第</td><td>A+、A、B、免評、未繳交</td></tr><tr><td>審查意見</td><td>意見</td><td>文字</td></tr><tr><td>校評量</td><td>校評量平均</td><td>數字,例如 4.51</td></tr><tr><td>填答率</td><td>校評量填答率</td><td>97.3% 或 0.973</td></tr></table>
+<h3>要注意</h3><ul><li>一列一門課,<b>請避免合併儲存格</b>;系統會標出位置提醒。</li><li>學年、學期、課程代碼有誤的那一列無法匯入,其他列勾「仍要匯入」後照樣匯入。</li><li>學年、學期、課程代碼都相同視為同一筆,重新上傳會更新,不會重複。</li><li>先按「檢查」只看報告、不寫入,確認後才匯入。</li></ul>
+<p><a href="https://lag-master.github.io/eval-system/install/template.xlsx" target="_blank" rel="noopener">下載空白範本(.xlsx)↗</a></p>`;
+const SHEET = { tab: '', wait: false, ready: null, pv: '' }, sheetD = $('sheetD');
+const P = helpers($('sDemo'));
+const colN = i => String.fromCharCode(65 + i);
+const NEDIT = { 設定: [2], 公告: [1, 2, 3, 4, 5, 6, 7, 8, 9], 輪播: [1, 2, 4, 5, 7, 8] }, SETOK = ['網站標題', '副標題', '主色', '登入頁說明', '登入後歡迎訊息', '頁尾文字'];
+const day = v => /^\d{4}-\d\d-\d\d/.test(v) ? String(v).slice(0, 10) : '';
+function cellHtml(name, r, c, v, row) {
+  const a = `data-r="${r}" data-c="${c}" aria-label="第 ${r} 列 ${colN(c - 1)} 欄"`, h = name === '公告' ? ['', 'b', 'a', 'a', ['一般', '重要'], 't', ['登入後', '登入頁', '皆可'], 'd', 'd', 'b'][c] : name === '輪播' ? ['', 'b', 't', '', 't', 't', '', 'd', 'd'][c] : row[0] === '主色' ? 'c' : /說明|頁尾|歡迎/.test(row[0]) ? 'a' : 't';
+  if (h === 'b') return `<input type="checkbox" ${a}${v === true || v === 'TRUE' ? ' checked' : ''}>`;
+  if (Array.isArray(h)) return `<select ${a}>${['', ...h].map(x => `<option${x === v ? ' selected' : ''}>${x}</option>`).join('')}</select>`;
+  if (h === 'd') return `<input type="date" ${a} value="${day(v)}">`;
+  if (h === 'a') return `<textarea rows="${Math.min(4, String(v).split('\n').length + (name === '公告' ? 1 : 0))}" ${a}>${esc(v)}</textarea>`;
+  if (h === 'c') return `<span class="clr"><input type="color" ${a} value="${/^#[0-9a-f]{6}$/i.test(v) ? v : '#1d4ed8'}"><span>${esc(v)}</span></span>`;
+  return `<input type="text" ${a} value="${esc(v)}">`;
+}
+// 畫出一張工作表;show=true 是自動展示用(不能編輯)
+async function drawGrid(box, H, name, show) {
+  let rows = LOCAL[name], total = 0;
+  if (!rows) { const d = await H.ev('sheet', name); rows = d && d.rows; total = d ? d.total : 0; }
+  const none = !rows || !rows.length; if (none) rows = [TABS[name][2] || ['(沒有資料)']];
+  rows = rows.map(r => r.slice()); const W = Math.max(...rows.map(r => r.length)), can = NEDIT[name] || [];
+  if (name === '公告' || name === '輪播') rows.push(Array(W).fill(''));
+  if (name === '輪播') rows.pop();
+  const td = (v, i, j) => { const r = i + 1, c = j + 1, ed = i && can.includes(c) && (name !== '設定' || SETOK.includes(rows[i][0])), ro = i && can.length && !ed && (name !== '設定' || c === 2);
+    if (!i) return `<td${name === '評核表' ? ` class="${j < 4 ? 'rq' : 'op'}"` : ''}>${esc(v)}</td>`;
+    if (show) return `<td data-rc="${r}_${c}">${v === true ? '☑' : v === false ? '☐' : (/^#[0-9a-f]{6}$/i.test(v) ? `<i class="sw" style="background:${v}"></i>` : '') + esc(v)}</td>`;
+    return ed ? `<td class="ed">${cellHtml(name, r, c, v, rows[i])}</td>` : `<td${ro ? ' class="lk"' : ''}>${ro && !v && name === '設定' ? '(可空白)' : v === true ? '☑' : v === false ? '☐' : esc(v)}</td>`; };
+  box.innerHTML = (show ? `<p class="cap2">試算表・「${name}」工作表</p>` : '') + `<table class="grid${name === '評核表' || name === '資料總表' ? ' nw' : ''}"><thead><tr><th class="rn"></th>${Array.from({ length: W }, (_, i) => `<th>${colN(i)}</th>`).join('')}</tr></thead><tbody>${rows.map((r, i) => `<tr${i ? '' : ' class="hd"'}><th class="rn">${i + 1}</th>${Array.from({ length: W }, (_, j) => td(r[j] == null ? '' : r[j], i, j)).join('')}</tr>`).join('')}</tbody></table>` + (none ? '<p style="padding:14px 18px;color:var(--mu)">目前沒有資料。</p>' : total > rows.length + 1 ? `<p style="padding:10px 18px;color:var(--mu)">…共 ${total - 1} 筆</p>` : '');
+}
+function fitPv() { const w = $('sP').clientWidth, h = $('sP').clientHeight; if (!w) return; const k = w / 1100; $('sDemo').style.height = h / k + 'px'; $('sDemo').style.transform = `scale(${k})`; }
+new ResizeObserver(fitPv).observe($('sP'));
+let pvJob = Promise.resolve();
+function preview(p) {
+  if (!p) return; SHEET.pv = p; document.querySelectorAll('#sPB button').forEach(b => b.classList.toggle('on', b.dataset.p === p));
+  pvJob = pvJob.then(async () => { if (SHEET.pv !== p) return; await SHEET.ready; await P.until('ready'); const w = await P.ev('who');
+    if (p === 'login') { if (w) { await P.ev('logout'); await P.idle(); } }
+    else { if (!w) { await P.ev('login', 'college'); await P.idle(); await P.until('hasCur'); await P.idle(); } await P.ev('view', p); } }).catch(() => {});
+}
+function loadSheetDemo() { SHEET.ready = new Promise(r => { $('sDemo').onload = () => r(); $('sDemo').src = 'demo.html'; }); PEND.set($('sDemo'), 0); return SHEET.ready; }
+async function showTab(name) {
+  SHEET.tab = name; const rq = name === '評核表'; $('sB').classList.toggle('rq', rq); $('sTip').innerHTML = TABS[name][0]; $('sC').innerHTML = '';
+  document.querySelectorAll('#sT button').forEach(b => { const on = b.dataset.t === name; b.setAttribute('aria-selected', String(on)); if (on) b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); });
+  $('sH').textContent = rq ? '上傳檔案的條件與範例' : '控制檔(Google 試算表)'; $('sReset').hidden = rq; $('sPB').hidden = $('sP').hidden = rq; $('sQ').hidden = !rq; if (rq) { $('sQ').innerHTML = RQ; $('sQ').scrollTop = 0; }
+  $('sG').innerHTML = '<p style="padding:14px 18px;color:var(--mu)">讀取中…</p>'; $('sG').scrollTop = $('sG').scrollLeft = 0;
+  if (!LOCAL[name]) { await SHEET.ready; await P.until('ready'); } if (SHEET.tab !== name) return;
+  await drawGrid($('sG'), P, name); if (!rq) preview(TABS[name][1]);
+}
+function openSheet(name) { if (!TABS[name]) name = '設定'; if (!sheetD.open) sheetD.showModal(); if (!SHEET.ready) loadSheetDemo(); fitPv(); showTab(name); }
+$('sT').innerHTML = Object.keys(TABS).map(t => `<button type="button" role="tab" data-t="${t}"${t === '評核表' ? ' class="x"' : ''}>${t === '評核表' ? '上傳用 Excel 範例' : t}</button>`).join('');
+$('sT').prepend($('sT').lastElementChild);
+$('sT').onclick = e => { const b = e.target.closest('[data-t]'); if (b) showTab(b.dataset.t); };
+$('sPB').onclick = e => { const b = e.target.closest('[data-p]'); if (b) preview(b.dataset.p); };
+let putT = {};
+$('sG').addEventListener('input', e => {
+  const i = e.target.closest('[data-r]'); if (!i) return; const sheet = SHEET.tab, r = +i.dataset.r, c = +i.dataset.c, key = sheet + r + '_' + c;
+  if (i.type === 'color') i.nextElementSibling.textContent = i.value;
+  clearTimeout(putT[key]); putT[key] = setTimeout(async () => {
+    const ok = await P.ev('put', { sheet, r, c, v: i.type === 'checkbox' ? i.checked : i.value }); if (!ok) return;
+    SHEET.wait = true; await P.ev('refresh'); SHEET.wait = false; $('sP').classList.remove('fl'); void $('sP').offsetWidth; $('sP').classList.add('fl');
+  }, i.type === 'checkbox' || i.tagName === 'SELECT' ? 0 : 350);
+});
+$('sReset').onclick = async () => { Object.values(putT).forEach(clearTimeout); loadSheetDemo(); await showTab(SHEET.tab); };
+$('sClose').onclick = () => sheetD.close(); sheetD.addEventListener('click', e => { if (e.target === sheetD) sheetD.close(); });
+$('openS').onclick = () => openSheet('設定'); $('tryS').onclick = () => openSheet($('tryS').dataset.s);
 // ---------- 開場 ----------
 let lastW = 0;
 const setTop = () => stage.style.setProperty('--top', ($('bar').offsetTop + $('bar').offsetHeight) + 'px'); setTop();

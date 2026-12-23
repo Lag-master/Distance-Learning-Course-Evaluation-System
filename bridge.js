@@ -49,8 +49,8 @@
           GASM.begin();
           let r, err;
           try { if (typeof GAS[fn] !== 'function') throw new Error('Script function not found: ' + fn); r = GAS[fn](...args); r = r === undefined ? null : JSON.parse(JSON.stringify(r));
-            // 展示版:輪播圖改用展示版自己的示範圖片(正式系統是「輪播」表裡的圖片網址)
-            if (fn === 'getPublicConfig' && r) r.slides = SLIDES.map(x => Object.assign({}, x, { img: new URL(x.img, location.href).href })); }
+            // 展示版:「輪播」表裡的示範網址換成展示版自己的圖片
+            if (fn === 'getPublicConfig' && r) r.slides = r.slides.map(x => { const m = x.img.match(/example\.com\/slide([123])\.jpg$/); return m ? Object.assign({}, x, { img: new URL('img/slide' + m[1] + '.svg', location.href).href }) : x; }); }
           catch (e) { err = e instanceof Error ? e : new Error(String(e)); }
           const tr = GASM.end();
           post({ phase: 'res', id, fn, view, a2, reads: tr.reads, writes: tr.writes, cache: tr.cache, ok: !err, err: err ? err.message : '' });
@@ -59,10 +59,6 @@
       };
     } });
   }
-  const SLIDES = [
-    { img: 'img/slide1.svg', title: '115-1 遠距教學評核結果查詢開放', desc: '各學院可登入查詢 114-2 以前的評核結果與審查意見', link: '' },
-    { img: 'img/slide2.svg', title: '優良遠距課程獎勵申請', desc: '連續 A+、校評量 4.3 以上、填答率 50% 以上且跨學年', link: '' },
-    { img: 'img/slide3.svg', title: '評核表繳交提醒', desc: '請於期限內完成本學期遠距課程評核表', link: '' }];
   window.google = { script: { run: mk() } };
 
   // ---------- 上傳:展示版不連外部 Excel 元件,改用內建的「示範評核表」 ----------
@@ -104,6 +100,9 @@
   window.__view = viewNow;
   // 導覽頁送來的操作指令:只接受上層導覽頁,而且只能執行下面列出的固定動作(不執行任意程式碼)
   const $ = id => document.getElementById(id);
+  const VIEW = { 設定: 40, 公告: 30, 輪播: 30, 學期日期: 40, 帳號: 30, 學院對照: 30, 系所對照: 30, 資料總表: 16, 課程銜接: 30, 對照排除: 30, 教師變動確認: 30, 課程停開: 30 };
+  const CAN = { 設定: [2], 公告: [1, 2, 3, 4, 5, 6, 7, 8, 9], 輪播: [1, 2, 4, 5, 7, 8] };
+  const SET_OK = ['網站標題', '副標題', '主色', '登入頁說明', '登入後歡迎訊息', '頁尾文字'];
   const ACT = {
     ready: () => typeof doLogin === 'function' && !!(CFG && CFG.version),
     who: () => (token ? ME : ''),
@@ -124,6 +123,27 @@
     edit: () => editRow(cur.keys.findIndex(Boolean)),
     save: txt => { $('e_審查意見').value = txt; saveEdit(); },
     spot: sel => window.__spot(sel),
+    // 試算表視窗:讀取工作表內容、修改允許的格子(只存在這個分頁的記憶體)
+    sheet: n => {
+      const L = VIEW[n]; if (!L) return null; const sh = GASM.sheets[n]; if (!sh) return { rows: null, total: 0 };
+      const d = sh._d.map(r => Array.from(r, v => v == null ? '' : v)), last = sh.getLastRow();
+      return { rows: d.slice(0, Math.min(last, L)).map((r, i) => n === '帳號' && i ? [r[0], r[1], '••••••(加密後的密碼)', '••••', r[4]] : r), total: last };
+    },
+    put: o => {
+      const n = o.sheet, r = +o.r, c = +o.c, sh = GASM.sheets[n]; let v = o.v;
+      if (!sh || !Number.isInteger(r) || r < 2 || r > 30 || !(CAN[n] || []).includes(c)) return false;
+      if (n === '設定' && !SET_OK.includes(String((sh._d[r - 1] || [])[0]))) return false;
+      if (typeof v !== 'boolean') v = String(v == null ? '' : v).slice(0, 400);
+      sh.getRange(r, c).setValue(v); if (GAS.__reset) GAS.__reset(); GAS.bumpRev_(); return true;
+    },
+    refresh: () => new Promise(ok => {
+      const done = () => ok(true);
+      google.script.run.withFailureHandler(done).withSuccessHandler(c => {
+        CFG = c; if (!token) { const l = $('u').value, w = $('p').value; showLogin(); $('u').value = l; $('p').value = w; return done(); }
+        document.documentElement.style.setProperty('--ac', c.color); $('title').textContent = c.title;
+        google.script.run.withFailureHandler(done).withSuccessHandler(i => { $('welcome').textContent = i.welcome || ''; $('welcome').style.display = i.welcome ? '' : 'none'; NLIST = i.notices || []; renderNoticeTab(); updateBadges(); $('foot').textContent = i.footer || ''; done(); }).getSiteInfo(token);
+      }).getPublicConfig();
+    }),
     // 自動展示:看得到的游標移過去、點擊或打字
     cur: o => cursorDo(o || {})
   };
