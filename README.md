@@ -6,9 +6,9 @@
 
 - **不用架伺服器、不用付費**：一個免費的 Google 帳號就能架起來，資料存在你自己的 Google 雲端硬碟。
 - **不用寫程式**：照下面步驟複製貼上，約 20～30 分鐘完成。
-- **線上互動展示**：<https://lag-master.github.io/eval-system/>
+- **線上互動展示**：<https://lag-master.github.io/Distance-Learning-Course-Evaluation-System/>
   不用安裝就能看到所有畫面，每個功能都可以直接操作（資料皆為虛構）。
-- **安裝課程**：<https://lag-master.github.io/eval-system/install-guide/>
+- **安裝課程**：<https://lag-master.github.io/Distance-Learning-Course-Evaluation-System/install-guide/>
   一步一張實際安裝畫面，並圈出要按的位置。後半段說明每個功能的用法和注意事項。
 
 ![登入頁](img/s1.jpg)
@@ -45,13 +45,13 @@ flowchart LR
 | **伺服器程式** | 放在 Google 上執行的程式（Google Apps Script，簡稱 GAS）。負責確認登入的是誰、只給他看該看的資料、做計算。 |
 | **Google 試算表** | 當作資料庫用。帳號、評核資料、公告、設定，各存在一張工作表裡。這份試算表稱為「**控制檔**」，只有你看得到。 |
 
-> 想看每個功能怎麼操作，可以打開[互動展示](https://lag-master.github.io/eval-system/)，按「自動展示」。
+> 想看每個功能怎麼操作，可以打開[互動展示](https://lag-master.github.io/Distance-Learning-Course-Evaluation-System/)，按「自動展示」。
 
 ---
 
 ## 2. 從零安裝
 
-> 想對照實際畫面一步一步做，請看[安裝課程](https://lag-master.github.io/eval-system/install-guide/)。下面是文字版。
+> 想對照實際畫面一步一步做，請看[安裝課程](https://lag-master.github.io/Distance-Learning-Course-Evaluation-System/install-guide/)。下面是文字版。
 
 ### 準備
 
@@ -167,7 +167,7 @@ flowchart LR
 
 ### 在試算表裡改（不用碰程式）
 
-> 想先試試看？打開[互動展示](https://lag-master.github.io/eval-system/)，按上方的「**網站設定**」，改一格就能看到網站跟著變。
+> 想先試試看？打開[互動展示](https://lag-master.github.io/Distance-Learning-Course-Evaluation-System/)，按上方的「**網站設定**」，改一格就能看到網站跟著變。
 
 | 想改的東西 | 到哪裡改 |
 |---|---|
