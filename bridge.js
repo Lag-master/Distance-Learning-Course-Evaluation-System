@@ -145,7 +145,12 @@
       }).getPublicConfig();
     }),
     // 自動展示:看得到的游標移過去、點擊或打字
-    cur: o => cursorDo(o || {})
+    cur: o => cursorDo(o || {}),
+    // 畫布版:關掉所有小窗、設定游標旁的角色名稱、隱藏游標
+    closeAll: () => { closeEdit(); closeHist(); closeCmp(); ['nDlg', 'infoDlg', 'tDlg'].forEach(i => { const d = $(i), x = d && d.getClientRects().length && d.querySelector('.ix'); if (x) x.click(); }); return true; },
+    name: o => { cursorEl(); CUR.style.display = ''; CUR.style.setProperty('--n', o.bg); CUR.dataset.n = o.n; CUR.style.setProperty('--nf', o.fg); return true; },
+    top: () => { scrollTo(0, 0); return true; },
+    hide: () => { window.__cursorHide(); return true; }
   };
   let CUR = null, cx = 640, cy = 400;
   const RMQ = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -153,7 +158,7 @@
   function cursorEl() {
     if (CUR) return CUR;
     const st = document.createElement('style');
-    st.textContent = '#__cur{position:fixed;left:0;top:0;width:26px;height:26px;z-index:2147483647;pointer-events:none;transition:transform .7s cubic-bezier(.4,.1,.2,1);filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}#__cur.fast{transition:none}' +
+    st.textContent = '#__cur{position:fixed;left:0;top:0;width:26px;height:26px;z-index:2147483647;pointer-events:none;transition:transform .7s cubic-bezier(.4,.1,.2,1);filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}#__cur.fast{transition:none}#__cur::after{content:attr(data-n);position:absolute;left:20px;top:22px;padding:2px 10px;border-radius:3px 11px 11px 11px;background:var(--n);color:var(--nf);font:700 13px/1.5 "Noto Sans TC",sans-serif;white-space:nowrap}#__cur:not([data-n])::after{display:none}#__cur path{fill:var(--n,#111)}' +
       '#__rip{position:fixed;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:3px solid #ef3e17;z-index:2147483646;pointer-events:none;animation:__rip .55s ease-out forwards}@keyframes __rip{from{transform:scale(.3);opacity:1}to{transform:scale(1.4);opacity:0}}';
     document.head.appendChild(st);
     CUR = document.createElement('div'); CUR.id = '__cur';
