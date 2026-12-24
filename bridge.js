@@ -149,7 +149,13 @@
     // 畫布版:關掉所有小窗、設定游標旁的角色名稱、隱藏游標
     closeAll: () => { closeEdit(); closeHist(); closeCmp(); ['nDlg', 'infoDlg', 'tDlg'].forEach(i => { const d = $(i), x = d && d.getClientRects().length && d.querySelector('.ix'); if (x) x.click(); }); return true; },
     name: o => { cursorEl(); CUR.style.display = ''; CUR.style.setProperty('--n', o.bg); CUR.dataset.n = o.n; CUR.style.setProperty('--nf', o.fg); return true; },
+    rects: L => (L || []).map(o => { const e = [...document.querySelectorAll(o.sel)].find(x => x.getClientRects().length && (!o.text || x.textContent.includes(o.text))); if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; }),
     top: () => { scrollTo(0, 0); return true; },
+    // 攤開版:不經過游標,直接把畫面擺到定位
+    tap: o => { const e = find(o.sel, o.text); if (e) e.click(); return !!e; },
+    fill: o => { const e = find(o.sel); if (!e) return false; e.value = String(o.v); e.dispatchEvent(new Event('input', { bubbles: true })); return true; },
+    into: o => { const e = find(o.sel, o.text); if (e) e.scrollIntoView({ block: o.block || 'center', behavior: 'auto' }); return !!e; },
+    forget: () => { const m = ME; try { ['', '語文學院', '#admin'].forEach(x => { ME = x; localStorage.removeItem(NKEY()); }); } catch (e) {} ME = m; return true; },
     hide: () => { window.__cursorHide(); return true; }
   };
   let CUR = null, cx = 640, cy = 400;

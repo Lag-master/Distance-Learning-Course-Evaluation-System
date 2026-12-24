@@ -1,278 +1,335 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>遠距教學評核查詢系統｜互動展示（Google Apps Script）</title>
-<meta name="description" content="用 Google 試算表與 Apps Script 做成的遠距教學評核查詢系統互動展示：查詢與編輯評核結果、Excel 評核表上傳檢查、優良課程獎勵計算、課程代碼對照。可看自動操作示範，附從零安裝說明，資料皆為虛構。">
+<meta name="description" content="用 Google 試算表與 Apps Script 做成的遠距教學評核查詢系統互動展示：查詢與編輯評核結果、Excel 評核表上傳檢查、優良課程獎勵計算、課程代碼對照。所有畫面攤開並連線，點進去可以直接操作，附從零安裝說明，資料皆為虛構。">
 <link rel="canonical" href="https://lag-master.github.io/eval-system/">
 <meta property="og:type" content="website"><meta property="og:locale" content="zh_TW"><meta property="og:site_name" content="Lag-master 作品集">
-<meta property="og:title" content="遠距教學評核查詢系統｜互動展示（Google Apps Script）"><meta property="og:description" content="用 Google 試算表與 Apps Script 做成的遠距教學評核查詢系統互動展示：查詢與編輯評核結果、Excel 評核表上傳檢查、優良課程獎勵計算、課程代碼對照。可看自動操作示範，附從零安裝說明，資料皆為虛構。">
+<meta property="og:title" content="遠距教學評核查詢系統｜互動展示（Google Apps Script）"><meta property="og:description" content="用 Google 試算表與 Apps Script 做成的遠距教學評核查詢系統互動展示：查詢與編輯評核結果、Excel 評核表上傳檢查、優良課程獎勵計算、課程代碼對照。所有畫面攤開並連線，點進去可以直接操作，附從零安裝說明，資料皆為虛構。">
 <meta property="og:url" content="https://lag-master.github.io/eval-system/"><meta property="og:image" content="https://lag-master.github.io/eval-system/img/cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="750"><meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "遠距教學評核查詢系統", "alternateName": "Distance Learning Course Evaluation System", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "url": "https://lag-master.github.io/eval-system/", "image": "https://lag-master.github.io/eval-system/img/cover.jpg", "description": "用 Google 試算表與 Apps Script 做成的遠距教學評核查詢系統互動展示：查詢與編輯評核結果、Excel 評核表上傳檢查、優良課程獎勵計算、課程代碼對照。可看自動操作示範，附從零安裝說明，資料皆為虛構。", "inLanguage": "zh-Hant-TW", "author": {"@type": "Person", "name": "Lag-master"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}}</script>
-<meta name="claude:search" content="遠距教學評核查詢系統的互動展示。以設計軟體的畫布呈現：先說明網站的目標，再把查詢、公告、上傳、課程對照、教師變動、修改資料、優良獎勵、網站設定八項功能各放成一個可以直接操作的畫框，右側面板說明用途並提供可執行的動作，也能打開試算表直接改標題與公告。資料皆為虛構。類似 Figma 畫布、產品導覽。">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "遠距教學評核查詢系統", "alternateName": "Distance Learning Course Evaluation System", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "url": "https://lag-master.github.io/eval-system/", "image": "https://lag-master.github.io/eval-system/img/cover.jpg", "description": "用 Google 試算表與 Apps Script 做成的遠距教學評核查詢系統互動展示：查詢與編輯評核結果、Excel 評核表上傳檢查、優良課程獎勵計算、課程代碼對照。資料皆為虛構。", "inLanguage": "zh-Hant-TW", "author": {"@type": "Person", "name": "Lag-master"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--ink:#1d2327;--mu:#59616a;--ln:#d9dde0;--bl:#00517d;--blb:#e4eef4;--gd:#f6ac00;--red:#b71939;--cv:#e9edef}
-*{box-sizing:border-box;min-width:0}html,body{height:100%}
-body{margin:0;font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:#fff;overflow:hidden;display:grid;grid-template:"top top top" 58px "lay stage pan" minmax(0,1fr) / 192px minmax(0,1fr) 340px}
-button,input,select{font:inherit;color:inherit}button{cursor:pointer}
-:focus-visible{outline:3px solid var(--bl);outline-offset:2px}
-[hidden]{display:none!important}
-.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block;flex:none}.i .f{fill:currentColor}
-/* 上方列 */
-header{grid-area:top;display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom:1px solid var(--ln);background:#fff;z-index:5}
-header h1{font-size:17px;font-weight:900;margin:0;white-space:nowrap}header small{color:var(--mu);font-size:13px;white-space:nowrap;margin-right:auto;padding-left:6px}
-.b{min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--ln);background:#fff;font-weight:700;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}.b:hover{border-color:var(--bl)}
-.b.p{background:var(--bl);border-color:var(--bl);color:#fff}.b.q{border-color:transparent;padding:0;width:40px}.b.q:hover{background:#eef1f3}
-#pct{font-size:14px;color:var(--mu);width:44px;text-align:center;font-variant-numeric:tabular-nums}
-/* 左側功能清單 */
-nav{grid-area:lay;border-right:1px solid var(--ln);padding:14px 10px;overflow:auto;background:#fff}
-nav em{display:block;font-style:normal;font-size:13px;color:var(--mu);padding:14px 10px 4px}
-nav button{display:block;width:100%;text-align:left;border:0;background:none;border-radius:8px;min-height:40px;padding:6px 10px;font-weight:500;font-size:15.5px}
-nav button:hover{background:#f1f4f5}nav button[aria-current=true]{background:var(--blb);color:var(--bl);font-weight:700}
-/* 畫布 */
-#stage{grid-area:stage;position:relative;overflow:hidden;background:var(--cv);touch-action:none;cursor:grab;user-select:none}#stage.drag{cursor:grabbing}#stage.drag iframe{pointer-events:none}
-#world{position:absolute;left:0;top:0;transform-origin:0 0;--k:.27}#world.ease{transition:transform .45s cubic-bezier(.3,.7,.2,1)}
-.fr{position:absolute;width:1100px;height:688px;border:0;background:#fff;padding:0;text-align:left;box-shadow:0 0 0 calc(1px / var(--k)) #cbd1d5,0 8px 30px rgba(0,50,80,.08);cursor:pointer}
-.fr img{display:block;width:100%;height:100%;pointer-events:none}
-.fr:hover{box-shadow:0 0 0 calc(2px / var(--k)) var(--bl)}.fr.on{box-shadow:0 0 0 calc(2.5px / var(--k)) var(--bl)}
-.fr>span{position:absolute;left:0;bottom:100%;padding-bottom:calc(6px / var(--k));font-weight:700;font-size:calc(16px / var(--k));line-height:1.2;white-space:nowrap}.fr.on>span{color:var(--bl)}
-.fr>span i{font-style:normal;font-weight:500;font-size:.8em;margin-left:.7em;color:var(--mu)}
-.goal{background:var(--bl);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:0 70px;gap:34px}.goal b{font-size:96px;line-height:1.2;font-weight:900}.goal p{margin:0;font-size:49px;line-height:1.5;color:#dbe8ef}
-#demo{position:absolute;width:1100px;height:688px;border:0;background:#fff;color-scheme:light;opacity:0;pointer-events:none;transition:opacity .2s}#demo.on{opacity:1;pointer-events:auto}#demo.run{pointer-events:none}
-#wait{position:absolute;left:50%;top:18px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:6px 16px;border-radius:99px;font-size:14px;font-weight:700;z-index:3;white-space:nowrap}
-#world.sm .fr>span i{display:none}
-/* 播放列 */
-#play{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:4;display:flex;align-items:center;gap:4px;padding:8px 10px 8px 20px;background:#fff;border:1px solid var(--ln);border-radius:14px;box-shadow:0 10px 32px rgba(0,40,65,.2);cursor:default;width:min(720px,calc(100% - 24px))}
-#play div{flex:1;margin-right:10px;line-height:1.4}#pT{display:block;font-weight:700}#pD{display:block;font-size:14px;color:var(--mu)}
-#rate{border:1px solid var(--ln);background:#fff;border-radius:8px;min-height:40px;padding:0 6px;font-weight:700;font-size:14px}
-/* 右側說明 */
-#pan{grid-area:pan;border-left:1px solid var(--ln);overflow:auto;padding:20px 20px 30px;background:#fff}
-#pan h2{margin:0;font-size:24px;line-height:1.3;font-weight:900}#pan h3{font-size:15px;margin:24px 0 8px;font-weight:700}#pan p{margin:8px 0 0}
-.who{display:inline-block;font-size:13px;font-weight:700;border-radius:99px;padding:2px 12px;margin-bottom:10px;background:var(--bl);color:#fff}.who.c{background:var(--gd);color:var(--ink)}
-.act{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;width:100%;text-align:left;border:0;border-top:1px solid var(--ln);background:none;padding:11px 0;min-height:48px;align-items:start}
-.act:last-of-type{border-bottom:1px solid var(--ln)}.act:hover b{color:var(--bl)}.act b{display:block;font-weight:700;line-height:1.5}.act small{font-size:14px;line-height:1.55;color:var(--mu);display:block}
-.act .i{margin-top:2px;color:var(--bl)}.act.now{background:var(--blb);margin-inline:-20px;padding-inline:20px;width:calc(100% + 40px)}
-#io{display:flex;flex-wrap:wrap;gap:6px;font-size:14px}#io span{border-radius:6px;padding:2px 10px;background:var(--blb);color:var(--bl);font-weight:500}#io .w{background:#fae9ec;color:var(--red)}#io p{margin:0;color:var(--mu)}
-.goals{list-style:none;margin:14px 0 0;padding:0}.goals li{border-top:1px solid var(--ln);padding:12px 0}.goals b{display:block}.goals span{color:var(--mu);font-size:15px;display:block;line-height:1.55}
-.lk{border:0;background:none;padding:4px 12px 4px 0;min-height:34px;color:var(--bl);font-weight:700;font-size:15px;text-decoration:underline;text-underline-offset:3px}
-.how{display:grid;grid-template-columns:1fr 18px 1fr 18px 1fr;align-items:center;text-align:center;font-weight:700;font-size:14.5px}.how span{border:1px solid var(--ln);border-radius:8px;padding:9px 2px}.how .i{width:18px;color:var(--mu)}
-.set{display:grid;gap:6px;margin-top:14px;font-weight:700;font-size:15px}.set input[type=text]{border:1px solid #b9c1c6;border-radius:8px;min-height:44px;padding:0 12px;font-weight:400;font-size:16px;width:100%}
-.sw{display:flex;gap:8px;flex-wrap:wrap}.sw button{width:40px;height:40px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--ln);background:var(--c)}.sw button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
-details{margin-top:20px;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}summary{cursor:pointer;font-weight:700;padding:11px 0;font-size:15px}details ul{margin:0 0 12px;padding-left:1.2em;font-size:15px}
-#pan a{color:var(--bl);font-weight:700}.fine{font-size:14px;color:var(--mu)}
-#msg{color:var(--red);font-size:14px;font-weight:500;margin-top:10px}
-/* 試算表 */
-dialog{width:min(1180px,96vw);height:min(760px,92vh);border:0;border-radius:14px;padding:0;color:var(--ink);box-shadow:0 24px 70px rgba(0,40,65,.35);overflow:hidden}dialog[open]{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto}dialog::backdrop{background:rgba(20,35,45,.5)}
-.dh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px}.dh b{font-size:19px}
-#sTip{margin:0;padding:0 18px 12px;font-size:15px;color:var(--mu)}.gw td:has(input,select){padding:0;background:#fffbe9}.gw td input,.gw td select{border:0;background:none;padding:0 10px;height:36px;font-size:14px;width:100%}.gw td input{min-width:130px}.gw .lg input{min-width:320px}@media(max-width:860px){.gw td input,.gw td select{font-size:16px;height:44px}}
-.gw{overflow:auto;border-block:1px solid var(--ln);background:#f6f7f7}
-table{border-collapse:separate;border-spacing:0;background:#fff;font-size:14px}td,th{border-right:1px solid #e0e3e5;border-bottom:1px solid #e0e3e5;padding:6px 12px;text-align:left;white-space:nowrap;max-width:360px;overflow:hidden;text-overflow:ellipsis}th{position:sticky;top:0;background:#1e3a5f;color:#fff}
-#sT{display:flex;gap:4px;overflow-x:auto;padding:8px 10px}#sT button{flex:none;border:0;background:none;border-radius:8px;min-height:40px;padding:0 14px;font-weight:700;font-size:14.5px;color:var(--mu)}#sT button[aria-selected=true]{background:var(--blb);color:var(--bl)}#sT .w::after{content:"有更新";font-size:12px;color:var(--red);margin-left:6px}
-/* 全視窗 */
-body.full{grid-template:"stage" minmax(0,1fr) "play" auto / minmax(0,1fr)}body.full header,body.full nav,body.full #pan{display:none}
-@media(max-width:1180px){body{grid-template-columns:160px minmax(0,1fr) 300px}header small,#pct{display:none}header h1{margin-right:auto}}
-/* 手機與窄視窗：不用畫布，一次一個畫面 */
-@media(max-width:860px){
-body{display:block;overflow:auto;height:auto}html{height:auto}header{position:sticky;top:0;height:56px}.z{display:none}header h1{font-size:16px}
-nav{display:flex;gap:4px;overflow-x:auto;border:0;border-bottom:1px solid var(--ln);padding:6px 10px;position:sticky;top:56px;z-index:4;scrollbar-width:none}nav em{display:none}nav button{width:auto;flex:none;white-space:nowrap;min-height:44px;padding:0 14px}
-#stage{height:min(64vh,620px);touch-action:auto;cursor:auto;border-bottom:1px solid var(--ln)}body.g0 #stage{display:none}
-#world{transform:none!important;inset:0;width:auto!important;height:auto!important}.fr{display:none}#demo{left:0!important;top:0!important;width:100%;height:100%}
-#pan{border:0;padding:20px 16px 120px}#play{position:fixed;bottom:10px;padding-left:14px}#pD{display:none}.act.now{margin-inline:-16px;padding-inline:16px;width:calc(100% + 32px)}
-body.full #stage{height:100vh;height:100dvh}}
-@media(max-width:420px){header .t{display:none}header .b:not(.q){padding:0 12px}#play #bF{display:none}}
+:root{color-scheme:light;--ink:#1d2327;--mu:#59616a;--bl:#00517d;--ln:#0d8ce0;--bd:#d9dde0}
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;overflow:hidden;font:16px/1.5 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:#dfe3e6}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--ln);outline-offset:3px}[hidden]{display:none!important}
+#stage{position:fixed;inset:0;overflow:hidden;touch-action:none;cursor:grab;user-select:none}#stage.drag{cursor:grabbing}#stage.drag iframe{pointer-events:none}
+#w{position:absolute;left:0;top:0;transform-origin:0 0;--k:.15}#w.e{transition:transform .5s cubic-bezier(.3,.7,.2,1)}
+.sc{position:absolute;background:#edf0f2;border-radius:40px;transition:opacity .3s}
+.st{position:absolute;left:60px;top:34px;border:0;background:none;padding:0;font-weight:900;font-size:118px;line-height:1.15;white-space:nowrap;text-align:left}.st:hover{color:var(--ln)}#w:not(.sm) .st{font-size:74px;top:22px}
+.f{position:absolute;width:1100px;height:688px;padding:0;border:0;background:#fff;box-shadow:0 8px 30px rgba(0,40,65,.13);transition:opacity .3s}
+.f img{display:block;width:100%;height:100%;pointer-events:none}.f span{position:absolute;left:0;bottom:100%;padding-bottom:14px;font-size:46px;line-height:1.2;font-weight:700;white-space:nowrap}#w.sm .f span{display:none}
+.f:hover{outline:calc(3px/var(--k)) solid var(--ln)}
+.goal{position:absolute;transition:opacity .3s;padding:40px 60px}.goal h1{margin:0;font-size:262px;line-height:1.22;font-weight:900;letter-spacing:-.01em}.goal ul{list-style:none;margin:90px 0 0;padding:0;font-size:112px;line-height:1.35}.goal li{padding:26px 0;color:#3b444b}.goal li b{color:var(--ink)}.goal p{margin:70px 0 0;font-size:96px;color:var(--mu)}
+#w svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;transition:opacity .3s}#w path{fill:none;stroke:var(--ln);stroke-width:calc(2.2px/var(--k))}#w rect{fill:rgba(13,140,224,.14);stroke:var(--ln);stroke-width:calc(1.6px/var(--k))}#w circle{fill:#fff;stroke:var(--ln);stroke-width:calc(2px/var(--k))}#w polygon{fill:var(--ln)}
+.in .f:not(.on),.in .sc,.in .goal{opacity:0;pointer-events:none}.in .f.on span{display:none}.in #w svg{opacity:0}
+#d,#sh{position:absolute;width:1100px;height:688px;border:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .2s}#d.on,#sh.on{opacity:1;pointer-events:auto}#d.run,#sh.run{pointer-events:none}
+header{position:fixed;left:14px;right:14px;top:12px;display:flex;gap:8px;align-items:center;pointer-events:none;z-index:5}header>*{pointer-events:auto}
+header b,.bt,#nav{background:#fff;border:0;border-radius:10px;min-height:42px;box-shadow:0 2px 10px rgba(0,40,65,.14);font-weight:700;white-space:nowrap}
+header b,.bt{padding:0 16px;display:inline-flex;align-items:center;color:inherit;text-decoration:none}.bt:hover{color:var(--bl)}.sp{margin-left:auto}
+#nav{display:flex;padding:0 6px;overflow-x:auto;scrollbar-width:none}#nav button{border:0;background:none;padding:0 12px;min-height:42px;font-weight:700;font-size:15.5px;flex:none}#nav button:hover,#nav button[aria-current=true]{color:#0068ab;box-shadow:inset 0 -3px var(--ln)}
+#ld{font-weight:500;color:var(--mu);margin-left:12px;font-size:14px}
+#lines{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}#lines path,#lines rect{fill:none;stroke:var(--ln);stroke-width:2}
+.n{position:fixed;z-index:4;text-align:left;border:0;background:#fff;border-radius:10px;padding:11px 14px;box-shadow:0 4px 16px rgba(0,40,65,.15);line-height:1.5;font-size:15px}
+.n b{display:block;font-size:17px}.n em{font-style:normal;display:inline-block;margin-top:5px;color:#0068ab;font-weight:700}.n:hover,.n.now{box-shadow:0 0 0 2px var(--ln)}.n.off{opacity:.6}
+#sh{display:grid;grid-template-rows:auto minmax(0,1fr) auto;font-size:17px}#sh .h{padding:12px 20px;font-weight:700;font-size:20px}#sG{overflow:auto;background:#f6f7f7;border-block:1px solid var(--bd)}#sh table{border-collapse:separate;border-spacing:0;background:#fff}#sh td,#sh th{border-right:1px solid #e0e3e5;border-bottom:1px solid #e0e3e5;padding:0 14px;height:42px;text-align:left;white-space:nowrap;max-width:420px;overflow:hidden;text-overflow:ellipsis}#sh th{position:sticky;top:0;background:#1e3a5f;color:#fff}
+#sh td:has(input,select){padding:0;background:#fffbe9}#sh td input,#sh td select{border:0;background:none;padding:0 14px;height:41px;width:100%;min-width:130px}#sh .lg input{min-width:360px}#sT{display:flex;gap:2px;overflow-x:auto;padding:6px 10px}#sT button{border:0;background:none;border-radius:8px;min-height:40px;padding:0 13px;font-weight:700;color:var(--mu);flex:none;font-size:16px}#sT button[aria-selected=true]{background:#e4eef4;color:var(--bl)}
+#rate{background:#fff;border:0;border-radius:10px;min-height:42px;padding:0 8px;box-shadow:0 2px 10px rgba(0,40,65,.14);font-weight:700}
+@media(max-height:740px) and (min-width:1001px){.n{padding:7px 12px;font-size:14px;line-height:1.4}.n b{font-size:15.5px}.n em{margin-top:2px}}
+@media(max-width:1180px){#nav button{padding:0 9px;font-size:15px}}
+@media(max-width:1000px){
+body{overflow:auto;height:auto;padding-top:62px;background:#edf0f2}html{height:auto}#stage{position:static;touch-action:auto;cursor:auto;overflow:visible;user-select:auto}#w{position:static;transform:none!important;padding:0 14px 40px}
+header{left:0;right:0;top:0;padding:8px 10px;background:#edf0f2;gap:6px}header b{display:none}header .bt{padding:0 12px}#nav{min-width:0;flex:1}#in{display:none}
+.sc,.st,.f,.goal{position:static!important;width:auto!important;height:auto!important}.sc{border-radius:0;background:none;margin:34px 0 0}.st,#w:not(.sm) .st{font-size:23px;white-space:normal}.f{display:block;width:100%!important;margin:0 0 20px}#w .f span,#w.sm .f span{display:block;position:static;font-size:16px;padding:9px 12px;background:#edf0f2;padding-left:0}#w svg{display:none}
+.goal{padding:14px 0 0}.goal h1{font-size:29px;line-height:1.35}.goal ul{font-size:16px;margin:12px 0 0;line-height:1.5}.goal li{padding:5px 0}.goal p{font-size:14px;margin:12px 0 0}
+.f:hover{outline:none}.f{text-align:left;background:none;box-shadow:none}.f img{height:auto!important;box-shadow:0 4px 16px rgba(0,40,65,.14)}header .bt{font-size:15px;padding:0 10px}.auto #pv,.auto #nx{display:none}.in .f,.in .goal,.in .sc{display:none!important}#d,#sh{position:fixed;left:0!important;top:58px!important;width:100%;height:calc(56dvh - 58px)}
+#ns{position:fixed;left:0;right:0;bottom:0;top:56dvh;overflow:auto;background:#fff;z-index:4;border-top:1px solid var(--bd)}.n{position:static;display:block;width:100%;box-shadow:none;border-bottom:1px solid var(--bd);border-radius:0}.n:hover{box-shadow:none}.n.now{box-shadow:inset 4px 0 var(--ln)}.n.off{opacity:1}#lines{display:none}#sh td input,#sh td select{font-size:16px}
+}
+.shot header,.shot #lines,.shot #ns,.shot .f,.shot .sc,.shot .goal,.shot #w svg{display:none!important}.shot #w{transform:none!important}.shot #d,.shot #sh{left:0!important;top:0!important;transition:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style></head><body class="g0">
-<header><h1>遠距教學評核查詢系統</h1><small>互動展示，資料皆為虛構</small>
-<button class="b q z" id="zo" aria-label="縮小" title="縮小"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><span id="pct" class="z"></span><button class="b q z" id="zi" aria-label="放大" title="放大"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button class="b q z" id="all" aria-label="看全部功能" title="看全部功能"><svg class="i" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
-<button class="b" id="oS">試算表</button><button class="b p" id="oP"><svg class="i" viewBox="0 0 24 24"><path class="f" d="M8 5v14l11-7z"/></svg><span class="t">自動展示</span></button></header>
-<nav id="nav" aria-label="功能清單"></nav>
-<main id="stage" aria-label="功能畫布"><div id="world"><iframe id="demo" title="評核查詢系統展示版，可直接操作"></iframe></div><div id="wait" role="status" hidden></div>
-<div id="play" hidden><div aria-live="polite"><span id="pT"></span><span id="pD"></span></div>
-<button class="b q" id="bP" aria-label="暫停" title="暫停"></button><button class="b q" id="bN" aria-label="下一步" title="下一步"><svg class="i" viewBox="0 0 24 24"><path class="f" d="M5 5v14l10-7z"/><path d="M18 5v14"/></svg></button>
-<select id="rate" aria-label="播放速度"><option value="0.25">0.25x</option><option value="0.5">0.5x</option><option value="0.75">0.75x</option><option value="1" selected>1x</option><option value="1.25">1.25x</option></select>
-<button class="b q" id="bF" aria-label="全視窗" title="全視窗"><svg class="i" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button class="b q" id="bX" aria-label="結束展示" title="結束展示"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></main>
-<aside id="pan" aria-label="功能說明"></aside>
-<dialog id="sD" aria-label="控制檔試算表"><div class="dh"><b>控制檔(Google 試算表)</b><button class="b" id="sX">關閉</button></div><p id="sTip"></p><div class="gw" id="sG" tabindex="0" aria-label="試算表內容"></div><div id="sT" role="tablist"></div></dialog>
+</style></head><body>
+<div id="stage"><div id="w"><iframe id="d" title="可直接操作的展示版"></iframe><div id="sh" role="region" aria-label="控制檔試算表"><div class="h">控制檔（Google 試算表）</div><div id="sG" tabindex="0" aria-label="試算表內容"></div><div id="sT" role="tablist"></div></div></div></div>
+<svg id="lines" aria-hidden="true"></svg><div id="ns"></div>
+<header><nav id="nav" aria-label="功能"></nav><button class="bt" id="bk">← 全部畫面</button><b><span id="ti"></span><span id="ld" role="status"></span></b><button class="bt" id="pv">上一個</button><button class="bt" id="nx">下一個</button><span class="sp"></span><a class="bt" id="in" href="https://github.com/Lag-master/eval-system#2-從零安裝" target="_blank" rel="noopener">安裝說明</a><select id="rate" aria-label="播放速度" hidden><option value="0.5">0.5x</option><option value="0.75">0.75x</option><option value="1" selected>1x</option><option value="1.25">1.25x</option></select><button class="bt" id="pz" hidden>暫停</button><button class="bt" id="au">自動展示</button></header>
 <script>
 {
-const $ = i => document.getElementById(i), esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const sleep = ms => new Promise(r => setTimeout(r, ms)), RUNI = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M8 5v14l11-7z"/></svg>', OKI = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.500 4.500L19 7.500"/></svg>', PAUSE = '<svg class="i" viewBox="0 0 24 24"><path class="f" d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/></svg>';
-// ---------- 功能內容。run 裡的 a 是操作展示版的工具;每個動作都能單獨執行 ----------
-const openEdit = async a => { if (!await a.cur('#e_save')) { await a.click('#tb button', '編輯'); await a.nap(400); } };
-const hasReport = async a => { if (!await a.ev('has', '#ures .rep')) { await a.ev('sample'); await a.click('#chk'); await a.idle(); await a.until('has', '#ures .rep'); } };
+const $ = i => document.getElementById(i), $$ = s => document.querySelectorAll(s), esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])), sleep = ms => new Promise(r => setTimeout(r, ms)), W = 1100, H = 688;
+// ---------- 畫面 ----------
+// u 身分;v 頁面;set 把畫面擺成這一張的樣子;to 從哪個按鈕拉線到哪個畫面 [目標, 選擇器, 文字, 出側, 入側, 走法];notes 標註 [側, 選擇器, 文字, 標題, 說明, 動作或前往, 動作名稱, 前往前要做的事]
+const ED = '#tb tr:not(.carry) button', force = async a => { if (await a.cur('#force')) await a.cur('#force', { check: true }); };
+const upl = async a => { await a.ev('sample'); await a.ev('check'); await a.idle(); await a.until('has', '#ures .rep'); await a.idle(); };
+const undo = ['L', '#undoT .ub', '', '復原', '按錯了，20 秒內可以改回去。', async a => { await a.click('#undoT .ub'); await a.idle(); }, '按復原'];
 const F = [
-  { id: 'q', n: '查詢評核結果', u: 'college', v: 'q', img: 's2', g: '各學院用自己的帳號登入，只看得到自己學院的課程。評核結果、審查意見和免評期限都在同一張表。', acts: [
-    ['篩選學年', '只留下 114 學年的課程。每個條件都可以多選。', async a => { await a.ev('click', '.frow2 button.ghost'); await a.idle(); await a.click('#ms_year .msb'); await a.nap(250); await a.click('#ms_year .mall input'); await a.click('#ms_year label.mi', '114'); await a.click('#sb'); await a.idle(); }],
-    ['清除條件', '回到自己學院的全部課程。', async a => { await a.click('.frow2 button', '清除條件'); await a.idle(); }],
-    ['看歷史紀錄', '同一門課歷年的結果排在一起，換過代碼的課程也接得起來。', async a => { await a.click('#tb .hbtn'); await a.idle(); }],
-    ['找出免評延續', '系統依評核備註推算免評期限，把下學年同學期的課程先列出來。', async a => { await a.need(a.cur('#tb tr.carry')); }]] },
-  { id: 'n', n: '公告', u: 'college', v: 'n', img: 's4', g: '學院登入後看到全校公告，以及給自己學院的公告。還沒讀的會標示出來。', acts: [
-    ['只看未讀', '已讀狀態記在使用者自己的瀏覽器。', async a => { await a.click('#nfs button', '未讀'); }],
-    ['打開一則公告', '看完整內容、網址與附件。', async a => { await a.click('#nfs button', '全部'); await a.click('#nlist .ni'); }],
-    ['全部標為已讀', '一次清掉未讀標示。', async a => { await a.click('#nAllRead'); await a.nap(400); await a.click('#nfs button', '全部'); }]] },
-  { id: 'u', n: '上傳評核表', u: 'admin', v: 'u', img: 'u2', keep: 1, g: '承辦人把 Excel 評核表傳上來，系統先檢查、列出問題，確認後才寫入資料。', acts: [
-    ['選擇評核表', '這裡用內建的示範檔。正式系統可以一次選多個 Excel 檔。', async a => { await a.click('#sampleBtn'); }],
-    ['檢查檔案', '列出新增、更新筆數和教師變動。這一步不會寫入資料。', async a => { await a.ev('sample'); await a.click('#chk'); await a.idle(); await a.until('has', '#ures .rep'); await a.cur('#ures .rep', { block: 'start' }); }],
-    ['看問題清單', '每個問題都標出 Excel 儲存格，例如 H8 的教師姓名缺字。', async a => { await hasReport(a); await a.need(a.cur('table.itb')); }],
-    ['確認匯入', '有問題時要勾「仍要匯入」才能送出。已有的課程只會更新，不會重複。', async a => { await hasReport(a); if (await a.cur('#force')) await a.cur('#force', { check: true }); await a.click('#go'); await a.idle(); }]],
-    more: '<details><summary>上傳的檔案要符合什麼條件</summary><ul><li>Excel 檔，.xlsx 或舊版 .xls 都可以。</li><li>必須有四欄：學年度、學期、課程代碼、學院名稱。</li><li>欄位順序不拘，多出來的欄位會略過。</li><li>一列一門課，避免合併儲存格。</li></ul></details>' },
-  { id: 'l', n: '課程對照', u: 'admin', v: 'l', img: 'l1', g: '課程換了代碼，系統會找出可能是同一門的新舊課程。確認後，免評和獎勵就能接著計算。', acts: [
-    ['核對兩門課', '新舊課程的歷年資料左右並排，確認是不是同一門。', async a => { await a.click('#lkSug .lkc button', '核對'); await a.idle(); }],
-    ['建立對照', '確認是同一門後，把新舊代碼接起來。', async a => { await a.click('#lkSug .lkc button', '核對'); await a.idle(); await a.nap(500); await a.click('#cAct button', '建立對照'); await a.idle(); }],
-    ['復原剛才的對照', '按錯了，20 秒內可以復原。', async a => { await a.click('#undoT .ub'); await a.idle(); }],
-    ['自己搜尋課程', '系統沒有建議到的，可以自己找出新舊課程來建立。', async a => { await a.type('#lkq', '跨文化'); await a.click('#view_l button', '搜尋'); await a.idle(); await a.cur('#lkFound tr'); }]] },
-  { id: 't', n: '教師變動', u: 'admin', v: 'l', img: 'l4', g: '同一個課程代碼換了老師，要由承辦人決定算同一門，還是重新累計。', at: '#tcList', acts: [
-    ['核對歷年教師', '看這門課每次是誰教、結果如何。', async a => { await a.click('#tcList .lkc button', '核對'); await a.idle(); }],
-    ['確認是同一門', '優良獎勵會接著原本的次數累計。', async a => { await a.click('#tcList .lkc button', '同一門'); await a.idle(); }],
-    ['復原剛才的決定', '20 秒內可以復原。', async a => { await a.click('#undoT .ub'); await a.idle(); }]] },
-  { id: 'e', n: '修改資料', u: 'admin', v: 'q', img: 'a2', g: '管理員看得到全部學院，可以直接在網頁上改，不用回頭找 Excel。', acts: [
-    ['打開編輯視窗', '課名、教師、評核結果、審查意見都可以改。', async a => { await a.click('#tb button', '編輯'); }],
-    ['修改並儲存', '填入審查意見。改過的欄位會受保護，之後重傳檔案不會被蓋掉。', async a => { await openEdit(a); await a.type('#e_審查意見', '已與授課教師確認教材內容'); await a.click('#e_save'); await a.idle(); }],
-    ['復原', '改錯了，20 秒內可以復原。', async a => { await a.click('#undoT .ub'); await a.idle(); }],
-    ['設定停開', '免評中的課程這學期不開，勾起來就不再提前列出。', async a => { await a.click('#tb tr.carry button', '編輯'); await a.idle(); await a.nap(300); await a.need(a.cur('#e_stop', { check: true })); }]] },
-  { id: 'a', n: '優良獎勵', u: 'admin', v: 'a', img: 'a4', g: '系統逐學期判斷哪些課程符合獎勵資格：連續兩次 A+、校評量 4.3 以上、填答率 50% 以上，而且跨學年。', acts: [
-    ['看為什麼符合', '展開歷史紀錄，金色是連續達標的那幾次。', async a => { await a.click('#atb .hbtn'); }],
-    ['看某次開課的詳情', '分數、教師與審查意見都在同一個小窗。', async a => { if (!await a.cur('#hr_0 tr.hclick')) await a.click('#atb .hbtn'); await a.click('#hr_0 tr.hclick'); }],
-    ['預估下學期', '先看下學期可能要申請的課程。', async a => { await a.click('#awView button', '預估下學期'); await a.idle(); }],
-    ['列出歷年所有符合', '方便回頭查核。', async a => { await a.click('#awView button', '本學期申請'); await a.idle(); await a.need(a.cur('#aall', { check: true })); await a.idle(); }]] },
-  { id: 's', n: '網站設定', u: '', v: '', img: 's1', g: '網站標題、顏色、公告都寫在 Google 試算表。承辦人改一格，重新整理網頁就生效，不用改程式。', acts: [
-    ['上架一則公告', '在「公告」表加一列，登入頁就多一則。', async a => { for (const [c, v] of [[2, '系統維護通知'], [3, '12 月 26 日 18:00 至 20:00 暫停服務。'], [4, '重要'], [6, '登入頁'], [7, '2026-12-20'], [1, true]]) await a.ev('put', { sheet: '公告', r: 5, c, v }); await a.ev('refresh'); await a.idle(); await a.cur('#lnews', { block: 'center' }); }],
-    ['下架這則公告', '取消勾選「啟用」就不再顯示。', async a => { await a.ev('put', { sheet: '公告', r: 5, c: 1, v: false }); await a.ev('refresh'); await a.idle(); await a.cur('#lnews', { block: 'center' }); }]],
-    more: '<details><summary>只能在試算表裡做的管理</summary><ul><li>新增帳號、重設密碼。密碼加密保存，管理員也看不到。</li><li>檢查設定有沒有遺漏。</li><li>學院改名後，重新計算歸屬學院。</li><li>刪除某個學期的資料，刪除後無法復原。</li></ul></details>' }];
-const BY = Object.fromEntries(F.map(f => [f.id, f])), ROLE = f => f.u === 'college' ? '學院人員' : '管理員';
-// ---------- 版面：目標 + 八個功能，3 × 3 ----------
-const W = 1100, H = 688, GX = 120, GY = 230, POS = {};
-['goal', ...F.map(f => f.id)].forEach((k, i) => { POS[k] = { x: (i % 3) * (W + GX), y: Math.floor(i / 3) * (H + GY) }; });
-const WW = 3 * W + 2 * GX, WH = 3 * H + 2 * GY, at = k => `left:${POS[k].x}px;top:${POS[k].y}px`;
-$('demo').insertAdjacentHTML('beforebegin', `<button class="fr goal" data-f="" style="${at('goal')}"><span style="color:var(--ink)">網站目標</span><b>讓各學院自己查到<br>遠距課程評核結果</b><p>承辦人上傳評核表後，查詢、免評期限和獎勵資格都在同一個網站完成。</p></button>` + F.map(f => `<button class="fr" data-f="${f.id}" style="${at(f.id)}"><span>${f.n}<i>${ROLE(f)}</i></span><img src="img/${f.img}.jpg" alt="" draggable="false"></button>`).join(''));
-const item = f => `<button data-f="${f.id}">${f.n}</button>`;
-$('nav').innerHTML = `<button data-f="">網站目標</button><em>學院人員</em>${F.filter(f => f.u === 'college').map(item).join('')}<em>管理員</em>${F.filter(f => f.u !== 'college').map(item).join('')}`;
+ { id: 's1', n: '登入頁', u: '', to: [['s2', '#lb', '', 'R', 'L']], notes: [
+  ['L', '#car', '', '輪播圖', '圖片和文字放在試算表，這裡就會輪播。'],
+  ['L', '#lnews', '', '最新公告', '沒登入也看得到。'],
+  ['R', '#u', '', '帳號', '每個學院一個帳號。'],
+  ['R', '#lb', '', '登入', '登入後只看得到自己學院的課程。', 's2']] },
+ { id: 's2', n: '查詢結果', u: 'college', v: 'q', to: [['s6', '#ms_year .msb', '', 'L', 'T'], ['s3', '#tb .hbtn', '', 'B', 'T'], ['s4', '#nban', '', 'R', 'L']], notes: [
+  ['L', '#q', '', '關鍵字', '可以找課名、代碼、教師和審查意見。', async a => { await a.type('#q', '英語'); await a.click('#sb'); await a.idle(); }, '搜尋「英語」'],
+  ['L', '#ms_year', '', '篩選條件', '每個條件都能選好幾項。', 's6'],
+  ['L', '#tb .hbtn', '', '歷史紀錄', '同一門課歷年的結果。', 's3'],
+  ['R', '#nban', '', '重要公告提醒', '還有沒讀的重要公告時才會出現。', 's4'],
+  ['R', '.frow2 button.push', '', '匯出 CSV', '把查到的結果存成檔案。展示版不會下載。'],
+  ['R', '#tb tr.carry td[data-label="評核結果"]', '', '免評延續', '系統推算免評到哪個學期，先幫你列出來。']] },
+ { id: 's4', n: '公告', u: 'college', v: 'n', to: [['s5', '#nlist .ni', '', 'B', 'T']], notes: [
+  ['L', '#nq', '', '搜尋公告', '標題和內容都能找。', async a => { await a.type('#nq', '獎勵'); }, '搜尋「獎勵」'],
+  ['L', '#nlist .ni', '', '一則公告', '紅點代表還沒讀。', 's5'],
+  ['R', '#nfs', '', '篩選', '只看未讀、有附件或重要的公告。', async a => { await a.ev('fill', { sel: '#nq', v: '' }); await a.click('#nfs button', '重要'); }, '只看重要'],
+  ['R', '#nAllRead', '', '全部標為已讀', '一次清掉紅點。', async a => { await a.click('#nAllRead'); }, '全部標為已讀']] },
+ { id: 's6', n: '篩選學年', u: 'college', v: 'q', set: a => a.ev('tap', { sel: '#ms_year .msb' }), notes: [
+  ['L', '#ms_year .mall', '', '全選', '先取消全選，再挑要看的學年。', async a => { await a.click('#ms_year .mall input'); }, '取消全選'],
+  ['L', '#ms_year label.mi', '114', '勾選學年', '可以勾好幾年一起看。', async a => { await a.click('#ms_year label.mi', '114'); }, '勾 114'],
+  ['L', '#sb', '', '查詢', '按下去才會套用條件。', async a => { await a.click('#sb'); await a.idle(); }, '按查詢'],
+  ['R', '.frow2 button.ghost', '清除條件', '清除條件', '回到全部課程。', async a => { await a.click('.frow2 button.ghost', '清除條件'); await a.idle(); }, '清除條件']] },
+ { id: 's3', n: '歷史紀錄', u: 'college', v: 'q', set: async a => { await a.ev('tap', { sel: '#tb .hbtn' }); await a.idle(); }, notes: [
+  ['L', '#hDlg tr', '目前這筆', '目前這筆', '你剛才點的那一次開課。'],
+  ['L', '#hDlg tr', 'A+', '以前的結果', '結果、校評量和填答率並排比較。'],
+  ['R', '#hDlg tr', '至 118', '免評期限', '系統從備註推算免評到哪個學期。'],
+  ['R', '#hDlg button', '關閉', '關閉', '回到剛才的查詢結果。', 's2']] },
+ { id: 's5', n: '公告內容', u: 'college', v: 'n', set: a => a.ev('tap', { sel: '#nlist .ni' }), notes: [
+  ['L', '#nDlg .ndlg', '', '完整內容', '網址和附件也會顯示在這裡。'],
+  ['R', '#nDlg button', '關閉', '關閉', '回到公告列表，這則會變成已讀。', 's4']] },
+ { id: 'g1', n: '設定工作表', u: '', to: [['g2', '#sG tr', '網站標題', 'R', 'L']], notes: [
+  ['L', '#sG tr', '網站標題', '網站標題', '改這一格，網站標題就跟著變。', async a => { await a.cell('設定', '網站標題', '遠距課程評核平台'); }, '改標題'],
+  ['L', '#sG tr', '主色', '主色', '按鈕和選單的顏色。', async a => { await a.cell('設定', '主色', '#b71939'); }, '改成紅色'],
+  ['R', '#sT button', '公告', '公告工作表', '加一列、勾啟用，網站就多一則公告。', async a => { await a.note(); }, '加一則公告'],
+  ['R', '#sG', '', '不用改程式', '黃色格子都能改，你也可以自己改改看。', 'g2']] },
+ { id: 'g2', n: '改完的登入頁', u: '', notes: [
+  ['L', '#siteTitle', '', '新的標題', '就是試算表裡剛改的那一格。'],
+  ['L', '#lnews', '', '公告', '上架的公告會出現在這裡。'],
+  ['R', '#lb', '', '新的主色', '全站的按鈕一起換色。'],
+  ['R', '.lhead', '', '再改一次', '改完重新整理網頁就生效。', 'g1']] },
+ { id: 'a1', n: '全校查詢', u: 'admin', v: 'q', to: [['a2', ED, '編輯', 'R', 'L'], ['a6', '#tb tr.carry button', '編輯', 'R', 'T', 'over'], ['a4', '#tab_a', '', 'T', 'R', 'tab', 0], ['u1', '#tab_u', '', 'T', 'R', 'tab', 1], ['l1', '#tab_l', '', 'T', 'R', 'tab', 2]], notes: [
+  ['L', '#ms_college', '', '全部學院', '管理員看得到每個學院的課程。'],
+  ['L', '#tb tr.carry button', '編輯', '免評中的課程', '這學期不開課，可以設定停開。', 'a6'],
+  ['R', '#tab_a', '', '優良獎勵', '看哪些課程可以申請。', 'a4'],
+  ['R', '#tab_u', '', '上傳資料', '把 Excel 評核表傳上來。', 'u1'],
+  ['R', '#tab_l', '', '課程對照', '接起換過代碼的課程。', 'l1'],
+  ['R', ED, '編輯', '編輯', '直接在網頁上改這門課。', 'a2']] },
+ { id: 'a2', n: '編輯資料', u: 'admin', v: 'q', set: async a => { await a.ev('tap', { sel: ED, text: '編輯' }); await a.idle(); await a.ev('into', { sel: '#e_save', block: 'end' }); }, to: [['a3', '#e_save', '', 'R', 'L']], notes: [
+  ['L', '#e_評核結果', '', '評核結果', '課名、教師、結果和備註都能改。'],
+  ['L', '#e_審查意見', '', '審查意見', '學院登入後看得到。', async a => { await a.type('#e_審查意見', '已與授課教師確認教材內容'); }, '填一段意見'],
+  ['R', '#e_歸屬學院', '', '學院', '手動指定後，重傳檔案也不會改回去。'],
+  ['R', '#e_save', '', '儲存', '改過的欄位會受到保護。', 'a3', '', async a => { await a.type('#e_審查意見', '已與授課教師確認教材內容'); }]] },
+ { id: 'a3', n: '已儲存', u: 'admin', v: 'q', set: async a => { await a.ev('tap', { sel: ED, text: '編輯' }); await a.idle(); await a.ev('save', '已與授課教師確認教材內容'); await a.idle(); }, notes: [
+  ['L', ED.replace(' button', ' td[data-label="審查意見"]'), '已與', '改好的內容', '不用回頭改 Excel。'], undo] },
+ { id: 'a6', n: '設定停開', u: 'admin', v: 'q', set: async a => { await a.ev('tap', { sel: '#tb tr.carry button', text: '編輯' }); await a.idle(); await a.ev('tap', { sel: '#e_stop' }); await a.ev('into', { sel: '#e_save', block: 'end' }); }, notes: [
+  ['L', '#e_stopbox label', '停開', '此課程停開', '勾起來就不再提前列出免評。'],
+  ['L', '#e_stopt', '', '從哪學期開始', '之後又開課，系統會自動恢復。'],
+  ['R', '#e_save', '', '儲存', '之後也能取消。', async a => { await a.click('#e_save'); await a.idle(); }, '按儲存']] },
+ { id: 'a4', n: '本學期申請', u: 'admin', v: 'a', to: [['a5', '#atb .hbtn', '', 'R', 'L'], ['a9', '#awView button', '預估下學期', 'T', 'T', 'over']], notes: [
+  ['L', '#awNotice', '', '判斷條件', '連續兩次 A+、校評量 4.3 以上、填答率 50% 以上，而且跨學年。'],
+  ['L', '#aall', '', '歷年符合的課程', '方便回頭查核。', async a => { await a.cur('#aall', { check: true }); await a.idle(); }, '全部列出'],
+  ['R', '#awView button', '預估下學期', '預估下學期', '先看下學期可能要申請的課程。', 'a9'],
+  ['R', '#atb .hbtn', '', '歷史紀錄', '看這門課為什麼符合。', 'a5']] },
+ { id: 'a5', n: '為什麼符合', u: 'admin', v: 'a', set: async a => { await a.ev('tap', { sel: '#atb .hbtn' }); await sleep(200); await a.ev('into', { sel: '#hr_0' }); }, to: [['a8', '#hr_0 tr.hclick', '符合申請', 'R', 'L']], notes: [
+  ['L', '#hr_0 tr.hclick', '符合申請', '連續達標', '金色是達標的那幾次。'],
+  ['L', '#hr_0 tr', '略過', '略過的學期', '免評或還沒審查的學期，不會中斷累計。'],
+  ['R', '#hr_0 tr.hclick', '符合申請', '某一次開課', '點一下看完整資料。', 'a8']] },
+ { id: 'a8', n: '開課詳情', u: 'admin', v: 'a', set: async a => { await a.ev('tap', { sel: '#atb .hbtn' }); await sleep(200); await a.ev('tap', { sel: '#hr_0 tr.hclick', text: '符合申請' }); await sleep(200); }, notes: [
+  ['L', '#infoBody', '', '完整資料', '分數、教師和審查意見都在這裡。'],
+  ['L', '#infoNext', '', '較舊一次', '一次一次往回看。', async a => { await a.click('#infoNext'); }, '看前一次'],
+  ['R', '#infoDlg .bg button', '關閉', '關閉', '回到歷史紀錄。', 'a5']] },
+ { id: 'a9', n: '預估下學期', u: 'admin', v: 'a', set: async a => { await a.ev('awNext'); await a.idle(); }, notes: [
+  ['L', '#awNotice', '', '預估名單', '用現有的結果先算，實際以申請時的資料為準。'],
+  ['L', '#acnt', '', '課程數', '可以提早準備要通知哪些老師。'],
+  ['R', '#awView button', '本學期', '本學期申請', '切回這學期的名單。', 'a4']] },
+ { id: 'u1', n: '選擇檔案', u: 'admin', v: 'u', set: a => a.ev('sample'), to: [['u2', '#chk', '', 'R', 'L']], notes: [
+  ['L', '#view_u p', '', '不用先整理', '只要有學年度、學期、課程代碼、學院名稱四欄，順序不拘。'],
+  ['L', '#sampleBtn', '', '選擇檔案', '這裡用示範檔。正式系統可以一次選多個 Excel 檔。'],
+  ['R', '#chk', '', '檢查', '只看結果，不會寫入資料。', 'u2'],
+  ['R', '#go', '', '確認匯入', '檢查過才按得下去。']] },
+ { id: 'u2', n: '檢查結果', u: 'admin', v: 'u', set: async a => { await upl(a); await a.ev('top'); }, to: [['u3', '#ures .warn', '需處理', 'R', 'L'], ['u4', '#go', '', 'T', 'T', 'over']], notes: [
+  ['L', '#ures .rep', '', '摘要', '新增幾筆、更新幾筆、來自哪些學院。'],
+  ['L', '#ures .tcr', '', '換了老師', '和上次開課的老師不同，先提醒你。'],
+  ['R', '#go', '', '確認匯入', '有問題時要先勾「仍要匯入」。', 'u4', '', force],
+  ['R', '#ures .warn', '需處理', '需要處理', '有問題的資料會列成清單。', 'u3']] },
+ { id: 'u3', n: '問題清單', u: 'admin', v: 'u', set: async a => { await upl(a); await a.ev('into', { sel: 'table.itb' }); }, notes: [
+  ['L', '#ures .lkbox', '', '可能是同一門', '新代碼和舊課程很像，可以一起接起來。', async a => { await a.cur('#ures .lkbox input.lnk', { check: true }); }, '勾選'],
+  ['L', 'table.itb td', 'H8', '哪一格有問題', '直接標出 Excel 的位置。'],
+  ['R', 'table.itb tr', '王冠', '建議', '缺字的姓名，會猜可能是誰。'],
+  ['R', '#go', '', '確認匯入', '沒問題或決定先匯入，就按這裡。', 'u4', '', force]] },
+ { id: 'u4', n: '匯入完成', u: 'admin', v: 'u', set: async a => { await upl(a); await a.ev('commit'); await a.idle(); await a.ev('top'); }, notes: [
+  ['L', '#ures .rep', '已匯入', '匯入結果', '已有的課程只會更新，不會重複。'],
+  ['L', '#ures .tcr', '', '之後再處理', '換老師的課程，之後也能在「課程對照」決定。'],
+  ['R', '#tab_q', '', '查詢', '各學院馬上查得到。', 'a1'],
+  ['R', '#tab_l', '', '課程對照', '接著處理換代碼的課程。', 'l1']] },
+ { id: 'l1', n: '系統建議', u: 'admin', v: 'l', set: a => a.ev('into', { sel: '#view_l h3', text: '授課教師變動', block: 'end' }), to: [['l2', '#lkSug .lkc button', '核對', 'R', 'L'], ['l4', '#view_l button', '搜尋', 'R', 'T', 'over'], ['t1', '#view_l h3', '授課教師變動', 'B', 'T']], notes: [
+  ['L', '#lkq', '', '自己找課程', '系統沒建議到的，也能自己對照。', 'l4', '', a => a.type('#lkq', '跨文化')],
+  ['L', '#lkSug .lkc', '', '可能是同一門', '老師相同、課名相似，舊代碼也不再開。'],
+  ['L', '#view_l h3', '授課教師變動', '教師變動', '同一個代碼換了老師。', 't1'],
+  ['R', '#lkSug .lkc button', '核對', '核對', '先看清楚再決定。', 'l2'],
+  ['R', '#lkSug .lkc button', '不是同一門', '不是同一門', '以後不會再建議這一組。', async a => { await a.click('#lkSug .lkc button', '不是同一門'); await a.idle(); }, '排除這一組']] },
+ { id: 'l2', n: '核對兩門課', u: 'admin', v: 'l', set: async a => { await a.ev('cmp'); await a.idle(); await sleep(200); }, to: [['l3', '#cAct button', '建立對照', 'R', 'L']], notes: [
+  ['L', '#cInfo', '', '為什麼像', '課名、教師和免評狀態的比對結果。'],
+  ['L', '#cBody', '', '歷年資料並排', '新舊兩門課一次看完。'],
+  ['R', '#cAct button', '建立對照', '建立對照', '免評和獎勵會接著計算。', 'l3'],
+  ['R', '#cAct button', '關閉', '關閉', '還不確定就先不決定。', 'l1']] },
+ { id: 'l3', n: '對照完成', u: 'admin', v: 'l', set: async a => { await a.ev('cmp'); await a.idle(); await sleep(200); await a.ev('make'); await a.idle(); await sleep(300); await a.ev('into', { sel: '#lkList' }); }, notes: [
+  ['L', '#lkList td', '', '已建立的對照', '新舊代碼接起來了，原始資料都還在。'], undo,
+  ['R', '#lkList button', '取消對照', '取消對照', '日後發現不對，隨時可以取消。', async a => { await a.click('#lkList button', '取消對照'); await a.idle(); }, '取消對照']] },
+ { id: 'l4', n: '自己找課程', u: 'admin', v: 'l', set: async a => { await a.ev('fill', { sel: '#lkq', v: '跨文化' }); await a.ev('tap', { sel: '#view_l button', text: '搜尋' }); await a.idle(); }, notes: [
+  ['L', '#lkq', '', '搜尋', '課名、代碼、教師和系所都能找。'],
+  ['L', '#lkFound tr', 'DV10131313', '原課程', '先開的那一門。', async a => { await a.pick('DV10131313', '設為原課程'); }, '設為原課程'],
+  ['R', '#lkFound tr', 'D200135704', '新課程', '換了代碼的那一門。', async a => { await a.pick('D200135704', '設為新課程'); }, '設為新課程'],
+  ['R', '#lkPick', '', '確認兩門課', '兩邊都選好，就能核對和建立對照。']] },
+ { id: 't1', n: '換老師的課程', u: 'admin', v: 'l', set: a => a.ev('into', { sel: '#tcBulk', block: 'start' }), to: [['t2', '#tcList .lkc button', '核對', 'R', 'L'], ['t3', '#tcList .lkc button', '同一門', 'R', 'T', 'over']], notes: [
+  ['L', '#tcList .lkc', '', '前後兩次開課', '左邊是上次，右邊是這次。'],
+  ['L', '#tcList .tp.add', '', '誰加入、誰離開', '綠色加入，紅色離開。'],
+  ['R', '#tcList .lkc button', '核對', '核對', '看這門課每次是誰教。', 't2'],
+  ['R', '#tcList .lkc button', '同一門', '同一門', '獎勵接著原本的次數累計。', 't3'],
+  ['R', '#tcList .lkc button', '視為不同課', '視為不同課', '從這學期重新累計。', async a => { await a.click('#tcList .lkc button', '視為不同課'); await a.idle(); }, '視為不同課']] },
+ { id: 't2', n: '核對教師', u: 'admin', v: 'l', set: async a => { await a.ev('into', { sel: '#tcBulk', block: 'start' }); await a.ev('tap', { sel: '#tcList .lkc button', text: '核對' }); await a.idle(); await sleep(200); }, to: [['t3', '#tAct button', '同一門', 'R', 'L']], notes: [
+  ['L', '#tDiff', '', '這次的變動', '上次和這次的教師對照。'],
+  ['L', '#tBody', '', '歷年教師', '每次是誰教、結果如何。'],
+  ['R', '#tAct button', '同一門', '同一門', '確認後會移到「已確認」。', 't3'],
+  ['R', '#tAct button', '關閉', '關閉', '還不確定就先不決定。', 't1']] },
+ { id: 't3', n: '已確認', u: 'admin', v: 'l', set: async a => { await a.ev('tap', { sel: '#tcList .lkc button', text: '同一門' }); await a.idle(); await sleep(300); await a.ev('tap', { sel: '#view_l summary', text: '已確認' }); await a.ev('into', { sel: '#tcDone' }); }, notes: [
+  ['L', '#tcDone .lkc', '', '已確認', '之後還能改變決定。'], undo] }];
+const BY = Object.fromEntries(F.map(f => [f.id, f]));
+// 按鈕在畫面裡的位置(由畫面實際量出來的)
+const P = {"s1>s2":[748,258,290,38],"s2>s6":[355,199,101,35],"s2>s3":[407,412,79,22],"s2>s4":[24,107,1037,42],"s4>s5":[41,239,1018,64],"g1>g2":[0,97,1013,42],"a1>a2":[989,496,48,27],"a1>a6":[989,410,48,27],"a1>a4":[645,21,107,31],"a1>u1":[754,21,107,31],"a1>l1":[863,21,107,31],"a2>a3":[270,621,52,38],"a4>a5":[340,634,94,22],"a4>a9":[286,107,254,61],"a5>a8":[51,326,620,30],"u1>u2":[444,233,52,38],"u2>u3":[54,466,977,24],"u2>u4":[506,233,82,38],"l1>l2":[962,507,69,27],"l1>l4":[992,260,52,38],"l1>t1":[41,663,1003,26],"l2>l3":[914,516,82,38],"t1>t2":[883,204,69,27],"t1>t3":[958,204,73,27],"t2>t3":[711,506,81,38]};
+// ---------- 版面 ----------
+const PD = 60, TT = 200, GX = 160, GY = 170, sw = c => c * W + (c - 1) * GX + PD * 2, shh = r => r * H + (r - 1) * GY + TT + PD, RH = shh(1) + 60, RX = sw(3) + 60, TOTAL = 5 * RH - 60;
+const SC = [{ id: 'c', n: '學院人員', f: 's1 s2 s4 s6 s3 s5', c: 3, x: 0, y: TOTAL - shh(1) - 60 - shh(2) }, { id: 'g', n: '網站設定', f: 'g1 g2', c: 3, x: 0, y: TOTAL - shh(1) },
+ { id: 'e', n: '修改資料', f: 'a1 a2 a3 a6', c: 4, x: RX, y: 0 }, { id: 'a', n: '優良獎勵', f: 'a4 a5 a8 a9', c: 4, x: RX, y: RH }, { id: 'u', n: '上傳評核表', f: 'u1 u2 u3 u4', c: 4, x: RX, y: 2 * RH }, { id: 'l', n: '課程對照', f: 'l1 l2 l3 l4', c: 4, x: RX, y: 3 * RH }, { id: 't', n: '教師變動', f: 't1 t2 t3', c: 4, x: RX, y: 4 * RH }];
+SC.forEach(s => { s.f = s.f.split(' '); s.w = sw(s.c); s.h = shh(Math.ceil(s.f.length / s.c)); s.f.forEach((id, i) => { const f = BY[id]; f.s = s; f.X = s.x + PD + (i % s.c) * (W + GX); f.Y = s.y + TT + Math.floor(i / s.c) * (H + GY); }); });
+const SB = Object.fromEntries(SC.map(s => [s.id, s])), WW = RX + sw(4), WH = TOTAL;
+const V = { L: [-1, 0], R: [1, 0], T: [0, -1], B: [0, 1] }, side = (r, s) => s === 'L' ? [r.x, r.y + r.h / 2] : s === 'R' ? [r.x + r.w, r.y + r.h / 2] : s === 'T' ? [r.x + r.w / 2, r.y] : [r.x + r.w / 2, r.y + r.h];
+// 直角轉彎的線,轉角修圓
+const bend = p => { let o = `M${p[0]}`; for (let i = 1; i < p.length - 1; i++) { const [a, b, c] = [p[i - 1], p[i], p[i + 1]], cut = q => { const l = Math.hypot(q[0] - b[0], q[1] - b[1]) || 1, m = Math.min(34, l / 2); return [b[0] + (q[0] - b[0]) * m / l, b[1] + (q[1] - b[1]) * m / l]; }; o += `L${cut(a)}Q${b} ${cut(c)}`; } return o + `L${p[p.length - 1]}`; };
+let s = '';
+F.forEach(f => (f.to || []).forEach(([id, , , o, i, kind, lane], j) => {
+  const b = P[f.id + '>' + id]; if (!b) return; const t = BY[id], r = { x: f.X + b[0], y: f.Y + b[1], w: b[2], h: b[3] }, p = side(r, o), q = side({ x: t.X, y: t.Y, w: W, h: H }, i), v = V[i], u = V[o]; let path;
+  if (kind === 'tab') q[1] = t.Y + 110; if (i === 'T' && !kind) q[0] = Math.max(t.X + 60, Math.min(t.X + W - 60, p[0])); if (kind === 'over') q[0] = t.X + W * .6;
+  const e = [q[0] + v[0] * 22, q[1] + v[1] * 22], gx = f.X + W + 48 + (lane || 0) * 34;
+  if (kind === 'tab') path = bend([p, [p[0], f.Y - 24 - lane * 20], [gx, f.Y - 24 - lane * 20], [gx, q[1]], e]);
+  else if (kind === 'over') { if (o === 'T') p[0] = r.x + r.w * .92; const y = f.Y - 112; path = bend(o === 'T' ? [p, [p[0], y], [q[0], y], e] : [p, [f.X + W + 24, p[1]], [f.X + W + 24, y], [q[0], y], e]); }
+  else { const d = i === 'R' ? 160 : 90; path = `M${p}C${[p[0] + u[0] * d, p[1] + u[1] * d]} ${[e[0] + v[0] * d, e[1] + v[1] * d]} ${e}`; }
+  s += `<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="6"/><path d="${path}"/><circle cx="${p[0]}" cy="${p[1]}" r="10"/><polygon points="${q} ${q[0] + v[0] * 34 + v[1] * 17},${q[1] + v[1] * 34 + v[0] * 17} ${q[0] + v[0] * 34 - v[1] * 17},${q[1] + v[1] * 34 - v[0] * 17}"/>`;
+}));
+$('d').insertAdjacentHTML('beforebegin', `<div class="goal" style="left:0;top:0;width:${sw(3)}px"><h1>讓各學院自己查到<br>遠距課程評核結果</h1><ul><li><b>學院人員</b>登入就能查結果、意見和公告</li><li><b>管理員</b>上傳評核表，有錯直接在網頁改</li><li><b>系統</b>自動算出免評期限和獎勵資格</li><li><b>網站內容</b>改 Google 試算表就會更新</li></ul><p>個人作品，資料皆為虛構。點任何畫面都能操作。</p></div>`
+ + SC.map(c => `<div class="sc" style="left:${c.x}px;top:${c.y}px;width:${c.w}px;height:${c.h}px"><button class="st" data-s="${c.id}">${c.n}</button></div>` + c.f.map(id => `<button class="f" data-f="${id}" style="left:${BY[id].X}px;top:${BY[id].Y}px"><span>${BY[id].n}</span><img src="img/v-${id}.jpg" width="1100" height="688" alt="${BY[id].n}" draggable="false" loading="lazy"></button>`).join('')).join('') + `<svg width="1" height="1" aria-hidden="true">${s}</svg>`);
+$('nav').innerHTML = `<button data-s="">全部</button>` + SC.map(c => `<button data-s="${c.id}">${c.n}</button>`).join('');
 // ---------- 鏡頭 ----------
-const stage = $('stage'), world = $('world'), narrow = () => innerWidth <= 860; let cam = { x: 0, y: 0, k: .27 }, own = false, et = 0;
-function apply(ease) { world.classList.toggle('ease', !!ease); clearTimeout(et); if (ease) et = setTimeout(() => world.classList.remove('ease'), 520); world.style.transform = `translate(${cam.x}px,${cam.y}px) scale(${cam.k})`; world.style.setProperty('--k', cam.k); world.classList.toggle('sm', cam.k < .2); $('pct').textContent = Math.round(cam.k * 100) + '%'; }
-function fit(ease) {
-  own = false; const w = stage.clientWidth, foot = $('play').hidden ? 0 : $('play').offsetHeight + 20, h = stage.clientHeight - foot; if (!w || narrow()) return;
-  const b = SEL ? { ...POS[SEL], w: W, h: H } : { x: 0, y: 0, w: WW, h: WH }, k = Math.max(.08, Math.min(1.25, (w - 56) / b.w, (h - 76) / b.h)); cam = { k, x: (w - b.w * k) / 2 - b.x * k, y: (h - b.h * k) / 2 + 12 - b.y * k }; apply(ease);
+const st = $('stage'), w = $('w'), SHOT = new URLSearchParams(location.search).get('shot'); let cam = { x: 0, y: 0, k: .15 }, SEL = '', SEC = '', et, own = false, sy = 0;
+const nar = () => innerWidth <= 1000 && !SHOT;
+function draw(e) { w.classList.toggle('e', !!e); clearTimeout(et); if (e) et = setTimeout(() => w.classList.remove('e'), 560); w.style.transform = `translate(${cam.x}px,${cam.y}px) scale(${cam.k})`; w.style.setProperty('--k', cam.k); w.classList.toggle('sm', cam.k < .2); }
+function fit(e) {
+  own = false; const f = BY[SEL], c = SB[SEC], vw = innerWidth, vh = innerHeight, m = Math.max(224, vw * .2); let b, x0, x1, y0, y1;
+  if (f) { b = { x: f.X, y: f.Y, w: W, h: H }; [x0, x1, y0, y1] = [m, vw - m, 72, vh - 24]; }
+  else { b = c || { x: 0, y: 0, w: WW, h: WH }; [x0, x1, y0, y1] = [24, vw - 24, 70, vh - 18]; }
+  const k = Math.min((x1 - x0) / b.w, (y1 - y0) / b.h, 1.2); cam = { k, x: (x0 + x1 - b.w * k) / 2 - b.x * k, y: (y0 + y1 - b.h * k) / 2 - b.y * k }; draw(e); place();
 }
-function zoom(f, x, y) { const k = Math.max(.1, Math.min(2, cam.k * f)); cam = { k, x: x - (x - cam.x) * k / cam.k, y: y - (y - cam.y) * k / cam.k }; keep(); }
-function keep() { own = true; const m = 120; cam.x = Math.min(stage.clientWidth - m, Math.max(m - WW * cam.k, cam.x)); cam.y = Math.min(stage.clientHeight - m, Math.max(m - WH * cam.k, cam.y)); apply(false); }
-$('zi').onclick = () => zoom(1.25, stage.clientWidth / 2, stage.clientHeight / 2); $('zo').onclick = () => zoom(.8, stage.clientWidth / 2, stage.clientHeight / 2); $('all').onclick = () => go('');
-stage.addEventListener('wheel', e => { if (narrow()) return; e.preventDefault(); const r = stage.getBoundingClientRect(), u = e.deltaMode ? 32 : 1; if (e.ctrlKey || e.metaKey) zoom(Math.exp(-e.deltaY * u * .0025), e.clientX - r.left, e.clientY - r.top); else { cam.x -= (e.shiftKey ? e.deltaY : e.deltaX) * u; cam.y -= (e.shiftKey ? 0 : e.deltaY) * u; keep(); } }, { passive: false });
-let pt = null, moved = 0;
-stage.addEventListener('pointerdown', e => { if (narrow() || e.target.closest('#play') || e.button) return; pt = { x: e.clientX, y: e.clientY }; moved = 0; });
-addEventListener('pointermove', e => { if (!pt) return; const dx = e.clientX - pt.x, dy = e.clientY - pt.y; moved += Math.abs(dx) + Math.abs(dy); pt = { x: e.clientX, y: e.clientY }; if (moved < 6) return; stage.classList.add('drag'); cam.x += dx; cam.y += dy; keep(); });
-const drop = () => { pt = null; stage.classList.remove('drag'); }; addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
-stage.addEventListener('scroll', () => { stage.scrollLeft = stage.scrollTop = 0; });
-document.addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b || (b.closest('#world') && moved > 5)) return; go(b.dataset.f); });
-new ResizeObserver(() => { if (!own) fit(false); }).observe(stage);
-// ---------- 與展示版溝通 ----------
-const demo = $('demo'), WAIT = {}, GROUP = { 設定: '網站設定', 公告: '網站設定', 輪播: '網站設定', 學院對照: '對照表', 系所對照: '對照表', 系所更名對照: '對照表' }; let RID = 0, PEND = 0, ready = null, RATE = 1, IO = null, WROTE = new Set();
-const send = (act, arg) => { if (act === 'put') { IO = IO || { r: new Set(), w: new Set() }; IO.w.add(GROUP[arg.sheet] || arg.sheet); WROTE.add(arg.sheet); } return new Promise(res => { const id = ++RID; WAIT[id] = res; demo.contentWindow.postMessage({ type: 'tour-act', id, act, arg }, '*'); setTimeout(() => { if (WAIT[id]) { delete WAIT[id]; res(undefined); } }, 15000); }); };
-addEventListener('message', e => {
-  const m = e.data; if (!m || e.source !== demo.contentWindow) return;
-  if (m.type === 'tour-ret' && WAIT[m.id]) { WAIT[m.id](m.err ? undefined : m.r); delete WAIT[m.id]; return; }
-  if (m.type !== 'gasflow') return; if (m.phase === 'req') { PEND++; return; } PEND = Math.max(0, PEND - 1);
-  const nm = L => [...new Set((L || []).map(x => GROUP[x] || x))]; (m.writes || []).forEach(x => WROTE.add(x)); const io = $('io'); if (!io) return;
-  if (!IO) IO = { r: new Set(), w: new Set() }; nm(m.reads).forEach(x => IO.r.add(x)); nm(m.writes).forEach(x => IO.w.add(x)); const r = [...IO.r], w = [...IO.w]; io.innerHTML = m.cache && !r.length && !w.length ? '<p>直接用剛算好的結果，沒有重新讀取</p>' : r.length + w.length ? r.map(x => `<span>讀取 ${esc(x)}</span>`).join('') + w.map(x => `<span class="w">寫入 ${esc(x)}</span>`).join('') : '<p>這一步沒有讀寫資料表</p>';
-});
-const load = () => ready || (ready = new Promise(r => { PEND = 0; WROTE = new Set(); demo.onload = () => { if (demo.src.includes('demo.html')) r(); }; demo.src = 'demo.html'; }));
-// 每件工作有自己的編號;開始新的工作時，舊的會自己停下來
-let GEN = 0, BUSY = Promise.resolve(), AUTO = null, SEL = '', OPEN = '';
+addEventListener('resize', () => { if (!own) fit(false); });
+st.addEventListener('wheel', e => { if (SEL || nar()) return; e.preventDefault(); own = true; const u = e.deltaMode ? 32 : 1; if (e.ctrlKey || e.metaKey) { const k = Math.max(.06, Math.min(1.5, cam.k * Math.exp(-e.deltaY * u * .0025))); cam = { k, x: e.clientX - (e.clientX - cam.x) * k / cam.k, y: e.clientY - (e.clientY - cam.y) * k / cam.k }; } else { cam.x -= (e.shiftKey ? e.deltaY : e.deltaX) * u; cam.y -= (e.shiftKey ? 0 : e.deltaY) * u; } keep(); }, { passive: false });
+const keep = () => { cam.x = Math.min(innerWidth - 120, Math.max(120 - WW * cam.k, cam.x)); cam.y = Math.min(innerHeight - 120, Math.max(120 - WH * cam.k, cam.y)); draw(); };
+let pt, mv = 0; st.addEventListener('pointerdown', e => { mv = 0; if (!SEL && !nar() && !e.button) pt = [e.clientX, e.clientY]; });
+addEventListener('pointermove', e => { if (!pt) return; const x = e.clientX - pt[0], y = e.clientY - pt[1]; mv += Math.abs(x) + Math.abs(y); pt = [e.clientX, e.clientY]; if (mv > 6) { own = true; st.classList.add('drag'); cam.x += x; cam.y += y; keep(); } });
+for (const x of ['pointerup', 'pointercancel']) addEventListener(x, () => { pt = null; st.classList.remove('drag'); });
+st.addEventListener('scroll', () => { st.scrollLeft = st.scrollTop = 0; });
+// ---------- 展示版 ----------
+const d = $('d'), WT = {}; let ID = 0, PEND = 0, GEN = 0, BUSY = Promise.resolve(), LIVE = false, USED = 'x', AUTO = null;
+const send = (act, arg) => new Promise(r => { const id = ++ID; WT[id] = r; d.contentWindow.postMessage({ type: 'tour-act', id, act, arg }, '*'); setTimeout(() => { if (WT[id]) { delete WT[id]; r(); } }, 12000); });
+addEventListener('message', e => { const m = e.data; if (!m || e.source !== d.contentWindow) return; if (m.type === 'tour-ret' && WT[m.id]) { WT[m.id](m.err ? undefined : m.r); delete WT[m.id]; } if (m.type === 'gasflow') PEND = Math.max(0, PEND + (m.phase === 'req' ? 1 : -1)); });
+// 每次換畫面都重新載入,示範資料才會是原本的樣子
+const reload = () => new Promise(r => { for (const i in WT) { WT[i](); delete WT[i]; } PEND = 0; d.onload = () => { if (d.src.includes('demo.html')) r(); }; d.src = 'demo.html'; });
+const rate = () => AUTO ? +$('rate').value : 1.1;
 function tool(g) {
-  const dead = () => g !== GEN, gate = async () => { while (!dead() && AUTO && AUTO.paused) await sleep(80); }, sp = () => AUTO && AUTO.skip ? 3 : AUTO ? RATE : 1.25;
-  const a = { dead, ev: async (x, y) => { await gate(); return dead() ? undefined : send(x, y); },
-    cur: (sel, o) => a.ev('cur', { sel, rate: sp(), ...o }), need: async p => { if (!await p && !dead()) throw Error('gone'); },
-    click: (sel, text) => a.need(a.cur(sel, { click: true, text })), type: (sel, t) => a.need(a.cur(sel, { type: t })),
-    idle: async () => { await sleep(170); const t = Date.now(); while (PEND > 0 && !dead() && Date.now() - t < 12000) await sleep(60); await sleep(120); },
-    until: async (x, y) => { const t = Date.now(); while (!dead() && Date.now() - t < 9000) { if (await a.ev(x, y)) return true; await sleep(100); } return false; },
-    nap: async ms => { let n = 0; while (!dead() && n < ms && !(AUTO && AUTO.skip)) { await sleep(50); if (!(AUTO && AUTO.paused)) n += 50 * sp(); } } };
+  const dead = () => g !== GEN, ev = async (x, y) => dead() ? undefined : send(x, y), a = { dead, ev, cur: async (sel, o) => { const r = await ev('cur', { sel, rate: rate(), ...o }); if (!r && !dead()) console.warn('找不到', sel, o && o.text || ''); return r; }, click: (sel, text) => a.cur(sel, { click: true, text }), type: (sel, t) => a.cur(sel, { type: t }),
+    pick: async (code, t) => { await a.cur('#lkFound tr', { text: code, inner: 'button', innerText: t, click: true }); await a.idle(); },
+    idle: async () => { await sleep(170); const t = Date.now(); while (PEND && !dead() && Date.now() - t < 9000) await sleep(40); await sleep(100); },
+    until: async (x, y) => { for (let i = 0; i < 100 && !dead(); i++) { if (await ev(x, y)) return; await sleep(60); } },
+    // 在試算表裡打字
+    cell: async (n, key, v) => { if (TAB !== n) await sheet(n); const e = [...$$('#sG tr')].find(r => r.cells[0].textContent.trim() === key); await a.put(e && e.querySelector('input'), v); },
+    put: async (e, v) => { if (!e || dead()) return; e.scrollIntoView({ block: 'nearest', inline: 'nearest' }); e.style.outline = '3px solid #0d8ce0'; if (e.tagName === 'SELECT') e.value = v; else { e.value = ''; for (const c of v) { if (dead()) break; e.value += c; await sleep(45 / rate()); } } await save(e); await sleep(350); e.style.outline = ''; },
+    note: async () => { await sheet('公告'); await sleep(300); const r = [...$$('#sG tr')].findIndex(x => x.querySelector('input') && ![...x.querySelectorAll('input')].some(i => i.value)) + 1; if (!r) return; for (const [c, v] of [[2, '系統維護通知'], [3, '12 月 26 日 18:00 至 20:00 暫停服務。'], [4, '重要'], [6, '登入頁'], [7, '2026-12-20'], [1, '是']]) await a.put($('sG').querySelector(`[data-r="${r}"][data-c="${c}"]`), v); } };
   return a;
 }
-async function job(fn) { const g = ++GEN; await BUSY; if (g !== GEN) return; BUSY = fn(tool(g)).catch(e => { if (g === GEN) console.error(e); }); await BUSY; }
-const wait = t => { $('wait').hidden = !t; $('wait').textContent = t || ''; };
-// 登入成需要的身分，並打開這個功能的頁面
-async function enter(a, f) {
-  OPEN = ''; demo.classList.remove('on'); demo.style.left = POS[f.id].x + 'px'; demo.style.top = POS[f.id].y + 'px'; wait('正在打開「' + f.n + '」…');
-  await load(); await a.until('ready'); await a.ev('closeAll'); await a.ev('hide');
-  const who = await a.ev('who'), want = f.u === 'admin' ? '#admin' : f.u ? '語文學院' : '';
-  if (who !== want) { if (who) { await a.ev('logout'); await a.idle(); } if (f.u) { await a.ev('login', f.u); await a.idle(); await a.until('hasCur'); await a.idle(); } }
-  if (f.v) { await a.ev('view', f.v); await a.idle(); if (f.v === 'l') await a.until('hasLK'); if (f.v === 'a') await a.until('hasAW'); }
-  await a.ev('top');
-  if (a.dead()) return; await a.ev('name', f.u === 'college' ? { n: '學院人員', bg: '#f6ac00', fg: '#1d2327' } : { n: '管理員', bg: '#00517d', fg: '#fff' });
-  if (f.at) await a.cur(f.at, { block: 'start' }); else await a.ev('hide'); if (a.dead()) return; wait(''); OPEN = f.id; demo.classList.add('on');
+async function job(fn) { const g = ++GEN; await BUSY; if (g !== GEN) return; BUSY = fn(tool(g)).catch(console.error); await BUSY; }
+async function enter(a, id) {
+  const f = BY[id], g = id[0] === 'g'; LIVE = false; R = []; d.classList.remove('on', 'run'); $('sh').classList.remove('on', 'run'); $('ld').textContent = '載入中…';
+  if (USED && !(g && USED === 'g')) { await reload(); USED = ''; } if (a.dead()) return; await a.until('ready'); await a.ev('hide');
+  if (!g) { USED = 'x'; await a.ev('forget'); }
+  if (f.u) { await a.ev('login', f.u); await a.idle(); await a.until('hasCur'); await a.idle(); if (f.v !== 'q') { await a.ev('view', f.v); await a.idle(); if (f.v === 'l') await a.until('hasLK'); if (f.v === 'a') await a.until('hasAW'); } }
+  if (id === 'g1') await sheet('設定');
+  if (id === 'g2') { if (USED !== 'g') { for (const [n, r, v] of [['設定', '網站標題', '遠距課程評核平台'], ['設定', '主色', '#b71939']]) { const q = await a.ev('sheet', n), i = q ? q.rows.findIndex(x => x[0] === r) + 1 : 0; if (i) await a.ev('put', { sheet: n, r: i, c: 2, v }); } USED = 'g'; } await a.ev('refresh'); await a.idle(); }
+  await a.ev('top'); if (f.set) await f.set(a); await a.ev('name', f.u === 'admin' ? { n: '管理員', bg: '#00517d', fg: '#fff' } : { n: '學院人員', bg: '#f6ac00', fg: '#1d2327' }); await a.ev('hide'); if (a.dead()) return;
+  await sleep(120); if (a.dead()) return; LIVE = true; $('ld').textContent = ''; (id === 'g1' ? $('sh') : d).classList.add('on'); poll();
 }
-async function act(a, f, i) {
-  const [t, , run] = f.acts[i], b = document.querySelector(`.act[data-i="${i}"]`); $('msg') && ($('msg').textContent = '');
-  document.querySelectorAll('.act').forEach(x => x.classList.toggle('now', x === b)); if (b && AUTO) b.scrollIntoView({ block: 'nearest' }); demo.classList.add('run'); IO = null; if ($('io')) $('io').innerHTML = '<p>這個動作只在網頁上進行，沒有讀寫資料表</p>';
-  try {
-    if (!/復原/.test(t) && !(f.id === 'a' && i === 1) && !(f.id === 'e' && i === 1)) await a.ev('closeAll');
-    await a.ev('name', f.u === 'college' ? { n: '學院人員', bg: '#f6ac00', fg: '#1d2327' } : { n: '管理員', bg: '#00517d', fg: '#fff' });
-    await run(a); if (b && !a.dead()) b.firstElementChild.outerHTML = OKI;
-  } catch (e) { if (!a.dead() && $('msg')) $('msg').textContent = /復原/.test(t) ? '現在沒有可以復原的動作。請先做上一項，並在 20 秒內復原。' : '這一筆已經處理過了。按「還原示範資料」可以重新試。'; if (e.message !== 'gone') console.error(e); }
-  finally { if (!a.dead()) { if (b) b.classList.remove('now'); if (!AUTO) await a.ev('hide'); } demo.classList.remove('run'); }
+function go(id, sec) {
+  const was = SEL; if (nar() && !was && id) sy = scrollY; SEL = id; if (id) SEC = BY[id].s.id; else SEC = sec || ''; LIVE = false; R = []; const f = BY[id]; d.classList.remove('on', 'run'); $('sh').classList.remove('on', 'run'); document.body.classList.toggle('in', !!id); $$('.f').forEach(x => x.classList.toggle('on', x.dataset.f === id));
+  $('ti').textContent = f ? f.n : ''; $('ti').parentNode.hidden = !f; $('ld').textContent = ''; for (const b of ['bk', 'pv', 'nx']) $(b).hidden = !f; $('nav').hidden = !!f; $('in').hidden = !!f; $$('#nav button').forEach(b => b.setAttribute('aria-current', String(b.dataset.s === SEC)));
+  try { history.replaceState(null, '', id ? '#' + id : location.pathname + location.search); } catch (e) {}
+  $('ns').hidden = !f; $('ns').scrollTop = 0; $('ns').innerHTML = f ? f.notes.map((n, i) => { const t = typeof n[5] === 'string' ? '前往：' + BY[n[5]].n : n[6]; return `<button class="n" data-n="${i}"><b>${n[3]}</b>${n[4]}${t ? `<br><em>${t}</em>` : ''}</button>`; }).join('') : ''; $('lines').innerHTML = '';
+  if (f) { for (const e of [d, $('sh')]) { e.style.left = f.X + 'px'; e.style.top = f.Y + 'px'; } job(a => enter(a, id)); } else ++GEN;
+  fit(true); setTimeout(place, 580); if (nar()) { if (!id && sec != null) { const e = document.querySelector(`.st[data-s="${sec}"]`); scrollTo(0, e ? e.getBoundingClientRect().top + scrollY - 70 : 0); } else if (!id) scrollTo(0, sy); }
 }
-// ---------- 說明面板 ----------
-function panel() {
-  const f = BY[SEL], p = $('pan'); document.body.classList.toggle('g0', !f); p.scrollTop = 0;
-  document.querySelectorAll('.fr').forEach(x => x.classList.toggle('on', !!f && x.dataset.f === SEL)); document.querySelectorAll('nav button').forEach(x => { x.setAttribute('aria-current', String(x.dataset.f === SEL)); if (narrow() && x.dataset.f === SEL) x.parentElement.scrollTo({ left: x.offsetLeft - 60 }); });
-  const to = ids => ids.map(i => `<button class="lk" data-f="${i}">${BY[i].n}</button>`).join('');
-  if (!f) { p.innerHTML = `<h2>讓各學院自己查到遠距課程的評核結果</h2><p>承辦人把評核表傳上來，各學院登入就能查。免評期限和獎勵資格由系統計算。</p>
-<ul class="goals"><li><b>學院自己查</b><span>只看得到自己學院的結果、審查意見和公告。</span>${to(['q', 'n'])}</li><li><b>承辦人管理資料</b><span>上傳前先檢查，資料有錯能在網頁上改，也能復原。</span>${to(['u', 'e'])}</li><li><b>系統幫忙判斷</b><span>接起換代碼、換老師的課程，算出哪些課能申請獎勵。</span>${to(['l', 't', 'a'])}</li><li><b>內容自己維護</b><span>標題、顏色和公告都改試算表就好。</span>${to(['s'])}</li></ul>
-<h3>它怎麼運作</h3><div class="how"><span>網頁</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg><span>伺服器</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg><span>試算表</span></div><p class="fine">伺服器程式確認登入的是誰，只給該看的資料;資料存在 Google 試算表。用一個免費的 Google 帳號就能架設。</p>
-<p><a href="https://github.com/Lag-master/eval-system#2-從零安裝" target="_blank" rel="noopener">看安裝說明</a>　<a href="install/template.xlsx">下載空白範本</a></p><p class="fine">個人作品展示，並非任何學校的正式系統。操作只影響你眼前的示範資料，重新整理就會還原。</p>`; return; }
-  p.innerHTML = `<span class="who${f.u === 'college' ? ' c' : ''}">${ROLE(f)}使用</span><h2>${f.n}</h2><p>${f.g}</p>` + (f.id === 's' ? `<label class="set" for="sTi">網站標題<input type="text" id="sTi" maxlength="24" autocomplete="off"></label><div class="set">主色<div class="sw" id="sCo">${[['#1d4ed8', '藍'], ['#00517d', '深藍'], ['#b71939', '紅'], ['#0f766e', '青'], ['#6d28d9', '紫']].map(([c, n]) => `<button style="--c:${c}" data-c="${c}" aria-label="${n}" aria-pressed="false"></button>`).join('')}</div></div>` : '') +
-    `<h3>${f.id === 's' ? '也可以試試' : '點一項，看它怎麼做'}</h3>${f.acts.map((x, i) => `<button class="act" data-i="${i}">${RUNI}<span><b>${x[0]}</b><small>${x[1]}</small></span></button>`).join('')}<div id="msg" role="status"></div><p class="fine">也可以直接在畫面上操作。</p><h3>剛才讀寫的資料表</h3><div id="io"><p>操作後會顯示在這裡</p></div>${f.more || ''}<p><button class="lk" id="rst">還原示範資料</button></p>`;
-  if (f.id === 's') syncSet();
+// ---------- 標註:跟著畫面上真正的元件走 ----------
+let R = [], pb = false;
+const local = L => { const o = $('sh').getBoundingClientRect(), k = o.width / W; return L.map(n => { const e = [...$$(n.sel)].find(x => !n.text || [...x.querySelectorAll('td,button')].concat(x).some(y => y.textContent.trim() === n.text)); if (!e) return null; const r = e.getBoundingClientRect(); return { x: (r.left - o.left) / k, y: (r.top - o.top) / k, w: Math.min(r.width / k, W - 6 - (r.left - o.left) / k), h: r.height / k }; }); };
+async function poll() { if (pb) return; pb = true; while (SEL && LIVE) { const id = SEL, q = BY[id].notes.map(n => ({ sel: n[1], text: n[2] })), r = id === 'g1' ? local(q) : await send('rects', q); if (id === SEL && r) { R = r; place(); } await sleep(250); } pb = false; }
+function place() {
+  const f = BY[SEL]; if (!f || nar()) return; const L = cam.x + f.X * cam.k, T = cam.y + f.Y * cam.k, B = T + H * cam.k, Rt = L + W * cam.k, mw = Math.min(300, L - 52); let o = '';
+  for (const sd of ['L', 'R']) {
+    const g = f.notes.map((n, i) => ({ i, n, r: R[i], el: $('ns').children[i] })).filter(x => x.n[0] === sd); g.forEach(x => { x.el.style.width = mw + 'px'; x.h = x.el.offsetHeight; });
+    const tot = g.reduce((q, x) => q + x.h, 0), gap = Math.max(10, Math.min(60, (innerHeight - 90 - tot) / (g.length + 1))); let y = Math.max(68, Math.min(T + (B - T - tot - gap * (g.length - 1)) / 2, innerHeight - 14 - tot - gap * (g.length - 1)));
+    g.forEach((x, j) => {
+      const x0 = sd === 'L' ? L - 32 - mw : Rt + 32; x.el.style.left = x0 + 'px'; x.el.style.top = y + 'px'; const ok = x.r && x.r.w > 0 && x.r.y + x.r.h > 4 && x.r.y < H - 4; x.el.classList.toggle('off', LIVE && R.length > 0 && !ok);
+      if (ok) {
+        const qx = Math.max(L, L + x.r.x * cam.k), qy = Math.max(T, T + x.r.y * cam.k), qw = Math.min(x.r.w * cam.k, Rt - qx), qh = Math.min(T + (x.r.y + x.r.h) * cam.k, B) - qy, cy = y + x.h / 2, m = sd === 'L' ? L - 8 - j * 6 : Rt + 8 + j * 6, sx = sd === 'L' ? x0 + mw : x0, ex = sd === 'L' ? qx : qx + qw;
+        o += `<rect x="${qx}" y="${qy}" width="${qw}" height="${qh}" rx="5"/><path d="${Math.abs(m - ex) > 110 ? `M${sx} ${cy}H${m}V${qy + qh + 6}H${qx + qw / 2}V${qy + qh}` : `M${sx} ${cy}H${m}V${qy + qh / 2}H${ex}`}"/>`;
+      }
+      y += x.h + gap;
+    });
+  }
+  $('lines').innerHTML = o;
 }
-async function syncSet() { await load(); let d; for (let i = 0; i < 40 && !d; i++) { d = await send('sheet', '設定'); if (!d) await sleep(100); } if (!d || SEL !== 's' || !$('sTi')) return; const v = k => (d.rows.find(r => r[0] === k) || [])[1] || ''; $('sTi').value = v('網站標題'); mark(v('主色')); }
-const mark = c => document.querySelectorAll('#sCo button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.c === c)));
-async function setCell(key, v) { IO = null; const d = await send('sheet', '設定'), r = d.rows.findIndex(x => x[0] === key) + 1; if (r > 1 && await send('put', { sheet: '設定', r, c: 2, v })) await send('refresh'); }
-let tt = 0;
-$('pan').addEventListener('input', e => { if (e.target.id === 'sTi') { clearTimeout(tt); tt = setTimeout(() => setCell('網站標題', e.target.value), 300); } });
-$('pan').addEventListener('click', e => {
-  const c = e.target.closest('[data-c]'); if (c) { mark(c.dataset.c); setCell('主色', c.dataset.c); return; }
-  if (e.target.closest('#rst')) { ready = null; const s = SEL; stopAuto(); panel(); job(a => enter(a, BY[s])); return; }
-  const b = e.target.closest('.act'); if (!b) return; const f = BY[SEL], i = +b.dataset.i; stopAuto(); if (narrow()) scrollTo({ top: 0, behavior: 'smooth' }); job(async a => { if (OPEN !== f.id) await enter(a, f); await act(a, f, i); });
-});
-function go(id) { stopAuto(); try { history.replaceState(null, '', id ? '#' + id : location.pathname + location.search); } catch (e) {} SEL = id; OPEN = ''; demo.classList.remove('on'); panel(); fit(true); if (narrow()) scrollTo(0, 0); if (!id) { ++GEN; demo.classList.remove('on'); wait(''); return; } job(a => enter(a, BY[id])); }
-// ---------- 自動展示：從目標走過每個功能 ----------
-const pbtn = () => { const on = AUTO && AUTO.paused, t = on ? '繼續' : '暫停'; $('bP').innerHTML = on ? RUNI : PAUSE; $('bP').title = t; $('bP').setAttribute('aria-label', t); };
-const say = (t, d) => { $('pT').textContent = t; $('pD').textContent = d; };
-function startAuto() {
-  const my = AUTO = { paused: false, skip: false }, from = Math.max(0, F.findIndex(f => f.id === SEL)); $('play').hidden = false; pbtn(); say('準備中…', '');
-  job(async a => {
-    for (const f of F.slice(from)) {
-      if (a.dead()) return; SEL = f.id; panel(); fit(true); say(f.n, f.g); await enter(a, f); my.skip = false; await a.nap(2600);
-      for (let i = 0; i < f.acts.length && !a.dead(); i++) { my.skip = false; say(f.n + '：' + f.acts[i][0], f.acts[i][1]); await act(a, f, i); await a.nap(2000); }
-    }
-    if (!a.dead()) { full(false); go(''); }
-  });
+// 執行一個標註:示範操作、前往下一個畫面,或只是把畫面捲到那裡
+async function run(a, id, i) {
+  const x = BY[id].notes[i], el = $('ns').children[i], g1 = id === 'g1'; if (!LIVE) await enter(a, id); if (a.dead()) return;
+  if (x[5] && !g1 && !(await a.ev('has', x[1]))) await enter(a, id); if (a.dead()) return;
+  $$('.n.now').forEach(e => e.classList.remove('now')); el.classList.add('now'); if (nar()) el.scrollIntoView({ block: 'nearest' }); d.classList.add('run');
+  if (!x[5]) { if (!g1) await a.ev('into', { sel: x[1], text: x[2] || undefined, block: 'nearest' }); await sleep(AUTO ? 0 : 700); }
+  else if (typeof x[5] === 'string') { if (!g1) { if (x[7]) await x[7](a); await a.click(x[1], x[2] || undefined); await sleep(350); } if (!a.dead()) setTimeout(() => go(x[5])); }
+  else { if (!g1) USED = 'x'; else USED = 'g'; await x[5](a); await sleep(400); await a.ev('hide'); }
+  if (!a.dead()) { el.classList.remove('now'); d.classList.remove('run'); }
 }
-function stopAuto() { if (!AUTO) return; AUTO = null; ++GEN; $('play').hidden = true; full(false); demo.classList.remove('run'); document.querySelectorAll('.act.now').forEach(x => x.classList.remove('now')); fit(true); }
-function full(on) { document.body.classList.toggle('full', on); const t = on ? '離開全視窗' : '全視窗'; $('bF').title = t; $('bF').setAttribute('aria-label', t); try { if (on && stage.requestFullscreen && !document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {}); else if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => {}); } catch (e) {} requestAnimationFrame(() => fit(false)); }
-document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && document.body.classList.contains('full')) full(false); });
-$('oP').onclick = startAuto; $('bP').onclick = () => { AUTO.paused = !AUTO.paused; pbtn(); }; $('bN').onclick = () => { AUTO.skip = true; AUTO.paused = false; pbtn(); }; $('bX').onclick = stopAuto; $('bF').onclick = () => full(!document.body.classList.contains('full'));
-$('rate').onchange = e => { RATE = +e.target.value; try { localStorage.setItem('demoSpeed', RATE); } catch (x) {} }; try { const v = localStorage.getItem('demoSpeed'); if ([...$('rate').options].some(o => o.value === v)) { $('rate').value = v; RATE = +v; } } catch (e) {}
-addEventListener('keydown', e => { if (e.key === 'Escape' && !$('sD').open) { if (document.body.classList.contains('full')) full(false); else if (AUTO) stopAuto(); else if (SEL) go(''); } });
-// ---------- 試算表：看展示版目前的內容 ----------
-const SH = { 資料總表: '所有評核資料，由網頁「上傳資料」寫入。最多列出前 15 筆。', 帳號: '每個學院一個帳號。密碼加密保存。', 設定: '網站標題、主色、登入頁說明等。改「內容」欄，網站就跟著變。', 公告: '一列一則公告。勾「啟用」就上架，可指定學院與上下架日期。', 輪播: '登入頁的輪播圖。', 學期日期: '決定現在是哪個學期。', 學院對照: '學院改名後，舊名稱要算到哪個學院。', 系所對照: '用系所決定歸屬學院。', 課程銜接: '換代碼的新舊課程，在網頁「建立對照」後自動寫入。', 對照排除: '確認不是同一門的組合，自動寫入。', 教師變動確認: '換老師後的處理結果，自動寫入。', 課程停開: '設定停開後，自動寫入。' };
-const YES = { 公告: [1, 9], 輪播: [1] }, SETK = ['網站標題', '副標題', '主色', '登入頁說明', '登入後歡迎訊息', '頁尾文字'], OPT = { 類型: ['一般', '重要'], 顯示位置: ['登入頁', '登入後', '皆可'] };
+// ---------- 自動展示 ----------
+const nap = async (my, ms) => { let t = 0; while (AUTO === my && t < ms) { await sleep(50); if (!my.p) t += 50 * rate(); } };
+async function auto() {
+  const my = AUTO = { p: false }; document.body.classList.add('auto'); $('au').textContent = '停止'; $('pz').hidden = $('rate').hidden = false; $('pz').textContent = '暫停';
+  for (const f of F.slice(Math.max(0, F.findIndex(x => x.id === SEL)))) {
+    go(f.id); for (let i = 0; i < 300 && !LIVE && AUTO === my; i++) await sleep(60); await nap(my, 900);
+    for (const i of f.notes.map((n, i) => i).sort((x, y) => (typeof f.notes[x][5] === 'function') - (typeof f.notes[y][5] === 'function'))) { if (AUTO !== my) return; if (typeof f.notes[i][5] === 'string') { const e = $('ns').children[i]; e.classList.add('now'); if (nar()) e.scrollIntoView({ block: 'nearest' }); await nap(my, 1500); e.classList.remove('now'); } else { await job(a => run(a, f.id, i)); if (AUTO !== my) return; const e = $('ns').children[i]; e && e.classList.add('now'); await nap(my, 1500); e && e.classList.remove('now'); } }
+  }
+  if (AUTO === my) { stop(); go(''); }
+}
+function stop() { if (!AUTO) return; AUTO = null; document.body.classList.remove('auto'); $('au').textContent = '自動展示'; $('pz').hidden = $('rate').hidden = true; d.classList.remove('run'); }
+$('au').onclick = () => AUTO ? stop() : auto(); $('pz').onclick = () => { AUTO.p = !AUTO.p; $('pz').textContent = AUTO.p ? '繼續' : '暫停'; };
+// ---------- 試算表 ----------
+const TABS = ['設定', '公告', '輪播', '學期日期', '帳號', '資料總表', '學院對照', '系所對照', '課程銜接', '教師變動確認', '課程停開'], YES = { 公告: [1, 9], 輪播: [1] }, SETK = ['網站標題', '副標題', '主色', '登入頁說明', '登入後歡迎訊息', '頁尾文字'], OPT = { 類型: ['一般', '重要'], 顯示位置: ['登入頁', '登入後', '皆可'] }; let TAB = '';
 const can = (n, r, c, key) => r >= 2 && r <= 30 && (n === '設定' ? c === 2 && SETK.includes(key) : n === '公告' ? c <= 9 : n === '輪播' ? [1, 2, 4, 5, 7, 8].includes(c) : false);
-let EDITED = false;
 function cell(n, i, j, s, row, head) {
-  if (!can(n, i + 1, j + 1, row[0])) return `<td title="${s}">${s}</td>`; const at = `data-r="${i + 1}" data-c2="${j + 1}" aria-label="${esc(n === '設定' ? row[0] : head[j] + '，第 ' + (i + 1) + ' 列')}"`, L = (YES[n] || []).includes(j + 1) ? ['是', '否'] : OPT[head[j]];
+  if (!can(n, i + 1, j + 1, row[0])) return `<td title="${s}">${s}</td>`; const at = `data-r="${i + 1}" data-c="${j + 1}" aria-label="${esc(n === '設定' ? row[0] : head[j] + '，第 ' + (i + 1) + ' 列')}"`, L = (YES[n] || []).includes(j + 1) ? ['是', '否'] : OPT[head[j]];
   return L ? `<td><select ${at}>${(L.includes(s) ? L : ['', ...L]).map(x => `<option${x === s ? ' selected' : ''}>${x}</option>`).join('')}</select></td>` : `<td class="${/內容|說明/.test(head[j]) ? 'lg' : ''}"><input ${at} value="${s}" autocomplete="off"></td>`;
 }
 async function sheet(n) {
-  $('sTip').textContent = SH[n] + (n === '設定' || n === '公告' || n === '輪播' ? '黃色的格子可以改，關閉後就能看到網站跟著變。' : ''); $('sT').innerHTML = Object.keys(SH).map(k => `<button role="tab" data-t="${k}" aria-selected="${k === n}"${WROTE.has(k) ? ' class="w"' : ''}>${k}</button>`).join(''); $('sT').querySelector('[aria-selected=true]').scrollIntoView({ block: 'nearest', inline: 'nearest' });
-  await load(); let d; for (let i = 0; i < 40 && !d; i++) { d = await send('sheet', n); if (!d) await sleep(100); } const R = d && d.rows || []; if (n === '公告' && R.length) R.push([]);
-  $('sG').innerHTML = R.length ? `<table>${R.map((r, i) => `<tr>${Array.from({ length: Math.max(...R.map(x => x.length)) }, (_, j) => { const v = r[j] == null ? '' : r[j], s = esc(v === true ? '是' : v === false ? '否' : /^\d{4}-\d\d-\d\dT/.test(v) ? v.slice(0, 10) : v); return i ? cell(n, i, j, s, r, R[0]) : `<th>${s}</th>`; }).join('')}</tr>`).join('')}</table>` : '<p style="padding:20px">目前沒有資料。在網頁上操作後才會寫入。</p>';
+  TAB = n; $('sT').innerHTML = TABS.map(k => `<button role="tab" data-t="${k}" aria-selected="${k === n}">${k}</button>`).join(''); const q = await send('sheet', n), L = q && q.rows || []; if (TAB !== n) return; if (n === '公告' && L.length) L.push([]);
+  $('sG').innerHTML = L.length ? `<table>${L.map((r, i) => `<tr>${Array.from({ length: Math.max(...L.map(x => x.length)) }, (_, j) => { const v = r[j] == null ? '' : r[j], t = esc(v === true ? '是' : v === false ? '否' : /^\d{4}-\d\d-\d\dT/.test(v) ? v.slice(0, 10) : v); return i ? cell(n, i, j, t, r, L[0]) : `<th>${t}</th>`; }).join('')}</tr>`).join('')}</table>` : '<p style="padding:20px">目前沒有資料。在網頁上操作後才會寫入。</p>'; $('sG').scrollTop = $('sG').scrollLeft = 0;
 }
-$('oS').onclick = () => { if (AUTO && !AUTO.paused) { AUTO.paused = true; pbtn(); } $('sD').showModal(); sheet(SEL === 's' ? '設定' : '資料總表'); }; $('sG').addEventListener('change', async e => { const c = e.target.closest('[data-r]'); if (!c) return; const n = $('sT').querySelector('[aria-selected=true]').dataset.t, v = c.value; EDITED = true; await send('put', { sheet: n, r: +c.dataset.r, c: +c.dataset.c2, v: v === '是' ? true : v === '否' ? false : v }); });
-$('sD').addEventListener('close', async () => { if (!EDITED) return; EDITED = false; await send('refresh'); go('s'); });
-$('sX').onclick = () => $('sD').close(); $('sD').onclick = e => { if (e.target === $('sD')) $('sD').close(); };
-$('sT').onclick = e => { const b = e.target.closest('[data-t]'); if (b) sheet(b.dataset.t); };
-const start = () => { const h = location.hash.slice(1); if (BY[h]) go(h); else { panel(); fit(false); } };
-addEventListener('hashchange', start); start(); setTimeout(load, 600);
+const save = e => { USED = 'g'; const v = e.value; return send('put', { sheet: TAB, r: +e.dataset.r, c: +e.dataset.c, v: v === '是' ? true : v === '否' ? false : v }); };
+$('sG').addEventListener('change', e => { if (e.target.dataset.r) save(e.target); }); $('sT').onclick = e => { const b = e.target.closest('[data-t]'); if (b) sheet(b.dataset.t); };
+// ---------- 點擊 ----------
+document.addEventListener('click', e => {
+  const c = e.target.closest('[data-s]'); if (c && mv < 7) return go('', c.dataset.s);
+  const b = e.target.closest('.f'); if (b && mv < 7 && !SEL) return go(b.dataset.f);
+  const n = e.target.closest('.n'); if (n) { stop(); const id = SEL, i = +n.dataset.n; job(a => run(a, id, i)); }
+});
+const ORD = SC.flatMap(c => c.f), step = k => { stop(); go(ORD[(ORD.indexOf(SEL) + k + ORD.length) % ORD.length]); };
+$('bk').onclick = () => { stop(); go('', nar() ? undefined : ''); }; $('pv').onclick = () => step(-1); $('nx').onclick = () => step(1); addEventListener('keydown', e => { if (e.key !== 'Escape') return; stop(); if (SEL || SEC) go(''); });
+const OLD = { q: 's2', n: 's4', u: 'u1', l: 'l1', t: 't1', e: 'a2', a: 'a4', s: 'g1' }, start = () => { const h = location.hash.slice(1), id = BY[h] ? h : OLD[h]; if (id) go(id); else go(''); };
+if (SHOT) { document.body.classList.add('shot'); go(SHOT); } else { addEventListener('hashchange', start); start(); }
 }
 </script></body></html>
