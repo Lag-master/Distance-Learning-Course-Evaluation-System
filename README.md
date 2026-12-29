@@ -6,12 +6,15 @@
 
 - **不用架伺服器、不用付費**：一個免費的 Google 帳號就能架起來，資料存在你自己的 Google 雲端硬碟。
 - **不用寫程式**：照下面步驟複製貼上，約 20～30 分鐘完成。
-- **線上互動展示**：<https://lag-master.github.io/Distance-Learning-Course-Evaluation-System/>
+- **系統介紹**：<https://lag-master.github.io/Distance-Learning-Course-Evaluation-System/>
+- **結構與功能**：<https://lag-master.github.io/Distance-Learning-Course-Evaluation-System/structure.html>
+  每項功能怎麼用、要注意什麼，以及資料存在哪個工作表。
+- **安裝教學**：<https://lag-master.github.io/Distance-Learning-Course-Evaluation-System/install.html>
+  一步一張實際畫面，並圈出要按的位置。後半段說明每個功能的操作步驟。
+- **操作展示**：<https://lag-master.github.io/Distance-Learning-Course-Evaluation-System/play.html>
   不用安裝就能看到所有畫面，每個功能都可以直接操作（資料皆為虛構）。
-- **安裝課程**：<https://lag-master.github.io/Distance-Learning-Course-Evaluation-System/install-guide/>
-  一步一張實際安裝畫面，並圈出要按的位置。後半段說明每個功能的用法和注意事項。
 
-![登入頁](img/s1.jpg)
+![登入頁](img/play/s1.webp)
 
 ---
 
@@ -45,13 +48,13 @@ flowchart LR
 | **伺服器程式** | 放在 Google 上執行的程式（Google Apps Script，簡稱 GAS）。負責確認登入的是誰、只給他看該看的資料、做計算。 |
 | **Google 試算表** | 當作資料庫用。帳號、評核資料、公告、設定，各存在一張工作表裡。這份試算表稱為「**控制檔**」，只有你看得到。 |
 
-> 想看每個功能怎麼操作，可以打開[互動展示](https://lag-master.github.io/Distance-Learning-Course-Evaluation-System/)，按「自動展示」。
+> 想看每個功能怎麼操作，可以打開[操作展示](https://lag-master.github.io/Distance-Learning-Course-Evaluation-System/play.html)，按「自動展示」。
 
 ---
 
 ## 2. 從零安裝
 
-> 想對照實際畫面一步一步做，請看[安裝課程](https://lag-master.github.io/Distance-Learning-Course-Evaluation-System/install-guide/)。下面是文字版。
+> 想對照實際畫面一步一步做，請看[安裝教學](https://lag-master.github.io/Distance-Learning-Course-Evaluation-System/install.html)。下面是文字版。
 
 ### 準備
 
@@ -167,7 +170,7 @@ flowchart LR
 
 ### 在試算表裡改（不用碰程式）
 
-> 想先試試看？打開[互動展示](https://lag-master.github.io/Distance-Learning-Course-Evaluation-System/)，按上方的「**網站設定**」，改一格就能看到網站跟著變。
+> 想先試試看？打開[操作展示](https://lag-master.github.io/Distance-Learning-Course-Evaluation-System/play.html)，按上方的「**網站設定**」，改一格就能看到網站跟著變。
 
 | 想改的東西 | 到哪裡改 |
 |---|---|
@@ -204,18 +207,18 @@ flowchart LR
 
 | 畫面 | 說明 |
 |---|---|
-| ![查詢結果](img/s2.jpg) | **查詢結果**：登入後直接看到自己學院的所有評核結果，可依學年、學期、結果、關鍵字篩選，並匯出 CSV。 |
-| ![歷史紀錄](img/s3.jpg) | **歷史紀錄**：點課程看它歷年的評核結果與審查意見。 |
-| ![公告](img/s4.jpg) | **公告**：管理員發布的公告，未讀的會標示出來。 |
+| ![查詢結果](img/play/s2.webp) | **查詢結果**：登入後直接看到自己學院的所有評核結果，可依學年、學期、結果、關鍵字篩選，並匯出 CSV。 |
+| ![歷史紀錄](img/play/s3.webp) | **歷史紀錄**：點課名旁邊的小三角形，看歷年的評核結果與審查意見。 |
+| ![公告](img/play/s4.webp) | **公告**：管理員發布的公告，未讀的會標示出來。 |
 
 ### 管理員
 
 | 畫面 | 說明 |
 |---|---|
-| ![管理員查詢](img/a1.jpg) | **查詢與編輯**：看全部學院的資料，點「編輯」直接修改。存檔後 20 秒內可以按「復原」。 |
-| ![上傳資料](img/u2.jpg) | **上傳資料**：選 Excel →「檢查」→ 看檢查報告 →「確認匯入」。重複上傳同一份資料不會重複。 |
-| ![優良獎勵](img/a4.jpg) | **優良獎勵**：自動算出本學期符合申請條件的課程，以及下學期的預估名單。 |
-| ![課程對照](img/l1.jpg) | **課程對照**：課程換了代碼時，系統會建議新舊代碼的對照；確認後免評延續與獎勵資格就能接續計算。 |
+| ![管理員查詢](img/play/a1.webp) | **查詢與編輯**：看全部學院的資料，點鉛筆圖示直接修改。存檔後 20 秒內可以按「復原」。 |
+| ![上傳資料](img/play/u2.webp) | **上傳資料**：選 Excel →「檢查」→ 看檢查報告 →「確認匯入」。重複上傳同一份資料不會重複。 |
+| ![優良獎勵](img/play/a4.webp) | **優良獎勵**：自動算出本學期符合申請條件的課程，以及下學期的預估名單。 |
+| ![課程對照](img/play/l1.webp) | **課程對照**：課程換了代碼時，系統會建議新舊代碼的對照；確認後免評延續與獎勵資格就能接續計算。 |
 
 ### 每學期例行工作
 
@@ -315,6 +318,8 @@ flowchart LR
 | `install/template.xlsx` | 上傳用的空白範本（含填寫說明） |
 | `install/Code.gs` | **安裝用**：伺服器程式（最上方是學校設定區） |
 | `install/index.html` | **安裝用**：網頁畫面 |
-| `install-guide/` | 安裝課程（逐步畫面） |
-| `index.html` 與其他檔案 | 線上互動展示（在瀏覽器裡模擬整個系統，資料皆為虛構） |
+| `index.html` | 系統介紹 |
+| `structure.html` | 結構與功能 |
+| `install.html` | 安裝教學（逐步畫面，圖片在 `guide/`） |
+| `play.html` 與 `demo.html` 等檔案 | 操作展示（在瀏覽器裡模擬整個系統，資料皆為虛構） |
 | `img/` | 畫面截圖 |

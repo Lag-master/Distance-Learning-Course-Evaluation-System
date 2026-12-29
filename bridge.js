@@ -34,6 +34,7 @@
     return v || 'q';
   };
   const post = m => { try { if (window.parent !== window) window.parent.postMessage(Object.assign({ type: 'gasflow' }, m), '*'); } catch (e) {} };
+  post({ phase: 'boot' });   // 告訴導覽頁這是新的一頁,上一頁沒回應完的呼叫不用再等
   let seq = 0;
   function mk(ok, ng) {
     return new Proxy({}, { get(_, fn) {
@@ -89,7 +90,7 @@
   document.addEventListener('DOMContentLoaded', () => {
     const inp = document.getElementById('files');
     if (inp) {
-      inp.insertAdjacentHTML('afterend', '<button type="button" id="sampleBtn" class="ghost" onclick="__useSample()">📄 使用示範評核表</button><span id="sampleName" class="mu" style="font-size:13px"></span>');
+      inp.insertAdjacentHTML('afterend', '<button type="button" id="sampleBtn" class="ghost" onclick="__useSample()">📄 使用示範評核表</button><span id="sampleName" class="mu" style="font-size:14px"></span>');
       inp.style.display = 'none';
     }
     // 展示版:不提供下載
