@@ -1037,7 +1037,7 @@ function rerouteAll() {
     return [c];
   });
   sh.getRange(2, COL.college + 1, n, 1).setValues(col);
-  ui.alert('已重新計算:' + changed + ' 筆歸屬有變動;仍無法歸屬的有 ' + un + ' 筆。\n(提醒:手動改過「歸屬學院」欄的資料會被覆蓋)');
+  ui.alert('已重新計算:' + changed + ' 筆歸屬有變動;仍無法歸屬的有 ' + un + ' 筆。\n(在網頁「編輯」指定過的歸屬學院會保留;直接在資料總表改的會重新計算)');
 }
 
 function deleteTerm() {
@@ -2403,7 +2403,7 @@ function slides_() {
 
 /** 未登入即可呼叫:只回傳白名單內的外觀設定與「登入頁」公告 */
 /** 程式版本:必須與 index.html 的 WEB_VERSION 相同;不同時網頁會顯示紅字警告(代表 Code.gs 或 index 其中一個沒更新) */
-const APP_VERSION = 'ver41';   // 程式版本:每次更新程式加 1(ver1、ver2…);index.html 的 WEB_VERSION 必須相同
+const APP_VERSION = 'ver42';   // 程式版本:每次更新程式加 1(ver1、ver2…);index.html 的 WEB_VERSION 必須相同
 /* ============ 版本顯示:版本_{部署版本}_{記錄時間} ============
  * 例:版本_27_2026/10/27 16:55。(程式版本 APP_VERSION 不顯示,只用來檢查 Code.gs 與 index 是否同一版)
  * 部署版本由管理員在每次部署後,用選單「記錄部署版本」輸入 Apps Script「管理部署作業」顯示的版本號(例如 27 版 → 27);

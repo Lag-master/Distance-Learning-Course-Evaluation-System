@@ -185,6 +185,14 @@ tr.rin{animation:rowIn .38s cubic-bezier(.2,.7,.3,1) both}
 .hdlg tr.me td{background:color-mix(in srgb,var(--ac) 9%,transparent)}.hdlg tr.me td:first-child{box-shadow:inset 3px 0 0 var(--ac)}
 .hdlg .sm2{display:block;color:var(--mu);font-size:14px;margin-top:2px}.hdlg .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 @media(max-width:720px){#hDlg{padding:0;align-items:flex-end}#hDlg .hdlg{width:100%;height:100%;max-height:100%;border-radius:0}#hDlg .tw{max-height:none}}
+/* 手機與直放平板:課程歷史紀錄改成一筆一張,不用左右滑 ①學年學期・代碼+評核結果 ②課名、系所 ③學院・校評量・填答率+編輯 ④備註與審查意見 */
+@media(max-width:860px){#hDlg .tw{overflow:visible;border:0;border-radius:0}#hDlg table,#hDlg tbody{display:block}#hDlg tr.hd{display:none}
+#hDlg tr{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:10px 12px;margin-bottom:10px;border:1px solid var(--bd);border-radius:8px}
+#hDlg td{display:block;padding:0;border:0;font-size:16px;min-width:0;white-space:normal}#hDlg td:empty{display:none}
+#hDlg .h-t{order:1;font-weight:600}#hDlg .h-t .sm2{display:inline;font-weight:400;margin-left:6px}#hDlg .h-c{order:2;color:var(--mu)}#hDlg .h-g{order:3;margin-left:auto;font-size:18px;text-align:right}
+#hDlg .h-n{order:4;flex:1 1 100%}#hDlg .h-l,#hDlg .h-s,#hDlg .h-r{order:5;font-size:14px}#hDlg .h-s::before,#hDlg .h-r::before{content:attr(data-label)' ';color:var(--mu)}
+#hDlg .h-e{order:6;margin-left:auto}#hDlg .h-m{order:7;flex:1 1 100%;padding-top:6px;border-top:1px dashed var(--bd)}#hDlg .h-m .sm2{font-size:16px;color:inherit}
+#hDlg tr.me{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 9%,transparent);box-shadow:inset 3px 0 0 var(--ac)}#hDlg tr.me td{background:none;box-shadow:none}}
 tr.hrow>td{background:var(--bg);padding:6px 10px 10px}
 .hbox{overflow-x:auto}.htb{font-size:14px;width:auto;min-width:min(620px,100%)}.htb th,.htb td{padding:4px 10px;border-bottom:1px solid var(--bd);white-space:nowrap}
 .htb tr.hq td{background:color-mix(in srgb,var(--gold) 16%,transparent)}.htb tr.hx td{color:var(--mu)}.htb tr.hp td{color:var(--mu);font-style:italic}
@@ -596,7 +604,7 @@ body{text-wrap:pretty}.wb{word-break:keep-all;overflow-wrap:break-word}.wb .pt{d
 <button id="toTop" class="totop" type="button" onclick="toTop()" aria-label="回到最上面" title="回到最上面"><span class="rk" aria-hidden="true">🚀</span><span class="fl" aria-hidden="true"></span><span class="tt">TOP</span></button>
 </main>
 <script>
-const WEB_VERSION='ver41';
+const WEB_VERSION='ver42';
 /* ===== 效能與穩定性 =====
  * 1. 查詢結果分頁顯示(每頁 150 筆),避免上千列一次塞進畫面造成卡頓;匯出 CSV 為查詢結果的全部列(伺服器最多回傳 2000 筆,超過會提示)。
  * 2. A+ / 通過認證 / 煙火等動畫只在該列捲動到畫面上時才播放。
@@ -1171,11 +1179,11 @@ function renderHist(h){const adm=!!(cur&&cur.keys),tl=(y,t)=>y+'-'+t;
  $('hTitle').textContent=h.name+'・'+h.teacher;
  $('hMeta').innerHTML='共 '+h.items.length+' 筆(同代碼、已銜接代碼,以及課名與授課教師相同的紀錄;新到舊)'+
   ((h.stops.length||h.links.length)?'<div class="meta">'+h.stops.map(x=>`<span class="stp">⏸ ${esc(x)}</span>`).join('')+h.links.map(x=>`<span class="chip">🔗 ${esc(x)}</span>`).join('')+'</div>':'');
- $('hBody').innerHTML='<div id="hErr" class="err"></div><div class="tw"><table><tr><th>學年-學期</th><th>課程代碼</th><th>課程名稱/開課系所</th>'+(adm?'<th>學院</th>':'')+'<th class="c">評核結果</th><th class="c">校評量</th><th class="c">填答率</th><th>備註/審查意見</th>'+(adm?'<th></th>':'')+'</tr>'+
-  h.items.map(x=>`<tr${x.self?' class="me"':''}><td style="white-space:nowrap">${esc(tl(x.y,x.t))}${x.self?'<span class="sm2">目前這筆</span>':''}</td><td style="white-space:nowrap">${esc(x.code)}</td><td>${nb(x.name)}<span class="sm2">${nb(x.dept)}${x.teacher!==h.teacher?'・<wbr>'+tn(x.teacher):''}</span></td>`+
-   (adm?`<td>${esc(x.college||'—')}</td>`:'')+`<td class="c">${gradeHtml(x.result)}</td><td class="c">${esc(x.score)}</td><td class="c">${esc(x.rate)}</td>`+
-   `<td>${x.rnote?esc(x.rnote):''}${x.span?`<span class="sm2">↳ ${esc(x.span)}</span>`:''}${x.comment?`<span class="sm2">${wb(x.comment)}</span>`:''}</td>`+
-   (adm?`<td>${x.key?`<button class="ghost sm" onclick="editKey(${esc(JSON.stringify(String(x.key)))})">編輯</button>`:''}</td>`:'')+'</tr>').join('')+'</table></div>'}
+ $('hBody').innerHTML='<div id="hErr" class="err"></div><div class="tw"><table><tr class="hd"><th>學年-學期</th><th>課程代碼</th><th>課程名稱/開課系所</th>'+(adm?'<th>學院</th>':'')+'<th class="c">評核結果</th><th class="c">校評量</th><th class="c">填答率</th><th>備註/審查意見</th>'+(adm?'<th></th>':'')+'</tr>'+
+  h.items.map(x=>`<tr${x.self?' class="me"':''}><td class="h-t" style="white-space:nowrap">${esc(tl(x.y,x.t))}${x.self?'<span class="sm2">目前這筆</span>':''}</td><td class="h-c" style="white-space:nowrap">${esc(x.code)}</td><td class="h-n">${nb(x.name)}<span class="sm2">${nb(x.dept)}${x.teacher!==h.teacher?'・<wbr>'+tn(x.teacher):''}</span></td>`+
+   (adm?`<td class="h-l">${esc(x.college||'—')}</td>`:'')+`<td class="c h-g">${gradeHtml(x.result)}</td><td class="c h-s" data-label="校評量">${esc(x.score)}</td><td class="c h-r" data-label="填答率">${esc(x.rate)}</td>`+
+   `<td class="h-m">${x.rnote?esc(x.rnote):''}${x.span?`<span class="sm2">↳ ${esc(x.span)}</span>`:''}${x.comment?`<span class="sm2">${wb(x.comment)}</span>`:''}</td>`+
+   (adm?`<td class="h-e">${x.key?`<button class="ghost sm" onclick="editKey(${esc(JSON.stringify(String(x.key)))})">編輯</button>`:''}</td>`:'')+'</tr>').join('')+'</table></div>'}
 function closeHist(keep){if($('hDlg').style.display!=='flex')return;$('hDlg').style.display='none';const f=HIST&&HIST.from;HIST=null;if(!keep&&f&&f.focus&&document.body.contains(f))try{f.focus()}catch(e){}}
 /* ===== 課程對照頁 ===== */
 let LKD=null,LKP={old:null,nw:null};
