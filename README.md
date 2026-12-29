@@ -168,7 +168,7 @@ flowchart LR
 
 ### 在試算表裡改（不用碰程式）
 
-> 每一項怎麼改，可以看[安裝教學第 15 章](https://lag-master.github.io/Distance-Learning-Course-Evaluation-System/install.html#15-1)，有實際畫面。
+> 每一項怎麼改，可以看[安裝教學第 15 集](https://lag-master.github.io/Distance-Learning-Course-Evaluation-System/install.html#15-1)，有實際畫面。
 
 | 想改的東西 | 到哪裡改 |
 |---|---|
@@ -318,6 +318,6 @@ flowchart LR
 | `install/index.html` | **安裝用**：網頁畫面 |
 | `index.html` | 系統介紹 |
 | `structure.html` | 結構與功能 |
-| `install.html` | 安裝教學（逐步畫面，圖片在 `guide/`） |
+| `install.html` | 安裝教學（共 16 集，圖片在 `guide/`） |
 | `play.html` | 舊的操作展示網址，會轉到結構與功能 |
 | `img/` | 畫面截圖 |
