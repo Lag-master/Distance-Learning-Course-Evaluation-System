@@ -55,6 +55,7 @@ const TERM_ORDER = { '1':1, '2':2, '暑1':3, '暑2':4 };
 const MAX_FAILS = 5;
 const LOCK_SECONDS = 900;
 const SESSION_SECONDS = 6 * 3600;
+const IDLE_SECONDS = 3600 + 600;   // 學院帳號沒有操作時,登入保留的時間(網頁在 1 小時就會先登出)
 const MAX_ROWS = 2000;
 
 /* ============ 管理員選單(在控制檔使用) ============ */
@@ -215,12 +216,13 @@ function setPasswordForSelectedRow() {
   const r = sh.getActiveRange().getRow();
   if (r < 2 || sh.getSheetName() !== ACCOUNT_SHEET) { ui.alert('請在「帳號」表中先點選某一列'); return; }
   if (!String(sh.getRange(r, 2).getValue()).trim()) { ui.alert('請先在 B 欄填寫此列的帳號'); return; }
-  const pw = prompt_('設定「' + sh.getRange(r, 1).getValue() + '」的密碼(至少 8 碼)');
+  const pw = prompt_('設定「' + sh.getRange(r, 1).getValue() + '」的密碼(至少 ' + PW_MIN + ' 碼,可以全部用數字)');
   if (pw === null) return;
-  if (pw.length < 8) { ui.alert('密碼至少 8 碼'); return; }
+  if (pw.length < PW_MIN) { ui.alert('密碼至少 ' + PW_MIN + ' 碼'); return; }
   const salt = Utilities.getUuid();
   sh.getRange(r, 3).setValue(hash_(salt, pw));
   sh.getRange(r, 4).setValue(salt);
+  unlock_(String(sh.getRange(r, 2).getValue()).trim());   // 重設密碼時一起解除鎖定
   ui.alert('已設定。密碼只存雜湊值,之後無法查看,只能重設;請自行把帳密交給對方。');
 }
 
@@ -1079,22 +1081,24 @@ function keyOf_(prefix, s) {
   return prefix + hash_('k', String(s).toLowerCase());
 }
 
+const LOCK_MSG = '錯誤次數過多,這個帳號已暫時鎖定。請 15 分鐘後再試,或請管理員重設密碼';
 function login(username, password) {
-  username = String(username || '').trim();
+  username = nfkc_(String(username || '')).trim();
   password = String(password || '');
   const cache = CacheService.getScriptCache();
   const failKey = keyOf_('fail_', username);
   const fails = Number(cache.get(failKey) || 0);
-  if (fails >= MAX_FAILS) return { ok: false, msg: '錯誤次數過多,已暫時鎖定,請 15 分鐘後再試' };
+  if (fails >= MAX_FAILS) return { ok: false, msg: LOCK_MSG };
 
-  const rows = accountSheet_().getDataRange().getValues().slice(1);
-  const acc = username && rows.find(x => String(x[1]).trim() === username && x[2]);
-  if (acc && hash_(String(acc[3]), password) === acc[2]) {
+  const all0 = accountSheet_().getDataRange().getValues(), sc = all0[0].map(x => String(x).trim()).indexOf(ACC_STATE);
+  const open = all0.slice(1).filter(x => String(x[1]).trim() && x[2] && !(sc >= 0 && String(x[sc]).trim() === ACC_OFF)), low = x => nfkc_(String(x[1])).trim().toLowerCase();
+  const acc = username && (open.find(x => String(x[1]).trim() === username) || open.find(x => low(x) === username.toLowerCase()));
+  if (acc && (hash_(String(acc[3]), password) === acc[2] || (nfkc_(password) !== password && hash_(String(acc[3]), nfkc_(password)) === acc[2]))) {
     cache.remove(failKey);
     const college = String(acc[0]).trim();
     const admin = college === ADMIN_ROLE;
     const token = Utilities.getUuid() + Utilities.getUuid();
-    cache.put('tok_' + token, JSON.stringify({ college: college, admin: admin, at: Date.now() }), SESSION_SECONDS);
+    cache.put('tok_' + token, JSON.stringify({ college: college, admin: admin, at: Date.now(), u: String(acc[1]).trim().toLowerCase(), in: Date.now() }), admin ? SESSION_SECONDS : IDLE_SECONDS);
     return { ok: true, token: token, college: college, admin: admin };
   }
   cache.put(failKey, String(fails + 1), LOCK_SECONDS);
@@ -1102,9 +1106,12 @@ function login(username, password) {
   let all = 0;
   try { all = Number(cache.get('fail_all') || 0) + 1; cache.put('fail_all', String(all), LOCK_SECONDS); } catch (e) {}
   Utilities.sleep(all > 30 ? 3000 : 800);
-  return { ok: false, msg: '帳號或密碼錯誤' };
+  const left = MAX_FAILS - fails - 1;
+  return { ok: false, msg: left <= 0 ? LOCK_MSG : '帳號或密碼錯誤' + (left <= 2 ? '。再錯 ' + left + ' 次,這個帳號會鎖定 15 分鐘' : '') };
 }
 
+/** 網頁還在使用時,定時延長登入 */
+function keepAlive(token) { session_(token); return true; }
 function logout(token) {
   CacheService.getScriptCache().remove('tok_' + token);
 }
@@ -1113,8 +1120,9 @@ function session_(token) {
   const c = CacheService.getScriptCache(), v = token && c.get('tok_' + token);
   if (!v) throw new Error('登入已逾時,請重新登入');
   const o = JSON.parse(v), now = Date.now();
+  if (!o.admin && o.u && (kicked_()[o.u] || 0) >= o.in) { c.remove('tok_' + token); throw new Error('帳號設定已變更,請重新登入'); }   // 帳號被停用或改了密碼
   // 持續使用就自動延長登入(每 30 分鐘最多更新一次),避免編輯到一半被登出
-  if (!o.at || now - o.at > 1800000) { o.at = now; try { c.put('tok_' + token, JSON.stringify(o), SESSION_SECONDS); } catch (e) {} }
+  if (!o.at || now - o.at > (o.admin ? 1800000 : 300000)) { o.at = now; try { c.put('tok_' + token, JSON.stringify(o), o.admin ? SESSION_SECONDS : IDLE_SECONDS); } catch (e) {} }
   return o;
 }
 
@@ -1215,6 +1223,26 @@ function queryData(token, f) {
   const s = session_(token), ct = currentTerm_();
   return cached_(['q', s.admin ? '#admin' : s.college, ct.y + '-' + ct.t, JSON.stringify(f || {})], () => queryDataRaw_(token, f));
 }
+/** 一筆資料是否符合所有關鍵字(words 已轉成半形小寫) */
+function hit_(r, words, more) {
+  const s = i => nfkc_(String(r[i] === null || r[i] === undefined ? '' : r[i])).trim().toLowerCase();
+  const text = [s(COL.code), s(COL.name), s(COL.dept), s(COL.teacher), nfkc_(String(more || '')).toLowerCase()];
+  const y = s(COL.year), t = s(COL.term), res = s(COL.result), note = s(COL.rnote), mode = s(COL.mode);
+  return words.every(w => {
+    if (text.some(c => c.indexOf(w) >= 0)) return true;
+    let m = w.match(/^(\d{2,3})(?:-|學年度?第?)(1|2|暑1|暑2)(?:學期)?$/);
+    if (m) return y === m[1] && t === m[2];
+    m = w.match(/^(\d{2,3})(?:學年度?)?$/);
+    if (m) return y === m[1];
+    m = w.match(/^第?(1|2)學期$/);
+    if (m) return t === m[1];
+    if (w === '尚無結果') return res === '';
+    if (w === res || w === mode) return true;
+    if (w.length > 1 && /[\u4e00-\u9fff]/.test(w) && (res + ' ' + note).indexOf(w) >= 0) return true;
+    const p = w.replace(/(老師|教授|講師)$/, '');
+    return p !== w && p.length > 1 && s(COL.teacher).indexOf(p) >= 0;
+  });
+}
 function queryDataRaw_(token, f) {
   const s = session_(token);
   f = f || {};
@@ -1248,14 +1276,14 @@ function queryDataRaw_(token, f) {
   if (s.admin) opts.college = Array.from(new Set(all.map(r => r[COL.college]))).sort((a, b) => cOrd(a) - cOrd(b) || a.localeCompare(b));
 
   const has = (a, v) => { a = [].concat(a == null || a === '' ? [] : a).map(String); return a.length === 0 || a.indexOf(v) >= 0; };
-  const words = String(f.q || '').trim().split(/\s+/).filter(Boolean).map(w => w.toLowerCase());
+  const words = nfkc_(String(f.q || '')).trim().split(/\s+/).filter(Boolean).map(w => w.toLowerCase());
   const rows = all.filter(r =>
     (!s.admin || has(f.college, r[COL.college])) &&
     has(f.year, r[COL.year]) && has(f.term, r[COL.term]) && has(f.mode, disp(r, COL.mode)) &&
     has(f.dept, disp(r, COL.dept)) && has(f.result, disp(r, COL.result)) &&
     (!f.hasComment || r[COL.comment] !== '') &&
     (!f.hideFuture || !r._future) &&
-    words.every(w => [r[COL.code], r[COL.name], r[COL.dept], r[COL.teacher], r[COL.comment]].some(c => c.toLowerCase().indexOf(w) >= 0)));
+    (!words.length || hit_(r, words, r[COL.comment])));
   rows.sort((a, b) => (b[COL.year] - a[COL.year]) || byOrder(a[COL.term], b[COL.term]) ||
                       cOrd(a[COL.college]) - cOrd(b[COL.college]) || a[COL.code].localeCompare(b[COL.code]) || seqOf_(a) - seqOf_(b));
   const headers = ['學年', '學期', '教學型態', '課程代碼', '課程名稱', '開課系所', '授課教師', '評核結果', '審查意見'];
@@ -1265,9 +1293,9 @@ function queryDataRaw_(token, f) {
                 carry: rows.slice(0, MAX_ROWS).map(r => r._carry || ''),    // 非空 = 免評延續顯示的列
                 future: rows.slice(0, MAX_ROWS).map(r => !!r._future),       // true = 尚未開課(晚於目前學期)
                 stop: rows.slice(0, MAX_ROWS).map(r => (r._carry && !r._linked) ? '' : SJ.label(r[COL.code])),   // 停開標示
-                // 免評延續相關的課程:歷史紀錄/編輯用的識別碼(延續列 = 原本那筆免評資料)
+                // 歷史紀錄用的識別碼(免評延續列 = 原本那筆免評資料)
                 hk: rows.slice(0, MAX_ROWS).map(r => (r._carry && !r._linked) ? (r._src || '') :
-                      ((r._linked || exemptSpan_(r._linked ? r._orig : r)) ? recKey_(r._linked ? r._orig : r) : '')),
+                      recKey_(r._linked ? r._orig : r)),
                 term: termLabel_(currentTerm_().y, currentTerm_().t) };
   if (s.admin) {   // 管理員才有:每列的識別碼與「是否手動修改過」,供網頁編輯用(延續列不是真正的資料,不能編輯)
     const base = r => (r._linked ? r._orig : r);   // 銜接列是正式資料,可編輯(以原始內容編輯)
@@ -2179,11 +2207,11 @@ function getAwardsRaw_(token, f) {
     dept: (function () { const set = new Set(base.map(g => g.rep[COL.dept] || BLANK)); const v = Array.from(set).filter(x => x !== BLANK).sort(); return set.has(BLANK) ? v.concat([BLANK]) : v; })()
   };
   const has = (a, v) => { a = [].concat(a == null || a === '' ? [] : a).map(String); return a.length === 0 || a.indexOf(v) >= 0; };
-  const words = String(f.q || '').trim().split(/\s+/).filter(Boolean).map(w => w.toLowerCase());
+  const words = nfkc_(String(f.q || '')).trim().split(/\s+/).filter(Boolean).map(w => w.toLowerCase());
   const list = base.filter(g => {
     const r = g.rep;
     return has(f.college, colOf(r)) && has(f.year, r[COL.year]) && has(f.term, r[COL.term]) && has(f.dept, r[COL.dept] || BLANK) &&
-      words.every(w => [r[COL.code], r[COL.name], r[COL.dept], r[COL.teacher], colOf(r)].some(c => c.toLowerCase().indexOf(w) >= 0));
+      (!words.length || hit_(r, words, colOf(r)));
   });
   // 排序與一般查詢相同:由近到遠,同學期依學院順序
   list.sort((a, b) => (b.rep[COL.year] - a.rep[COL.year]) || byOrder(a.rep[COL.term], b.rep[COL.term]) ||
@@ -2296,10 +2324,12 @@ function settings_() {
   return map;
 }
 
+const IMG_ID = /^img:[0-9a-f]{16}$/;
 /** Google 雲端硬碟分享連結 → 可直接顯示的圖片網址;僅接受 https,並擋掉可能破壞 CSS 的字元 */
 function imgUrl_(u) {
   u = String(u || '').trim();
   if (!u) return '';
+  if (IMG_ID.test(u)) return u;   // 從網頁「設定」上傳的圖片,由 getImage 讀取
   const m = u.match(/(?:drive|docs)\.google\.com.*?(?:\/d\/|[?&]id=)([\w-]{10,})/);
   if (m) return 'https://lh3.googleusercontent.com/d/' + m[1];
   if (!/^https:\/\//i.test(u) || /["'()\\\s<>]/.test(u)) return '';
@@ -2403,7 +2433,7 @@ function slides_() {
 
 /** 未登入即可呼叫:只回傳白名單內的外觀設定與「登入頁」公告 */
 /** 程式版本:必須與 index.html 的 WEB_VERSION 相同;不同時網頁會顯示紅字警告(代表 Code.gs 或 index 其中一個沒更新) */
-const APP_VERSION = 'ver42';   // 程式版本:每次更新程式加 1(ver1、ver2…);index.html 的 WEB_VERSION 必須相同
+const APP_VERSION = 'ver45';   // 程式版本:每次更新程式加 1(ver1、ver2…);index.html 的 WEB_VERSION 必須相同
 /* ============ 版本顯示:版本_{部署版本}_{記錄時間} ============
  * 例:版本_27_2026/10/27 16:55。(程式版本 APP_VERSION 不顯示,只用來檢查 Code.gs 與 index 是否同一版)
  * 部署版本由管理員在每次部署後,用選單「記錄部署版本」輸入 Apps Script「管理部署作業」顯示的版本號(例如 27 版 → 27);
@@ -2469,6 +2499,304 @@ function getSiteInfoRaw_(sess) {
   };
 }
 
+
+/* ============ 網頁「設定」頁(只有管理員):公告、輪播、學院帳號、網站外觀 ============
+ * 資料仍存在原本的「公告」「輪播」「帳號」「設定」工作表,直接改試算表也可以。
+ * 管理員帳號不能從網頁新增、改密碼或停用,只能在試算表處理。 */
+const ACC_STATE = '狀態', ACC_OFF = '停用';
+const PW_MIN = 4;   // 密碼最少幾碼(可以全部用數字)
+
+function admin_(token) {
+  const s = session_(token);
+  if (!s.admin) throw new Error('沒有權限');
+  return s;
+}
+function isOn_(v) { return v === true || String(v).toUpperCase() === 'TRUE'; }
+function txt_(v, max, name) {   // 一律以純文字寫入:不會被當成公式,也不會被轉成日期或去掉開頭的 0
+  v = String(v == null ? '' : v).replace(/\r\n?/g, '\n').trim();
+  if (v.length > max) throw new Error('「' + name + '」太長,最多 ' + max + ' 個字');
+  return v === '' ? '' : "'" + v;
+}
+function day_(v, name) {
+  v = String(v || '').trim();
+  if (v && !(/^\d{4}-\d{2}-\d{2}$/.test(v) && !isNaN(new Date(v)))) throw new Error('「' + name + '」的日期格式不對');
+  return v;
+}
+function link_(v, name) {
+  v = String(v || '').trim();
+  if (v && !/^https:\/\/[^\s"'<>\\]+$/i.test(v)) throw new Error('「' + name + '」要用 https:// 開頭的網址');
+  return v;
+}
+function img_(v, name) {
+  if (IMG_ID.test(String(v || '').trim())) { if (!imgRow_(String(v).trim())) throw new Error('「' + name + '」的圖片不見了,請重新上傳'); return String(v).trim(); }
+  v = link_(v, name);
+  if (v && !imgUrl_(v)) throw new Error('「' + name + '」不是可以使用的圖片網址');
+  return v;
+}
+/** 讀一張有標題列的表 → 標題位置與有內容的列;sig 用來確認存檔前沒有被別人改過 */
+function siteTable_(name, need) {
+  const sh = ss_().getSheetByName(name);
+  if (!sh) throw new Error('找不到「' + name + '」工作表。請先在試算表的「評核系統 → 網站設定」建立');
+  const v = sh.getDataRange().getValues(), h = v[0].map(x => String(x).trim());
+  need.forEach(n => { if (h.indexOf(n) < 0) { h.push(n); sh.getRange(1, h.length).setValue(n); } });
+  const rows = v.slice(1).map((r, i) => { r = h.map((_, k) => (r[k] === undefined ? '' : r[k])); return { rn: i + 2, r: r, sig: rowSig_(r) }; });
+  return { sh: sh, h: h, rows: rows, g: (r, n) => r[h.indexOf(n)] };
+}
+function rowSig_(r) { return cacheKey_([JSON.stringify(r.map(snapCell_))]); }
+function siteRow_(t, rn, sig) {
+  const x = t.rows.find(o => o.rn === Number(rn));
+  if (!x || x.sig !== sig) throw new Error('這筆資料剛剛被改過,已重新載入最新內容,請再試一次');
+  return x;
+}
+function putRow_(t, rn, r, set) {
+  Object.keys(set).forEach(n => { r[t.h.indexOf(n)] = set[n]; });
+  // 只寫有改的欄位,其他欄位(例如自己加的備註)不動
+  Object.keys(set).forEach(n => t.sh.getRange(rn, t.h.indexOf(n) + 1).setValue(set[n]));
+}
+/** 核取方塊會讓空白列也算「有內容」,所以新增時找第一個真正空白的列 */
+function freeRow_(t, keys) {
+  const b = t.rows.find(o => keys.every(k => String(t.g(o.r, k)).trim() === ''));
+  return b ? { rn: b.rn, r: b.r } : { rn: t.rows.length + 2, r: t.h.map(() => '') };
+}
+function dayOf_(v) { const d = toDate_(v); return d ? Utilities.formatDate(d, Session.getScriptTimeZone(), 'yyyy-MM-dd') : ''; }
+
+function getSiteAdmin(token) {
+  admin_(token);
+  const n = siteTable_(NOTICE_SHEET, NOTICE_HEADERS), s = siteTable_(SLIDE_SHEET, SLIDE_HEADERS), a = accTable_();
+  const S = x => String(x == null ? '' : x).trim();
+  return {
+    today: dayOf_(new Date()),
+    colleges: Object.keys(accountColleges_()),
+    notices: n.rows.filter(o => S(n.g(o.r, '標題')) || S(n.g(o.r, '內容'))).map(o => ({
+      rn: o.rn, sig: o.sig, on: isOn_(n.g(o.r, '啟用')), title: S(n.g(o.r, '標題')), body: S(n.g(o.r, '內容')),
+      type: S(n.g(o.r, '類型')) === '重要' ? '重要' : '一般', to: S(n.g(o.r, '對象學院')).split(/[,,、;;\s]+/).filter(Boolean),
+      pos: S(n.g(o.r, '顯示位置')) || '登入後', start: dayOf_(n.g(o.r, '開始日')), end: dayOf_(n.g(o.r, '結束日')),
+      pin: isOn_(n.g(o.r, '置頂')), att: S(n.g(o.r, '附件')), files: noticeFiles_(n.g(o.r, '附件')) })),
+    slides: s.rows.filter(o => ['圖片網址', '標題', '說明'].some(k => S(s.g(o.r, k)))).map(o => ({
+      rn: o.rn, sig: o.sig, on: isOn_(s.g(o.r, '啟用')), order: Number(s.g(o.r, '順序')) || 999, src: S(s.g(o.r, '圖片網址')), img: imgUrl_(s.g(o.r, '圖片網址')),
+      title: S(s.g(o.r, '標題')), desc: S(s.g(o.r, '說明')), link: S(s.g(o.r, '連結網址')), start: dayOf_(s.g(o.r, '開始日')), end: dayOf_(s.g(o.r, '結束日'))
+    })).sort((x, y) => x.order - y.order || x.rn - y.rn),
+    accounts: a.rows.filter(o => S(o.r[0]) && S(o.r[0]) !== ADMIN_ROLE).map(o => ({ rn: o.rn, sig: o.sig, name: S(o.r[0]), user: S(o.r[1]), pw: !!S(o.r[2]), off: S(a.g(o.r, ACC_STATE)) === ACC_OFF })),
+    admins: a.rows.filter(o => S(o.r[0]) === ADMIN_ROLE).length,
+    site: settings_()
+  };
+}
+
+function saveNotice(token, d) {
+  admin_(token); d = d || {};
+  const title = txt_(d.title, 100, '標題'), body = txt_(d.body, 5000, '內容');
+  if (!title) throw new Error('請填標題');
+  if (['登入後', '登入頁', '皆可'].indexOf(d.pos) < 0) throw new Error('請選擇顯示位置');
+  const start = day_(d.start, '開始日'), end = day_(d.end, '結束日');
+  if (start && end && end < start) throw new Error('結束日不能早於開始日');
+  const ok = accountColleges_(), to = [].concat(d.to || []).map(String);
+  const files = [].concat(d.files || []).map(f => ({ n: String(f.name || '').replace(/[|\n]/g, ' ').trim(), u: link_(f.url, '附件') })).filter(f => f.u).slice(0, 20);
+  return withUndo_('', [NOTICE_SHEET], () => {
+    const t = siteTable_(NOTICE_SHEET, NOTICE_HEADERS), x = d.rn ? siteRow_(t, d.rn, d.sig) : freeRow_(t, ['標題', '內容']);
+    const old = d.rn ? String(t.g(x.r, '對象學院')).split(/[,,、;;\s]+/) : [];
+    to.forEach(c => { if (!ok[c] && old.indexOf(c) < 0) throw new Error('找不到學院:' + c); });
+    if (to.length && d.pos === '登入頁') throw new Error('登入頁任何人都看得到,不能只給部分學院。請改成「登入後」');
+    putRow_(t, x.rn, x.r, { 啟用: !!d.on, 標題: title, 內容: body, 類型: d.type === '重要' ? '重要' : '一般', 對象學院: txt_(to.join('、'), 1000, '對象學院'),
+      顯示位置: d.pos, 開始日: start, 結束日: end, 置頂: !!d.pin, 附件: txt_(files.map(f => (f.n ? f.n + '|' : '') + f.u).join('\n'), 8000, '附件') });
+    return { ok: true };
+  });
+}
+function delNotice(token, rn, sig) { return delSite_(token, NOTICE_SHEET, NOTICE_HEADERS, rn, sig); }
+function delSlide(token, rn, sig) { return delSite_(token, SLIDE_SHEET, SLIDE_HEADERS, rn, sig); }
+function delSite_(token, name, need, rn, sig) {
+  admin_(token);
+  return withUndo_('', [name], () => { const t = siteTable_(name, need); t.sh.deleteRow(siteRow_(t, rn, sig).rn); return { ok: true }; });
+}
+
+function saveSlide(token, d) {
+  admin_(token); d = d || {};
+  const src = img_(d.src, '圖片網址');
+  if (!src) throw new Error('請選擇圖片');
+  const start = day_(d.start, '開始日'), end = day_(d.end, '結束日');
+  if (start && end && end < start) throw new Error('結束日不能早於開始日');
+  const title = txt_(d.title, 80, '標題'), desc = txt_(d.desc, 200, '說明'), link = link_(d.link, '點圖片後打開的網址');
+  return withUndo_('', [SLIDE_SHEET], () => {
+    const t = siteTable_(SLIDE_SHEET, SLIDE_HEADERS), x = d.rn ? siteRow_(t, d.rn, d.sig) : freeRow_(t, ['圖片網址', '標題', '說明']);
+    const set = { 啟用: !!d.on, 圖片網址: txt_(src, 2000, '圖片網址'), 標題: title, 說明: desc, 連結網址: txt_(link, 2000, '連結網址'), 開始日: start, 結束日: end };
+    if (!d.rn) set['順序'] = t.rows.reduce((m, o) => Math.max(m, Number(t.g(o.r, '順序')) || 0), 0) + 1;
+    putRow_(t, x.rn, x.r, set);
+    return { ok: true };
+  });
+}
+/** list:依新順序排列的 [列號, sig] */
+function moveSlides(token, list) {
+  admin_(token);
+  return withUndo_('', [SLIDE_SHEET], () => {
+    const t = siteTable_(SLIDE_SHEET, SLIDE_HEADERS), L = [].concat(list || []).map(p => siteRow_(t, p[0], p[1]));
+    L.forEach((x, i) => putRow_(t, x.rn, x.r, { 順序: i + 1 }));
+    return { ok: true };
+  });
+}
+
+function saveSite(token, changes) {
+  admin_(token); changes = changes || {};
+  const KEY = {}; SETTING_DEFAULTS.forEach(d => { KEY[d[0]] = d; });
+  const set = {};
+  Object.keys(changes).forEach(k => {
+    if (!KEY[k]) throw new Error('沒有這個設定:' + k);
+    let v = String(changes[k] == null ? '' : changes[k]).trim();
+    if (/Logo網址|背景圖/.test(k) && !(k === '查詢頁Logo網址' && v === '無')) v = img_(v, k);
+    if (k === '主色' && !/^#[0-9a-f]{6}$/i.test(v)) throw new Error('主色請用 # 加 6 碼,例如 #1d4ed8');
+    if (k === '背景遮罩深度' && !(/^\d{1,2}$/.test(v) && Number(v) <= 80)) throw new Error('背景變暗的程度請填 0 到 80');
+    if (k === '網站標題' && !v) throw new Error('請填網站標題');
+    set[k] = txt_(v, 2000, k);
+  });
+  return withUndo_('', [SETTINGS_SHEET], () => {
+    const t = siteTable_(SETTINGS_SHEET, ['項目', '內容', '說明']);
+    Object.keys(set).forEach(k => {
+      const x = t.rows.find(o => String(o.r[0]).trim() === k);
+      if (x) t.sh.getRange(x.rn, 2).setValue(set[k]);
+      else { const n = t.sh.getLastRow() + 1; t.sh.getRange(n, 1, 1, 3).setValues([[k, set[k], KEY[k][2]]]); }
+    });
+    return { ok: true };
+  });
+}
+
+/* ---------- 上傳的圖片 ----------
+ * 存在隱藏的「圖片」工作表(一列一張,內容分段放),不需要雲端硬碟權限。
+ * 「輪播」「設定」表裡會寫成 img:代號;沒有用到的圖片,超過一天後下次上傳時會自動清掉。 */
+const IMG_SHEET = '圖片', IMG_PART = 45000, IMG_MAX = 800000;
+function imgRow_(id) {
+  const sh = ss_().getSheetByName(IMG_SHEET), n = sh ? sh.getLastRow() - 1 : 0;
+  if (n < 1) return 0;
+  const i = sh.getRange(2, 1, n, 1).getValues().findIndex(r => String(r[0]) === id);
+  return i < 0 ? 0 : i + 2;
+}
+/** 未登入也能呼叫:登入頁的輪播、Logo、背景圖要用 */
+function getImage(id) {
+  id = String(id || '');
+  if (!IMG_ID.test(id)) throw new Error('找不到圖片');
+  const hit = cacheGetBig_(id);
+  if (hit) return hit;
+  const rn = imgRow_(id);
+  if (!rn) throw new Error('找不到圖片');
+  const sh = ss_().getSheetByName(IMG_SHEET), n = Number(sh.getRange(rn, 3).getValue());
+  const s = sh.getRange(rn, 4, 1, n).getValues()[0].join('');
+  cachePutBig_(id, s, 21600);
+  return s;
+}
+function saveImage(token, data) {
+  admin_(token);
+  data = String(data || '');
+  if (data.length > IMG_MAX) throw new Error('圖片太大,請換一張小一點的');
+  if (!/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+\/]+={0,2}$/.test(data)) throw new Error('只能上傳 JPG、PNG 或 WebP 圖片');
+  return withLock_(() => {
+    let sh = ss_().getSheetByName(IMG_SHEET);
+    if (!sh) {
+      sh = ss_().insertSheet(IMG_SHEET);
+      sh.getRange(1, 1, 1, 4).setValues([['代號', '上傳時間', '段數', '圖片內容(系統使用,請勿修改)']]).setFontWeight('bold');
+      sh.setFrozenRows(1);
+      sh.hideSheet();
+    }
+    cleanImages_(sh);
+    const id = 'img:' + Utilities.getUuid().replace(/-/g, '').slice(0, 16), p = [];
+    for (let i = 0; i < data.length; i += IMG_PART) p.push("'" + data.slice(i, i + IMG_PART));
+    sh.getRange(sh.getLastRow() + 1, 1, 1, 3 + p.length).setValues([[id, Date.now(), p.length].concat(p)]);
+    return id;
+  });
+}
+function cleanImages_(sh) {
+  const n = sh.getLastRow() - 1, used = {};
+  if (n < 1) return;
+  [SLIDE_SHEET, SETTINGS_SHEET].forEach(name => {
+    const t = ss_().getSheetByName(name);
+    if (t) t.getDataRange().getValues().forEach(r => r.forEach(v => { const k = String(v).trim(); if (IMG_ID.test(k)) used[k] = 1; }));
+  });
+  const v = sh.getRange(2, 1, n, 2).getValues();
+  for (let i = n - 1; i >= 0; i--) if (!used[String(v[i][0])] && Date.now() - Number(v[i][1]) > 86400000) sh.deleteRow(i + 2);
+}
+
+/* ---------- 學院帳號 ---------- */
+function accTable_() {
+  const sh = accountSheet_(), v = sh.getDataRange().getValues(), h = v[0].map(x => String(x).trim());
+  while (h.length < 5) h.push('');
+  const rows = v.slice(1).map((r, i) => { r = h.map((_, k) => (r[k] === undefined ? '' : r[k])); return { rn: i + 2, r: r, sig: rowSig_(r) }; });
+  return { sh: sh, h: h, rows: rows, g: (r, n) => (h.indexOf(n) < 0 ? '' : r[h.indexOf(n)]) };
+}
+function accUser_(t, user, rn) {
+  user = String(user || '').trim();
+  if (!/^[A-Za-z0-9._-]{2,30}$/.test(user)) throw new Error('登入帳號請用 2 到 30 個英文字母或數字');
+  if (t.rows.some(o => o.rn !== rn && String(o.r[1]).trim().toLowerCase() === user.toLowerCase())) throw new Error('帳號「' + user + '」已經有人用了');
+  return user;
+}
+function accPw_(sh, rn, pw) {
+  pw = String(pw || '');
+  if (pw.length < PW_MIN) throw new Error('密碼至少 ' + PW_MIN + ' 碼');
+  if (pw.length > 100) throw new Error('密碼太長');
+  const salt = Utilities.getUuid();
+  sh.getRange(rn, 3, 1, 2).setValues([[hash_(salt, pw), salt]]);
+}
+function accRow_(t, rn, sig) {
+  const x = siteRow_(t, rn, sig);
+  if (String(x.r[0]).trim() === ADMIN_ROLE) throw new Error('管理員帳號只能在試算表修改');
+  return x;
+}
+function addAccount(token, name, user, pw) {
+  admin_(token);
+  return withLock_(() => {
+    const t = accTable_();
+    name = String(name || '').trim();
+    if (!name) throw new Error('請填學院名稱');
+    if (name === ADMIN_ROLE) throw new Error('管理員帳號只能在試算表新增');
+    if (name.length > 40 || /[,,、;;\s'"<>=]/.test(name)) throw new Error('學院名稱不能有空格、頓號或特殊符號');
+    if (t.rows.some(o => String(o.r[0]).trim() === name)) throw new Error('「' + name + '」已經有帳號了');
+    user = accUser_(t, user, 0);
+    if (String(pw || '').length < PW_MIN) throw new Error('密碼至少 ' + PW_MIN + ' 碼');
+    const b = t.rows.find(o => !String(o.r[0]).trim() && !String(o.r[1]).trim()), rn = b ? b.rn : t.rows.length + 2;
+    t.sh.getRange(rn, 1, 1, 2).setValues([[txt_(name, 40, '學院名稱'), txt_(user, 30, '登入帳號')]]);
+    accPw_(t.sh, rn, pw);
+    return { ok: true };
+  });
+}
+function setAccountUser(token, rn, sig, user) {
+  admin_(token);
+  return withLock_(() => {
+    const t = accTable_(), x = accRow_(t, rn, sig), old = String(x.r[1]).trim();
+    user = accUser_(t, user, x.rn);
+    t.sh.getRange(x.rn, 2).setValue(txt_(user, 30, '登入帳號'));
+    if (old && old !== user) kick_(old);
+    return { ok: true };
+  });
+}
+function setAccountPw(token, rn, sig, pw) {
+  admin_(token);
+  return withLock_(() => {
+    const t = accTable_(), x = accRow_(t, rn, sig), user = String(x.r[1]).trim();
+    if (!user) throw new Error('請先設定登入帳號');
+    accPw_(t.sh, x.rn, pw);
+    unlock_(user);
+    kick_(user);
+    return { ok: true };
+  });
+}
+function setAccountOff(token, rn, sig, off) {
+  admin_(token);
+  return withLock_(() => {
+    const t = accTable_(), x = accRow_(t, rn, sig);
+    let c = t.h.indexOf(ACC_STATE);
+    if (c < 0) { c = t.h.length; t.sh.getRange(1, c + 1).setValue(ACC_STATE); }
+    t.sh.getRange(x.rn, c + 1).setValue(off ? ACC_OFF : '');
+    if (off) kick_(String(x.r[1]).trim()); else unlock_(String(x.r[1]).trim());
+    return { ok: true };
+  });
+}
+/** 重設密碼或恢復使用後,解除「打錯太多次」的鎖定 */
+function unlock_(user) {
+  CacheService.getScriptCache().remove(keyOf_('fail_', nfkc_(String(user)).trim()));
+}
+/** 停用、改帳號或重設密碼後,讓這個帳號目前的登入立即失效(超過登入時效的紀錄會自動清掉) */
+function kick_(user) {
+  const now = Date.now(), m = kicked_(), o = {};
+  Object.keys(m).forEach(k => { if (now - m[k] < SESSION_SECONDS * 1000 + 600000) o[k] = m[k]; });
+  o[String(user).toLowerCase()] = now;
+  PropertiesService.getScriptProperties().setProperty('KICK', JSON.stringify(o));
+}
+function kicked_() { try { return JSON.parse(PropertiesService.getScriptProperties().getProperty('KICK') || '{}'); } catch (e) { return {}; } }
 
 /* ============ 試算表外觀(只改格式,不動資料) ============
  * 選單「🎨 美化所有工作表/更新使用說明」或各「建立…表」完成後自動套用。可重複執行。 */
